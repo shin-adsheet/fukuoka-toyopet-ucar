@@ -88,7 +88,7 @@
       "@media screen and (max-width:767px){.event-ucar-cards{display:block;padding:0 4%;}.event-ucar-cards .utc-card{width:100%;margin-bottom:12px;}}",
       "@media screen and (min-width:768px){.event-ucar-cards.alternate .utc-card:nth-child(4n+2),.event-ucar-cards.alternate .utc-card:nth-child(4n+3){--utc-accent:var(--utc-accent2);--utc-phone:var(--utc-phone2);}}",
       "@media screen and (max-width:767px){.event-ucar-cards.alternate .utc-card:nth-child(even){--utc-accent:var(--utc-accent2);--utc-phone:var(--utc-phone2);}}",
-      ".event-ucar-cards.has-bubble{padding-top:18px;}.event-ucar-cards.has-bubble .utc-card{margin-bottom:24px;}.event-ucar-cards .utc-card.has-bubble{overflow:visible;}.event-ucar-cards .utc-id{margin-left:2cqw;flex:none;}.event-ucar-cards .utc-store{white-space:nowrap;}",
+      ".event-ucar-cards.has-bubble{padding-top:18px;}.event-ucar-cards.has-bubble .utc-card{margin-bottom:24px;}.event-ucar-cards.has-big-face{padding-top:44px;}.event-ucar-cards.has-big-face .utc-card{margin-bottom:48px;}.event-ucar-cards.has-stack{padding-top:64px;}.event-ucar-cards.has-stack .utc-card{margin-bottom:68px;}.event-ucar-cards .utc-bubble.stack .utc-bubble-face{margin-right:0}.event-ucar-cards .utc-bubble.stack .utc-bubble-text{position:absolute;right:calc(100% - 4cqw);bottom:calc(100% - 3.5cqw);z-index:3}.event-ucar-cards .utc-bubble.stack .utc-bubble-text::after{left:auto;right:16%}.event-ucar-cards .utc-card.has-bubble{overflow:visible;}.event-ucar-cards .utc-id{margin-left:2cqw;flex:none;}.event-ucar-cards .utc-store{white-space:nowrap;}",
       ".event-ucar-cards .utc-bubble{position:absolute;top:-3.2cqw;right:-3cqw;z-index:6;transform-origin:top right;display:flex;align-items:center;pointer-events:none;filter:drop-shadow(0 .35cqw .8cqw rgba(0,0,0,.28));}",
       ".event-ucar-cards .utc-bubble-face{width:9.5cqw;height:9.5cqw;border-radius:50%;background:#fff;border:.55cqw solid #fff;object-fit:cover;flex:none;position:relative;z-index:2;margin-right:-1.4cqw;box-sizing:border-box;}",
       ".event-ucar-cards .utc-bubble-text{position:relative;display:block;text-align:center;font-weight:900;line-height:1.15;min-height:7.4cqw;padding:0 1.4cqw;box-sizing:border-box;white-space:nowrap;}",
@@ -124,16 +124,21 @@
 
   // 吹き出し（管理画面 index.html の bubbleOf / bubbleFit / bubbleTag と同じ計算）
   var BUBBLE_SHAPES = ["round", "rect", "pop", "burst"];
+  var FACE_SIZES = { s: 7.5, m: 9.5, l: 13, xl: 17 };
   function bubbleOf(c) {
     var b = c && c.bubble;
     if (!b || BUBBLE_SHAPES.indexOf(b.shape) < 0) return null;
     var text = String(b.text || "").trim().slice(0, 12), face = String(b.face || "");
     if (!text && !face) return null;
+    var fs = FACE_SIZES[b.faceSize] || 9.5;
     var len = text.length, font = len <= 5 ? 3.3 : len <= 8 ? 2.6 : 2.2, half = Math.ceil(len / 2);
     var lines = len <= 5 ? [text] : [text.slice(0, half), text.slice(half)];
     var cols = lines.reduce(function (n, l) { return Math.max(n, l.length); }, 0);
     var tw = text ? cols * font + (b.shape === "burst" ? 6 : 2.8) + 1 : 0;
-    return { shape: b.shape, text: text, face: face, font: font, lines: lines, width: (face ? 9.5 : 0) + tw - (face && text ? 1.4 : 0) };
+    // 似顔絵と文言の両方があるときは、似顔絵を右上に大きく、文言は1行でその左上（枠の上）に乗せる
+    if (face && text) return { shape: b.shape, text: text, face: face, font: len <= 8 ? 3.3 : 2.9, lines: [text], faceSize: fs, stack: true, width: fs };
+    return { shape: b.shape, text: text, face: face, font: font, lines: lines, faceSize: fs, width: (face ? fs : 0) + tw - (face && text ? 1.4 : 0) };
+
   }
   // 店舗名が長いときは吹き出しを縮め、掲載番号は吹き出しの分だけ左へずらす
   function bubbleFit(b, store) {
@@ -144,9 +149,12 @@
   }
   function bubbleTag(b, fit, base) {
     if (!b) return "";
-    var face = b.face ? '<img class="utc-bubble-face" src="' + esc(imageSource(b.face, base)) + '" alt="">' : "";
+    var fs = b.faceSize || 9.5, lift = b.face ? Math.max(0, Math.round((fs - 9.5) * 6) / 10) : 0, st = [];
+    if (lift) st.push("top:" + (-3.2 - lift).toFixed(1) + "cqw");
+    if (fit.scale < 1) st.push("transform:scale(" + fit.scale + ")");
+    var face = b.face ? '<img class="utc-bubble-face" src="' + esc(imageSource(b.face, base)) + '" alt=""' + (fs !== 9.5 ? ' style="width:' + fs + "cqw;height:" + fs + 'cqw"' : "") + ">" : "";
     var text = b.text ? '<span class="utc-bubble-text" style="font-size:' + b.font + 'cqw"><span>' + b.lines.map(esc).join("<br>") + "</span></span>" : "";
-    return '<div class="utc-bubble b-' + b.shape + '"' + (fit.scale < 1 ? ' style="transform:scale(' + fit.scale + ')"' : "") + ">" + face + text + "</div>";
+    return '<div class="utc-bubble b-' + b.shape + (b.stack ? " stack" : "") + '"' + (st.length ? ' style="' + st.join(";") + '"' : "") + ">" + face + text + "</div>";
   }
 
   function card(car, index, pageId, base) {
@@ -316,6 +324,8 @@
         var pageCarsList = carsForPage(data, pageId);
         box.innerHTML = pageCarsList.map(function (car, index) { return card(car, index, pageId, base); }).join("");
         if (pageCarsList.some(function (car) { return !!bubbleOf(car); })) box.classList.add("has-bubble"); else box.classList.remove("has-bubble");
+        if (pageCarsList.some(function (car) { var bb = bubbleOf(car); return !!(bb && bb.stack); })) box.classList.add("has-stack"); else box.classList.remove("has-stack");
+        if (pageCarsList.some(function (car) { var bb = bubbleOf(car); return !!(bb && bb.face && bb.faceSize >= 13); })) box.classList.add("has-big-face"); else box.classList.remove("has-big-face");
         var pg = ((data && data.pages) || []).filter(function (p) { return p && p.id === pageId; })[0];
         if (pg && pg.photoBoost === true) Array.prototype.forEach.call(box.querySelectorAll(".ph img"), photoFix);
         box.setAttribute("data-ucar-ready", "1");
@@ -326,7 +336,7 @@
   }
 
   // どの版が動いているか確認できるようにする（ブラウザのコンソールで確認可能）
-  window.FukuokaToyopetUcarVersion = "20261128-1";
+  window.FukuokaToyopetUcarVersion = "20261130-1";
 
   window.FukuokaToyopetUcarRenderAll = function () {
     addStyle();

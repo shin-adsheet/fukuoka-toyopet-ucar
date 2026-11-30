@@ -1195,6 +1195,8 @@ function normalizeBubble_(b) {
   // 文言も似顔絵も無い間は表示されないが、選んだ形は残す（あとで似顔絵を足せるように）
   const out = { shape: shape, text: text };
   if (face) out.face = face;
+  // 似顔絵の大きさ（中が既定なので、それ以外のときだけ残す）
+  if (['s', 'l', 'xl'].indexOf(b.faceSize) >= 0) out.faceSize = b.faceSize;
   return out;
 }
 
