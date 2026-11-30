@@ -1196,7 +1196,7 @@ function normalizeBubble_(b) {
   const out = { shape: shape, text: text };
   if (face) out.face = face;
   // 似顔絵の大きさ（中が既定なので、それ以外のときだけ残す）
-  if (['s', 'l', 'xl'].indexOf(b.faceSize) >= 0) out.faceSize = b.faceSize;
+  if (['s', 'm', 'l', 'xl'].indexOf(b.faceSize) >= 0) out.faceSize = b.faceSize;
   return out;
 }
 
