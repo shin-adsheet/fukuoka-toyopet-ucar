@@ -403,6 +403,20 @@ function listStaffImages_() {
   }
 }
 
+// インスタ画像用：写真をサーバー経由で読み込み、data URL で返す（Gazoo の写真はブラウザから直接は描けないため）
+function fetchImageData(auth, url) {
+  requireEditor_(auth);
+  const u = String(url || '');
+  if (!/^https:\/\/(?:[a-z0-9-]+\.)?gazoo\.com\/|^https:\/\/raw\.githubusercontent\.com\/shin-adsheet\//i.test(u)) throw new Error('読み込めない画像のURLです。');
+  const res = UrlFetchApp.fetch(u, { muteHttpExceptions: true, followRedirects: true, headers: { 'User-Agent': 'Mozilla/5.0 fukuoka-toyopet-ucar-gas/1.2' } });
+  if (res.getResponseCode() !== 200) throw new Error('写真を読み込めませんでした（' + res.getResponseCode() + '）。');
+  const blob = res.getBlob();
+  const bytes = blob.getBytes();
+  if (bytes.length > 6 * 1024 * 1024) throw new Error('写真が大きすぎます。');
+  const type = /png/i.test(blob.getContentType() || '') ? 'image/png' : 'image/jpeg';
+  return { ok: true, dataUrl: 'data:' + type + ';base64,' + Utilities.base64Encode(bytes) };
+}
+
 function runGazooNow(auth) {
   requireEditor_(auth);
   const cfg = getConfig_();
