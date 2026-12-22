@@ -2968,22 +2968,23 @@
     },
     "2026-12-19": {
       "page-7": {
-        "_pv|v": 152,
-        "car-mwykcuyq-gijs|i": 76,
-        "car-mwykcuyq-6s89|i": 74,
-        "car-mwykcuyq-gm0t|i": 75,
-        "car-mwykcuyq-c1r0|i": 70,
-        "car-mwykcuyq-h2sd|i": 68,
-        "car-mwykcuyq-9goq|i": 67,
-        "car-mwykcuyq-3n4t|i": 66,
-        "car-mwykcuyq-3wpf|i": 68,
-        "car-mwykcuyq-h2sd|d": 2,
-        "car-mwykcuyq-9goq|d": 2,
-        "car-mwykcuyq-3n4t|d": 2,
-        "car-mwykcuyq-3wpf|d": 2,
-        "car-mwykcuyq-gijs|d": 2,
-        "car-mwykcuyq-c1r0|d": 1,
-        "car-mwykcuyq-gm0t|d": 1
+        "_pv|v": 563,
+        "car-mwykcuyq-gijs|i": 267,
+        "car-mwykcuyq-6s89|i": 263,
+        "car-mwykcuyq-gm0t|i": 254,
+        "car-mwykcuyq-c1r0|i": 244,
+        "car-mwykcuyq-h2sd|i": 239,
+        "car-mwykcuyq-9goq|i": 245,
+        "car-mwykcuyq-3n4t|i": 229,
+        "car-mwykcuyq-3wpf|i": 232,
+        "car-mwykcuyq-h2sd|d": 10,
+        "car-mwykcuyq-9goq|d": 11,
+        "car-mwykcuyq-3n4t|d": 7,
+        "car-mwykcuyq-3wpf|d": 6,
+        "car-mwykcuyq-gijs|d": 3,
+        "car-mwykcuyq-c1r0|d": 5,
+        "car-mwykcuyq-gm0t|d": 5,
+        "car-mwykcuyq-6s89|d": 3
       }
     },
     "2026-12-18": {
@@ -3016,7 +3017,107 @@
         "car-mwykcuyq-3n4t|d": 2,
         "car-mwykcuyq-gm0t|p": 1
       }
+    },
+    "2026-12-21": {
+      "page-7": {
+        "_pv|v": 449,
+        "car-mwykcuyq-gijs|i": 244,
+        "car-mwykcuyq-6s89|i": 231,
+        "car-mwykcuyq-9goq|i": 217,
+        "car-mwykcuyq-gm0t|i": 210,
+        "car-mwykcuyq-9goq|d": 12,
+        "car-mwykcuyq-c1r0|i": 210,
+        "car-mwykcuyq-h2sd|i": 201,
+        "car-mwykcuyq-3n4t|i": 197,
+        "car-mwykcuyq-3wpf|i": 194,
+        "car-mwykcuyq-gm0t|d": 3,
+        "car-mwykcuyq-3wpf|d": 6,
+        "car-mwykcuyq-c1r0|d": 6,
+        "car-mwykcuyq-gijs|d": 6,
+        "car-mwykcuyq-6s89|d": 4,
+        "car-mwykcuyq-3n4t|d": 4,
+        "car-mwykcuyq-h2sd|d": 5,
+        "car-mwykcuyq-gijs|p": 2
+      },
+      "page-4": {
+        "_pv|v": 49,
+        "car-mvurs646-1s5o|i": 5,
+        "car-mvurs646-7i4h|i": 4,
+        "car-mvurs646-hg1o|i": 5,
+        "car-mvurs646-6m2p|i": 6,
+        "car-mvurs646-h8fx|i": 6,
+        "car-mvurs646-c66s|i": 3,
+        "car-mvurs646-dfop|i": 3,
+        "car-mvurs646-58k9|i": 7,
+        "car-mvurs646-76ws|i": 7,
+        "car-mvurs646-h3o|i": 3
+      },
+      "page-6": {
+        "_pv|v": 13,
+        "car-mwk0k6zs-hcch|i": 1,
+        "car-mwk0k6zs-5s1d|i": 1,
+        "car-mwk0k6zs-7xfl|i": 1,
+        "car-mwlpg0y2-l305|i": 1,
+        "car-mwlpe2pr-k41h|i": 1,
+        "car-mwk0k6zr-ttp|i": 1
+      }
+    },
+    "2026-12-22": {
+      "page-7": {
+        "_pv|v": 138,
+        "car-mwykcuyq-gijs|i": 81,
+        "car-mwykcuyq-6s89|i": 78,
+        "car-mwykcuyq-9goq|i": 77,
+        "car-mwykcuyq-gm0t|i": 75,
+        "car-mwykcuyq-c1r0|i": 70,
+        "car-mwykcuyq-h2sd|i": 68,
+        "car-mwykcuyq-3n4t|i": 68,
+        "car-mwykcuyq-3wpf|i": 67,
+        "car-mwykcuyq-gijs|d": 2,
+        "car-mwykcuyq-6s89|d": 3,
+        "car-mwykcuyq-9goq|d": 3,
+        "car-mwykcuyq-c1r0|d": 2,
+        "car-mwykcuyq-h2sd|d": 1,
+        "car-mwykcuyq-3wpf|d": 1,
+        "car-mwykcuyq-9goq|p": 1,
+        "car-mwykcuyq-3n4t|d": 2
+      }
+    },
+    "2026-12-20": {
+      "page-7": {
+        "_pv|v": 442,
+        "car-mwykcuyq-gijs|i": 257,
+        "car-mwykcuyq-6s89|i": 249,
+        "car-mwykcuyq-9goq|i": 235,
+        "car-mwykcuyq-gm0t|i": 233,
+        "car-mwykcuyq-c1r0|i": 224,
+        "car-mwykcuyq-h2sd|i": 225,
+        "car-mwykcuyq-3n4t|i": 218,
+        "car-mwykcuyq-3wpf|i": 216,
+        "car-mwykcuyq-c1r0|d": 9,
+        "car-mwykcuyq-3wpf|d": 6,
+        "car-mwykcuyq-3n4t|d": 5,
+        "car-mwykcuyq-6s89|d": 11,
+        "car-mwykcuyq-gijs|d": 13,
+        "car-mwykcuyq-9goq|d": 7,
+        "car-mwykcuyq-gm0t|p": 1,
+        "car-mwykcuyq-gm0t|d": 10,
+        "car-mwykcuyq-h2sd|d": 6
+      },
+      "page-4": {
+        "_pv|v": 1,
+        "car-mvurs646-58k9|i": 1,
+        "car-mvurs646-76ws|i": 1,
+        "car-mvurs646-h3o|i": 1,
+        "car-mvurs646-7i4h|i": 1,
+        "car-mvurs646-1s5o|i": 1,
+        "car-mvurs646-c66s|i": 1,
+        "car-mvurs646-dfop|i": 1,
+        "car-mvurs646-hg1o|i": 1,
+        "car-mvurs646-6m2p|i": 1,
+        "car-mvurs646-h8fx|i": 1
+      }
     }
   },
-  "updatedAt": "2026-12-19T00:35:54.003Z"
+  "updatedAt": "2026-12-22T01:06:03.730Z"
 }
