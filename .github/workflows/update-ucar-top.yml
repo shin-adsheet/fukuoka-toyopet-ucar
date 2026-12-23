@@ -10,6 +10,9 @@ name: 中古車トップ自動更新
 on:
   schedule:
     - cron: "13,43 * * * *"
+  workflow_run:            # 「Gazoo自動更新」が動いたときにも、続けて時刻を判定する（定期実行の遅れ・取りこぼし対策）
+    workflows: ["Gazoo自動更新"]
+    types: [completed]
   workflow_dispatch:
   push:
     branches: [main]
@@ -31,7 +34,7 @@ jobs:
     timeout-minutes: 15
     env:
       # 定期実行のときだけ時刻で判定し、手動・プログラム変更のときはすぐ動かす
-      EVENT_NAME: ${{ github.event_name == 'schedule' && 'schedule' || 'workflow_dispatch' }}
+      EVENT_NAME: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_run') && 'schedule' || 'workflow_dispatch' }}
     steps:
       - uses: actions/checkout@v5
 
