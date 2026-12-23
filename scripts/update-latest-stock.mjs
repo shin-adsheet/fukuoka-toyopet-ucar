@@ -3,7 +3,11 @@
 // 新着・ジャンル別の一覧を data/latest.json に書き出すプログラム
 //
 // ・GAZOOの検索結果ページが「次の車両を読み込む」で使っている一覧API（GsScAi0050）を使う
-// ・全在庫 → ジャンル別（ミニバン・SUVなど）→ 認定中古車 → ハイブリッド の順に読む
+// ・全在庫 → ハイブリッド の順に読む（1回あたり8〜9回のアクセス）。
+//   ジャンル（ミニバン・SUVなど）は車種で決まるので、data/genre-map.json に覚えておき、
+//   週に1回か、覚えていない車種が入荷したときだけ読み直す
+// ・以前は1回に約60回アクセスしていて、GAZOOに途中で止められた（HTTP 403）。
+//   回数を増やすときは注意（1ページ100台で読む・間を空ける）
 // ・GitHub Actions（.github/workflows/update-ucar-top.yml）から自動で実行されます
 // ・手動で試す場合： node scripts/update-latest-stock.mjs
 //
@@ -15,6 +19,7 @@ import path from "node:path";
 import { normalizeHours, shouldRunNow } from "./update-from-gazoo.mjs";
 
 const OUT_FILE = "data/latest.json";
+const GENRE_FILE = "data/genre-map.json"; // 車種名 → ジャンル
 const STATE_FILE = "data/latest-state.json"; // 最後に動かした時刻と結果（このプログラムだけが書く）
 const SETTINGS_FILE = "data/settings.json";
 const DEFAULT_LATEST_HOURS = [6, 10, 13, 16, 20]; // 日本時間。settings.json の latestHours で変更できる
@@ -23,9 +28,12 @@ const ORIGIN = "https://gazoo.com";
 const SEARCH_URL = `${ORIGIN}/DealerU-Car/search_result?Dlr=${DEALER}&Sdlr=${DEALER}`;
 const API_URL = `${ORIGIN}/U-Car/api/GsScAi0050`;
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ucar-top-updater/1.0";
-const PAGE_SIZE = 30;
-const MAX_PAGES = 40; // 30台×40ページ＝1,200台まで（今は500台前後）
-const WAIT_MS = 1200; // 相手に負荷をかけないよう、1回ごとに少し待つ
+const PAGE_SIZE = 100;
+const MAX_PAGES = 12; // 100台×12ページ＝1,200台まで（今は500台前後）
+const WAIT_MS = 3000; // 相手に負荷をかけないよう、1回ごとに3秒待つ（カードの自動更新と同じ）
+const GENRE_MAX_AGE_HOURS = 24 * 7; // ジャンルを読み直す間隔
+const GENRE_MIN_AGE_HOURS = 20; // 知らない車種があっても、これより短い間隔では読み直さない
+const ERROR_BACKOFF_HOURS = 2; // 読めなかったあと、次に試すまで空ける時間
 
 // トップページのタブ。GAZOOのジャンル名（Ge）と同じ。
 export const GENRES = ["minivan", "suv", "compact", "small", "sedan", "wagon", "sports", "business"];
@@ -87,6 +95,18 @@ export function listedAtFromImage(imagePath, gid) {
   return `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)}T${t.slice(8, 10)}:${t.slice(10, 12)}:00+09:00`;
 }
 
+// 認定の種類。一覧データの「ページ種別」で、認定中古車と認定中古車ライトを見分ける
+export function certKind(c) {
+  const g = c.gaCar || {};
+  if (g.aaGzCommTValue !== "y") return "";
+  return /ライト/.test(String(g.scprop41 || g.SCprop41 || "")) ? "light" : "standard";
+}
+
+// ハイブリッドの絞り込みが読めなかったときの代わり（保証と車名から判断する）
+export function looksHybrid(c) {
+  return (c.warList || []).some((w) => /ハイブリッド/.test(w || "")) || /HEV|PHEV|HV|ハイブリッド/i.test(nfkc(c.fullCarNm));
+}
+
 // GAZOOの一覧APIの1台分 → トップページで使う形
 export function toCar(c, tags = {}) {
   const id = String(c.id || "");
@@ -117,7 +137,7 @@ export function toCar(c, tags = {}) {
     supportCar: !!c.sapocarImageAlt,
     view360: c.view360Flg === "1",
     isNew: c.newIconDispFlg === "1",
-    cert: !!tags.cert,
+    cert: certKind(c), // "standard"＝トヨタ認定中古車 / "light"＝トヨタ認定中古車ライト / ""
     hybrid: !!tags.hybrid,
     genres: tags.genres || [],
     maintenance: nfkc(c.legalMaintenance) === "定期点検整備付",
@@ -136,11 +156,9 @@ function priceBand(total) {
   return "300~";
 }
 
-// 全在庫・ジャンル別・認定・ハイブリッドの読み込み結果から data/latest.json の中身を作る
-export function buildLatest({ all, genreOf = {}, certIds = new Set(), hybridIds = new Set(), now = new Date() }) {
-  const cars = all.map((c) =>
-    toCar(c, { genres: genreOf[c.id] || [], cert: certIds.has(c.id), hybrid: hybridIds.has(c.id) })
-  );
+// 全在庫・ハイブリッドの読み込み結果と、車種ごとのジャンルから data/latest.json の中身を作る
+export function buildLatest({ all, genreMap = {}, hybridIds = new Set(), now = new Date() }) {
+  const cars = all.map((c) => toCar(c, { genres: genreMap[c.carNm] || [], hybrid: hybridIds.has(c.id) }));
   // 新しく掲載された順（GAZOOの車両番号は掲載順に増える）
   cars.sort((a, b) => Number(b.id) - Number(a.id));
   const priced = cars.filter((c) => c.priceTotal != null && c.priceTotal > 0);
@@ -187,7 +205,8 @@ export function buildLatest({ all, genreOf = {}, certIds = new Set(), hybridIds 
     updatedAt: now.toISOString(),
     stats: {
       total: cars.length,
-      cert: cars.filter((c) => c.cert).length,
+      cert: cars.filter((c) => c.cert === "standard").length,
+      certLight: cars.filter((c) => c.cert === "light").length,
       hybrid: cars.filter((c) => c.hybrid).length,
       newArrivals: cars.filter((c) => c.isNew).length,
       genres,
@@ -253,24 +272,46 @@ export async function fetchAll(session, extra = {}, fetchImpl = fetch, wait = WA
   return list;
 }
 
-export async function collect(fetchImpl = fetch, wait = WAIT_MS) {
-  const session = await openSession(fetchImpl);
-  const all = await fetchAll(session, {}, fetchImpl, wait);
-  const byId = new Map(all.map((c) => [c.id, c]));
-  const genreOf = {};
+// 車種名 → ジャンル。ジャンルごとの検索結果に出てきた車種を覚える
+export async function readGenres(session, fetchImpl = fetch, wait = WAIT_MS) {
+  const map = {};
   for (const g of GENRES) {
     await sleep(wait);
-    const list = await fetchAll(session, { ge: g }, fetchImpl, wait);
-    for (const c of list) {
-      (genreOf[c.id] = genreOf[c.id] || []).push(g);
-      if (!byId.has(c.id)) byId.set(c.id, c);
+    for (const c of await fetchAll(session, { ge: g }, fetchImpl, wait)) {
+      const list = (map[c.carNm] = map[c.carNm] || []);
+      if (!list.includes(g)) list.push(g);
     }
   }
+  return map;
+}
+
+// genres：前回覚えた { updatedAt, map }。古ければ読み直す
+export async function collect({ genres = null, now = new Date(), fetchImpl = fetch, wait = WAIT_MS } = {}) {
+  const session = await openSession(fetchImpl);
+  const all = await fetchAll(session, {}, fetchImpl, wait);
   await sleep(wait);
-  const certIds = new Set((await fetchAll(session, { tval: "1" }, fetchImpl, wait)).map((c) => c.id));
-  await sleep(wait);
-  const hybridIds = new Set((await fetchAll(session, { eng: "H" }, fetchImpl, wait)).map((c) => c.id));
-  return { all: Array.from(byId.values()), genreOf, certIds, hybridIds };
+  let hybridIds;
+  try {
+    hybridIds = new Set((await fetchAll(session, { eng: "H" }, fetchImpl, wait)).map((c) => c.id));
+  } catch (e) {
+    console.log(`::warning::ハイブリッドの絞り込みに失敗しました。保証と車名から判断します（${e.message}）`);
+    hybridIds = new Set(all.filter(looksHybrid).map((c) => c.id));
+  }
+  const known = (genres && genres.map) || {};
+  const age = genres && genres.updatedAt ? (now - Date.parse(genres.updatedAt)) / 3600000 : Infinity;
+  const hasUnknown = all.some((c) => !known[c.carNm]);
+  let next = genres;
+  if (!(age < GENRE_MAX_AGE_HOURS) || (hasUnknown && !(age < GENRE_MIN_AGE_HOURS))) {
+    try {
+      const map = await readGenres(session, fetchImpl, wait);
+      // 前に覚えた車種は残す（いま在庫がない車種の情報を失わないため）
+      next = { updatedAt: now.toISOString(), map: { ...known, ...map } };
+    } catch (e) {
+      if (!genres) throw e; // 初回だけは必須
+      console.log(`::warning::ジャンルの読み直しに失敗しました。前回の分を使います（${e.message}）`);
+    }
+  }
+  return { all: Array.from(new Map(all.map((c) => [c.id, c])).values()), hybridIds, genres: next };
 }
 
 // ---------------------------------------------------------------
@@ -291,10 +332,20 @@ export async function main() {
     return;
   }
 
+  // 直前に読めなかったときは、少し時間を空けてから試す
+  const lastErr = Date.parse(String(state.lastErrorAt || ""));
+  if (process.env.EVENT_NAME === "schedule" && Number.isFinite(lastErr) && now - lastErr < ERROR_BACKOFF_HOURS * 3600000) {
+    console.log("最新在庫：前回読めなかったため、時間を空けています");
+    return;
+  }
+
   const prev = await readJSON(OUT_FILE, null);
   let data;
+  let genres;
   try {
-    data = buildLatest({ ...(await collect()), now });
+    const got = await collect({ genres: await readJSON(GENRE_FILE, null), now });
+    genres = got.genres;
+    data = buildLatest({ all: got.all, hybridIds: got.hybridIds, genreMap: (genres && genres.map) || {}, now });
   } catch (e) {
     console.log(`::warning::最新在庫の読み込みに失敗しました。前回の一覧を残します（${e.message}）`);
     await saveState({ lastErrorAt: now.toISOString(), lastError: String(e.message).slice(0, 200) });
@@ -312,6 +363,7 @@ export async function main() {
 
   // 中身が同じでも「何時点の在庫か」をページに出すため、確認した時刻で書き直す
   await writeFile(OUT_FILE, JSON.stringify(data, null, 1) + "\n");
+  await writeFile(GENRE_FILE, JSON.stringify(genres, null, 1) + "\n");
   console.log(
     prev && sameContent(prev, data)
       ? `最新在庫：変化なし（${data.stats.total}台）。確認時刻だけ更新しました`

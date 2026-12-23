@@ -1,7 +1,7 @@
 // 最新在庫（data/latest.json）を作る処理のテスト。ネットにはつながない。
 // 実行： node scripts/test-latest.mjs
 import assert from "node:assert/strict";
-import { buildLatest, collect, toCar, shopName, listedAtFromImage, sameContent } from "./update-latest-stock.mjs";
+import { buildLatest, certKind, collect, toCar, shopName, listedAtFromImage, sameContent } from "./update-latest-stock.mjs";
 
 function apiCar(gid, o = {}) {
   return {
@@ -12,6 +12,7 @@ function apiCar(gid, o = {}) {
     mileageList: ["27,000km"], totalScore: "4.5", searchColorNm: "パール", warList: ["ロングラン保証付", ""],
     sapocarImageAlt: "サポカーS", view360Flg: "1", repairHistory: "なし", legalMaintenance: "定期点検整備付",
     carImagePath: `/U-Car/carImg/18101/${gid}/${gid}2026112116504901_M.jpg`,
+    gaCar: { aaGzCommTValue: o.cert ? "y" : "n", scprop41: "U-Car Detail " + (o.cert === "light" ? "トヨタ認定中古車ライト" : "トヨタ認定中古車") },
   };
 }
 
@@ -19,7 +20,11 @@ function apiCar(gid, o = {}) {
 assert.equal(shopName("トヨタ認定中古車　八幡店"), "八幡店");
 assert.equal(shopName("Ｕ－Ｃａｒ総合センター"), "U-Car総合センター");
 assert.equal(listedAtFromImage("/U-Car/carImg/18101/8397714/83977142026112116504901_M.jpg", "8397714"), "2026-11-21T16:50:00+09:00");
-const c = toCar(apiCar("8397714", { isNew: true }), { genres: ["minivan"], cert: true });
+assert.equal(certKind(apiCar("1", { cert: "standard" })), "standard");
+assert.equal(certKind(apiCar("1", { cert: "light" })), "light");
+assert.equal(certKind(apiCar("1")), "");
+const c = toCar(apiCar("8397714", { isNew: true, cert: "standard" }), { genres: ["minivan"] });
+assert.equal(c.cert, "standard");
 assert.equal(c.id, "8397714");
 assert.equal(c.priceTotal, 534.8);
 assert.equal(c.priceVehicle, 519.8);
@@ -33,12 +38,12 @@ assert.equal(c.shaken, "車検整備付");
 
 // ---- GAZOOとのやりとり（にせのGAZOOで確認） ----
 const stock = [
-  apiCar("9061477", { isNew: true, carNm: "ヤリスクロス", name: "ヤリスクロス Z", total: "167", price: "159" }),
-  apiCar("9061299", { isNew: true }),
-  apiCar("9060942", { carNm: "アクア", name: "アクア X", total: "79", price: "67" }),
+  apiCar("9061477", { isNew: true, cert: "standard", carNm: "ヤリスクロス", name: "ヤリスクロス Z", total: "167", price: "159" }),
+  apiCar("9061299", { isNew: true, cert: "standard" }),
+  apiCar("9060942", { cert: "light", carNm: "アクア", name: "アクア X", total: "79", price: "67" }),
 ];
-for (let i = 0; i < 31; i++) stock.push(apiCar(String(8300000 + i), { total: "420", price: "410" }));
-const genreMap = { suv: ["9061477"], minivan: ["9061299", ...Array.from({ length: 31 }, (_, i) => String(8300000 + i))], compact: ["9060942"] };
+for (let i = 0; i < 131; i++) stock.push(apiCar(String(8300000 + i), { total: "420", price: "410" }));
+const genreModels = { suv: ["ヤリスクロス"], minivan: ["アルファード"], compact: ["アクア"] };
 let calls = 0;
 async function fakeFetch(url, opt = {}) {
   calls++;
@@ -48,28 +53,35 @@ async function fakeFetch(url, opt = {}) {
   assert.equal(opt.headers.Cookie, "ak_bmsc=abc; JSESSIONID=xyz");
   const b = JSON.parse(opt.body);
   let list = stock;
-  if (b.ge) list = stock.filter((s) => (genreMap[b.ge] || []).includes(s.id.slice(5)));
-  if (b.tval) list = stock.slice(0, 2);
+  if (b.ge) list = stock.filter((s) => (genreModels[b.ge] || []).includes(s.carNm));
   if (b.eng) list = stock.slice(2, 3);
-  const page = list.slice((Number(b.pnm) - 1) * 30, Number(b.pnm) * 30);
-  return { ok: true, json: async () => ({ result: "00", carInfoList: page }) };
+  const n = Number(b.dct);
+  return { ok: true, json: async () => ({ result: "00", carInfoList: list.slice((Number(b.pnm) - 1) * n, Number(b.pnm) * n) }) };
 }
-const got = await collect(fakeFetch, 0);
-assert.equal(got.all.length, 34, "30台を超えても2ページ目まで読む");
-const data = buildLatest({ ...got, now: new Date("2026-11-25T09:00:00Z") });
-assert.equal(data.stats.total, 34);
+const now = new Date("2026-11-25T09:00:00Z");
+const got = await collect({ now, fetchImpl: fakeFetch, wait: 0 });
+assert.equal(got.all.length, 134, "100台を超えても2ページ目まで読む");
+assert.deepEqual(got.genres.map["アクア"], ["compact"]);
+const firstCalls = calls;
+calls = 0;
+const again = await collect({ genres: got.genres, now: new Date(now.getTime() + 4 * 3600000), fetchImpl: fakeFetch, wait: 0 });
+assert.ok(calls <= 4 && calls < firstCalls, "2回目からはジャンルを読み直さず、アクセスを減らす");
+assert.equal(again.genres.updatedAt, got.genres.updatedAt);
+const data = buildLatest({ all: got.all, hybridIds: got.hybridIds, genreMap: got.genres.map, now });
+assert.equal(data.stats.total, 134);
 assert.equal(data.stats.newArrivals, 2);
 assert.deepEqual(data.lists.new, ["9061477", "9061299"]);
 assert.equal(data.lists.minivan[0], "9061299", "新しく掲載された順");
 assert.deepEqual(data.lists.suv, ["9061477"]);
 assert.deepEqual(data.lists.under100, ["9060942"]);
 assert.equal(data.lists.premium.length, 10);
-assert.equal(data.stats.genres.minivan, 32);
+assert.equal(data.stats.genres.minivan, 132);
 assert.equal(data.stats.hybrid, 1);
 assert.equal(data.stats.cert, 2);
+assert.equal(data.stats.certLight, 1);
 assert.ok(data.cars["9061477"].genres.includes("suv"));
 assert.equal(data.stats.models[0][0], "アルファード");
-assert.equal(data.stats.shops["福岡西店"], 34, "店舗ごとの在庫台数");
+assert.equal(data.stats.shops["福岡西店"], 134, "店舗ごとの在庫台数");
 assert.equal(data.stats.newByShop["福岡西店"], 2, "店舗ごとの新着台数");
 assert.deepEqual(data.lists["shop-福岡西店"].slice(0, 2), ["9061477", "9061299"], "店舗ごとに新しい順");
 assert.equal(data.lists["shop-福岡西店"].length, 4);
@@ -77,4 +89,4 @@ assert.deepEqual(data.lists["band-b2"], ["9060942"], "予算の区切り（50万
 assert.deepEqual(data.lists["band-b3"], ["9061477"]);
 assert.ok(data.lists["band-b5"].every((id) => data.cars[id]), "一覧に出した車は全部 cars に入っている");
 assert.ok(sameContent(data, { ...data, updatedAt: "x" }));
-console.log(`最新在庫のテスト：すべてOK（にせGAZOOへの呼び出し${calls}回）`);
+console.log(`最新在庫のテスト：すべてOK（アクセス 初回${firstCalls}回・2回目から${calls}回）`);

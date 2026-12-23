@@ -58,7 +58,7 @@ jobs:
         run: |
           git config user.name "gazoo-bot"
           git config user.email "actions@users.noreply.github.com"
-          for f in data/latest.json data/latest-state.json data/news.json data/news-state.json; do
+          for f in data/latest.json data/latest-state.json data/genre-map.json data/news.json data/news-state.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then

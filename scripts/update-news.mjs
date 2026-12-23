@@ -40,7 +40,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // ---------------------------------------------------------------
 // 文字の整え方（ここから下はネットにつながらなくてもテストできる）
 // ---------------------------------------------------------------
-const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", darr: "↓", uarr: "↑", larr: "←", rarr: "→", hearts: " ", hellip: "…", middot: "・" };
+const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", darr: "↓", uarr: "↑", larr: "←", rarr: "→", hearts: " ", hellip: "…", middot: "・", rdquo: "”", ldquo: "“", rsquo: "’", lsquo: "‘", ndash: "–", mdash: "—", times: "×", yen: "¥" };
 export function decodeEntities(s) {
   return String(s == null ? "" : s)
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
