@@ -221,9 +221,11 @@ p,li,dd,blockquote{text-wrap:pretty}
 .dg-player{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b2a24}
 .dg-player>*{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .dg-side h3{font-size:18px;font-weight:900;color:var(--deep);line-height:1.45}
-.dg-steps{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-.dg-steps li{position:relative;padding-top:9px;font-size:0;color:var(--ink-3)}
-.dg-steps li::before,.dg-steps li i{content:"";position:absolute;left:0;top:0;height:4px;border-radius:2px}
+.dg-steps{list-style:none;margin:2px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dg-steps button{display:block;width:100%;padding:0;border:0;background:none;text-align:left;color:inherit;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere}
+.dg-steps li{position:relative;font-size:0;color:var(--ink-3)}
+.dg-steps li button{min-height:26px}
+.dg-steps li::before,.dg-steps li i{content:"";position:absolute;left:0;top:10px;height:4px;border-radius:2px;pointer-events:none}
 .dg-steps li::before{width:100%;background:#d5e6dc}
 .dg-steps li i{width:100%;background:var(--deep);transform:scaleX(0);transform-origin:left}
 .dg-steps li.done i{transform:scaleX(1)}
@@ -236,7 +238,9 @@ p,li,dd,blockquote{text-wrap:pretty}
   .digest{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;margin-bottom:48px}
   .dg-side h3{font-size:23px}
   .dg-steps{grid-template-columns:1fr;gap:0;margin-top:14px}
-  .dg-steps li{font-size:15px;font-weight:700;padding:9px 0 9px 16px;line-height:1.5;transition:color .2s}
+  .dg-steps li{font-size:16px;font-weight:700;transition:color .2s}
+  .dg-steps li button{padding:11px 0 11px 18px;min-height:46px;line-height:1.5}
+  .dg-steps li button:hover{color:var(--deep)}
   .dg-steps li::before,.dg-steps li i{left:0;top:6px;width:4px;height:calc(100% - 12px)}
   .dg-steps li i{transform:scaleY(0);transform-origin:top}
   .dg-steps li.done i{transform:scaleY(1)}
@@ -644,6 +648,7 @@ p,li,dd,blockquote{text-wrap:pretty}
 .has-jp .ncard b,.has-jp .sblog b,.has-jp .mgr blockquote,.has-jp .car h3,.has-jp .bay h3{word-break:keep-all;overflow-wrap:anywhere}
 .mpanel{scrollbar-width:thin;scrollbar-color:#b9d3c6 transparent}
 @media (min-width:761px){.fv h1{font-size:clamp(32px,3.7vw,47px)}}
+@media (max-width:760px){.mp-kind .l{display:none}}
 /* 買取 */
 .sell{background:var(--deep);background-image:radial-gradient(120% 140% at 100% 0%,rgba(105,208,148,.35) 0%,rgba(0,87,75,0) 55%);color:#fff;border-radius:16px;padding:26px 22px;display:grid;gap:16px}
 .sell h2{color:#fff;font-size:clamp(21px,4.8vw,28px)}
@@ -776,7 +781,7 @@ dialog.tel-sheet::backdrop{background:rgba(10,30,26,.6)}
       <h2 id="why-title" class="kb">トヨタの正規ディーラーで、<br>中古車を選ぶということ</h2>
       <p class="kb">福岡トヨペットは、<wbr>新車も<wbr>扱う<wbr>トヨタの<wbr>正規ディーラー。<wbr>トヨタ認定中古車を<wbr>取り扱い、<wbr>買ったあとの<wbr>車検・点検まで<wbr>同じ<wbr>お店で<wbr>お任せいただけます。</p>
     </div>
-    <!-- 15秒の自動再生：公式YouTubeの動画から5か所を3秒ずつ（音なし・画面に入っている間だけ） -->
+    <!-- 自動再生：公式YouTubeの動画から3つの場面を約15秒ずつ（音なし・画面に入っている間だけ） -->
     <div class="digest" id="digest">
       <div class="dg-player" id="dg-player"><img src="https://i.ytimg.com/vi/qbvMJk5kQp4/hq720.jpg" alt="動画「トヨタ認定中古車の裏側に密着」の表紙" loading="lazy" width="1280" height="720"></div>
       <div class="dg-side">
@@ -2136,18 +2141,21 @@ dialog.tel-sheet::backdrop{background:rgba(10,30,26,.6)}
     return '<article class="acard"><div class="st" data-stage="' + i + '" aria-hidden="true">' + IC(ANSHIN_ICON[i], 1.5) + '</div><div class="bd"><h3><span class="num">' + (i + 1) + "</span>" + esc(a.t) + '</h3><p class="k">' + esc(a.k) + '</p><p class="kb">' + esc(a.p) + "</p>" + (a.n ? '<p class="notice">' + esc(a.n) + "</p>" : "") + videoBtn(a.v) + (i === 2 ? '<a class="more" href="' + a.link[1] + '">' + esc(a.link[0]) + "</a>" : "") + "</div></article>";
   }).join("") + '<a class="more" href="' + NINTEI + '">トヨタ認定中古車について</a>';
 
-  // ---- 15秒の自動再生：1本の動画から5か所を3秒ずつ見せる（音なし・画面に入っている間だけ） ----
-  var DG_SEC = 3, DG = [[525.3, "シートを外して、汚れを落とす"], [585, "後部座席のすき間まで洗浄"], [652.8, "エンブレムまわりも手作業で"], [705, "有資格者の検査員がチェック"], [712.6, "車両検査証明書を発行"]];
+  // ---- 自動再生：公式の動画から3つの場面を、約15秒ずつ音なしで見せる（画面に入っている間だけ） ----
+  // 場面の中はつながった映像をそのまま流す。細かく頭出しすると、そのたびにYouTubeの題名やボタンが出て見にくいため
+  var DG = [[579, 594, "シートを​外して、​床や​後部座席まで​洗浄"], [649.4, 664.4, "ボディも​エンジンルームも​きれいに​仕上げ"], [698.7, 708.3, "有資格者の​検査員が​厳しく​チェック"]];
   var dg = { p: null, ready: false, i: 0, on: false, vis: false, loading: false, seekAt: 0 }, dgBtn = $("#dg-play"), dgLis;
-  $("#dg-steps").innerHTML = DG.map(function (c) { return "<li><i></i>" + esc(c[1]) + "</li>"; }).join(""); dgLis = $$("#dg-steps li");
+  $("#dg-steps").innerHTML = DG.map(function (c, k) { return '<li><button type="button" data-dg="' + k + '"><i></i>' + esc(c[2]) + "</button></li>"; }).join(""); dgLis = $$("#dg-steps li");
   function dgUI(p) {
     dgLis.forEach(function (li, k) {
       li.className = k < dg.i ? "done" : k === dg.i ? "on" : "";
-      var bar = li.firstChild; bar.style.transform = k === dg.i ? (window.innerWidth > 760 ? "scaleY(" : "scaleX(") + p.toFixed(3) + ")" : "";
+      var b = li.firstChild; b.setAttribute("aria-current", k === dg.i ? "true" : "false");
+      b.firstChild.style.transform = k === dg.i ? (window.innerWidth > 760 ? "scaleY(" : "scaleX(") + p.toFixed(3) + ")" : "";
     });
-    $("#dg-now").textContent = DG[dg.i][1];
+    $("#dg-now").textContent = DG[dg.i][2];
   }
-  function dgBtnUI() { dgBtn.innerHTML = dg.on ? ICON_PAUSE + "止める" : ICON_PLAY + "15秒で見る"; }
+  function dgGo(i) { dg.i = i; dg.seekAt = Date.now(); dgUI(0); if (dg.ready) dg.p.seekTo(DG[i][0], true); }
+  function dgBtnUI() { dgBtn.innerHTML = dg.on ? ICON_PAUSE + "止める" : ICON_PLAY + "再生する"; }
   function loadYT() {
     return new Promise(function (res, rej) {
       if (window.YT && window.YT.Player) { res(window.YT); return; }
@@ -2165,9 +2173,9 @@ dialog.tel-sheet::backdrop{background:rgba(10,30,26,.6)}
       var d = document.createElement("div"); d.id = "dg-yt"; $("#dg-player").appendChild(d);
       dg.p = new YT.Player("dg-yt", {
         host: "https://www.youtube-nocookie.com", videoId: VIDEOS.full.id, width: "100%", height: "100%",
-        playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, fs: 0, disablekb: 1, iv_load_policy: 3, start: DG[0][0] },
+        playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, fs: 0, disablekb: 1, iv_load_policy: 3, start: Math.floor(DG[dg.i][0]) },
         events: {
-          onReady: function (e) { dg.ready = true; e.target.mute(); var f = e.target.getIframe(); if (f) { f.title = "トヨタ認定中古車ができるまで（15秒・音なし）"; f.tabIndex = -1; } if (dg.on && dg.vis) e.target.playVideo(); setInterval(dgTick, 120); },
+          onReady: function (e) { dg.ready = true; e.target.mute(); dgGo(dg.i); var f = e.target.getIframe(); if (f) { f.title = "トヨタ認定中古車ができるまで（音なし）"; f.tabIndex = -1; } if (dg.on && dg.vis) e.target.playVideo(); setInterval(dgTick, 120); },
           onStateChange: function (e) { if (e.data === 1) noCC(e.target); },
           onApiChange: function (e) { noCC(e.target); },
           onError: function () { dgBtn.hidden = true; }
@@ -2177,12 +2185,17 @@ dialog.tel-sheet::backdrop{background:rgba(10,30,26,.6)}
   }
   function dgTick() {
     if (!dg.on || !dg.vis || dg.p.getPlayerState() !== 1) return;
-    var t = dg.p.getCurrentTime(), c = DG[dg.i], inside = t >= c[0] - 0.6 && t < c[0] + DG_SEC;
-    if (inside) { dgUI(Math.max(0, Math.min(1, (t - c[0]) / DG_SEC))); return; }
-    if (Date.now() - dg.seekAt < 1500 && !(t >= c[0] + DG_SEC && t < c[0] + DG_SEC + 1.5)) return; // 頭出しの途中
-    dg.i = t < c[0] - 0.6 ? dg.i : (dg.i + 1) % DG.length;
-    dg.seekAt = Date.now(); dgUI(0); dg.p.seekTo(DG[dg.i][0], true);
+    var t = dg.p.getCurrentTime(), c = DG[dg.i];
+    if (t >= c[0] - 0.8 && t < c[1]) { dgUI(Math.max(0, (t - c[0]) / (c[1] - c[0]))); return; }
+    if (Date.now() - dg.seekAt < 1500) return; // 頭出しの途中
+    dgGo(t >= c[1] && t < c[1] + 2 ? (dg.i + 1) % DG.length : dg.i);
   }
+  // 場面の名前を押すと、その場面から
+  $("#dg-steps").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    dg.auto = false; dgGo(Number(b.getAttribute("data-dg")));
+    if (!dg.on) dgStart(); else if (dg.ready) dg.p.playVideo();
+  });
   dgBtn.addEventListener("click", function () { if (dg.on) { dg.on = false; if (dg.ready) dg.p.pauseVideo(); dgBtnUI(); } else dgStart(); });
   dgUI(0);
   var saver = navigator.connection && navigator.connection.saveData;
@@ -2239,7 +2252,7 @@ dialog.tel-sheet::backdrop{background:rgba(10,30,26,.6)}
     var s = SHOPS[shopIdx]; if (!s) return;
     panel.innerHTML = '<button type="button" class="mp-close" data-shop="-1" aria-label="閉じて、地図全体に戻る">' + ICON_X + "</button>"
       + '<div class="mp-ph"><img src="' + esc(s.photos[0].img) + '" alt="' + esc(s.name + "の" + s.photos[0].cap) + '" width="900" height="600"></div>'
-      + '<div class="mp-bd"><div class="mp-hd"><p class="mp-kind">トヨタ認定中古車・' + esc(AREA_NAME[s.region]) + "</p><h3>" + esc(s.name) + "</h3>" + countHtml(s) + "</div>"
+      + '<div class="mp-bd"><div class="mp-hd"><p class="mp-kind"><span class="l">トヨタ認定中古車・</span>' + esc(AREA_NAME[s.region]) + "</p><h3>" + esc(s.name) + "</h3>" + countHtml(s) + "</div>"
       + '<div class="mp-acts"><a class="on" href="' + routeUrl(s) + '" target="_blank" rel="noopener"><i>' + ICON_ROUTE + "</i>ルート</a>"
       + telA(s, "", "<i>" + ICON_TEL + "</i>電話") + stockA(s, "", "<i>" + ICON_CAR + "</i>在庫")
       + '<button type="button" data-to-detail><i>' + ICON_DOWN + "</i>くわしく</button></div>"
