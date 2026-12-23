@@ -2,49 +2,49 @@
  "version": 1,
  "dealer": "18101",
  "source": "GAZOO DealerU-Car",
- "updatedAt": "2026-12-23T11:52:09.876Z",
+ "updatedAt": "2026-12-23T21:48:52.169Z",
  "stats": {
-  "total": 450,
-  "cert": 259,
-  "certLight": 41,
-  "hybrid": 223,
-  "newArrivals": 95,
+  "total": 466,
+  "cert": 269,
+  "certLight": 43,
+  "hybrid": 233,
+  "newArrivals": 94,
   "genres": {
-   "minivan": 110,
+   "minivan": 116,
    "sedan": 42,
-   "suv": 164,
+   "suv": 168,
    "small": 41,
-   "compact": 73,
-   "business": 24,
-   "wagon": 6,
+   "compact": 76,
+   "business": 25,
+   "wagon": 7,
    "sports": 5
   },
   "under100": 62,
   "premium": 60,
   "shops": {
-   "U-Car総合センター": 40,
-   "博多南店": 51,
-   "福岡西店": 77,
+   "U-Car総合センター": 41,
+   "八幡店": 63,
+   "博多南店": 53,
+   "福岡西店": 79,
    "小倉東店": 69,
-   "飯塚店": 59,
-   "八幡店": 64,
-   "久留米インター店": 47,
-   "福岡インター店": 43
+   "飯塚店": 61,
+   "久留米インター店": 52,
+   "福岡インター店": 48
   },
   "newByShop": {
    "U-Car総合センター": 5,
-   "博多南店": 14,
-   "福岡西店": 20,
-   "小倉東店": 17,
-   "飯塚店": 8,
-   "八幡店": 13,
-   "久留米インター店": 7,
-   "福岡インター店": 11
+   "八幡店": 11,
+   "博多南店": 16,
+   "福岡西店": 16,
+   "小倉東店": 15,
+   "飯塚店": 10,
+   "久留米インター店": 9,
+   "福岡インター店": 12
   },
   "priceBands": {
-   "200-300": 128,
-   "100-200": 142,
-   "300~": 118,
+   "200-300": 133,
+   "100-200": 150,
+   "300~": 121,
    "~50": 20,
    "50-100": 42
   },
@@ -52,7 +52,7 @@
    [
     "シエンタ",
     "シエンタ",
-    36
+    39
    ],
    [
     "ヤリスクロス",
@@ -62,17 +62,22 @@
    [
     "アルファード",
     "アルファード",
-    31
+    32
    ],
    [
     "アクア",
     "アクア",
+    30
+   ],
+   [
+    "ハリアー",
+    "ハリアー",
     29
    ],
    [
-    "ハリアー",
-    "ハリアー",
-    27
+    "ヴォクシー",
+    "ヴォクシー",
+    21
    ],
    [
     "ライズ",
@@ -80,14 +85,14 @@
     19
    ],
    [
-    "ヴォクシー",
-    "ヴォクシー",
-    19
+    "ハイエースバン",
+    "ハイエースバン",
+    18
    ],
    [
-    "ハイエースバン",
-    "ハイエースバン",
-    17
+    "プリウス",
+    "プリウス",
+    15
    ],
    [
     "ランドクルーザー・プラド",
@@ -95,11 +100,6 @@
     15
    ],
    [
-    "プリウス",
-    "プリウス",
-    14
-   ],
-   [
     "カローラクロス",
     "カローラクロス",
     14
@@ -107,7 +107,7 @@
    [
     "ルーミー",
     "ルーミー",
-    11
+    12
    ],
    [
     "ノア",
@@ -120,24 +120,24 @@
     9
    ],
    [
+    "C-HR",
+    "Ｃ－ＨＲ",
+    9
+   ],
+   [
     "ヤリス",
     "ヤリス",
     9
    ],
    [
-    "クラウン",
-    "クラウン",
-    7
-   ],
-   [
-    "C-HR",
-    "Ｃ－ＨＲ",
-    7
-   ],
-   [
     "カローラアクシオ",
     "カローラアクシオ",
     7
+   ],
+   [
+    "クラウン",
+    "クラウン",
+    6
    ],
    [
     "ヴェルファイア",
@@ -176,11 +176,12 @@
    "9062627",
    "9062554",
    "9062546",
+   "9062481",
+   "9062449",
    "9062414",
    "9062392",
    "9062376",
    "9062350",
-   "9062325",
    "9062309",
    "9062279",
    "9062244",
@@ -189,7 +190,6 @@
    "9062210",
    "9062201",
    "9062180",
-   "9062163",
    "9062155",
    "9062147",
    "9062139"
@@ -197,6 +197,7 @@
   "minivan": [
    "9062627",
    "9062554",
+   "9062481",
    "9062414",
    "9062309",
    "9062210",
@@ -205,10 +206,10 @@
    "9061965",
    "9061949",
    "9061884",
-   "9061868",
-   "9061728"
+   "9061868"
   ],
   "suv": [
+   "9062449",
    "9062392",
    "9062350",
    "9062325",
@@ -219,8 +220,7 @@
    "9061671",
    "9061591",
    "9061515",
-   "9061493",
-   "9061477"
+   "9061493"
   ],
   "compact": [
    "9062295",
@@ -261,13 +261,14 @@
    "9061698",
    "9061311",
    "9060292",
-   "8404311",
-   "8403706"
+   "8405776",
+   "8404311"
   ],
   "wagon": [
    "9062139",
    "9061884",
    "9059880",
+   "8405849",
    "8403650",
    "8399792",
    "8398991"
@@ -287,14 +288,15 @@
    "9061795",
    "9061574",
    "8403439",
+   "8403285",
    "8403277",
    "8402254",
    "8401533",
-   "8401509",
-   "8401495"
+   "8401509"
   ],
   "hybrid": [
    "9062546",
+   "9062481",
    "9062392",
    "9062376",
    "9062309",
@@ -304,8 +306,7 @@
    "9062139",
    "9062091",
    "9062082",
-   "9062066",
-   "9062058"
+   "9062066"
   ],
   "under100": [
    "9062317",
@@ -323,6 +324,7 @@
   ],
   "premium": [
    "9062201",
+   "8405598",
    "8405121",
    "8405091",
    "8404761",
@@ -330,8 +332,7 @@
    "8403439",
    "8403153",
    "8403145",
-   "8402866",
-   "8402807"
+   "8402866"
   ],
   "band-b1": [
    "9062317",
@@ -363,6 +364,7 @@
   ],
   "band-b3": [
    "9062546",
+   "9062449",
    "9062392",
    "9062325",
    "9062287",
@@ -372,8 +374,7 @@
    "9062082",
    "9062066",
    "9062058",
-   "9061990",
-   "9061922"
+   "9061990"
   ],
   "band-b4": [
    "9062627",
@@ -390,18 +391,18 @@
    "9060888"
   ],
   "band-b5": [
+   "9062481",
    "9062376",
    "9062309",
    "9062210",
    "9062201",
    "9060861",
    "9060616",
+   "8405628",
+   "8405598",
    "8405521",
    "8405121",
-   "8405091",
-   "8405059",
-   "8404761",
-   "8404290"
+   "8405091"
   ],
   "shop-U-Car総合センター": [
    "9062627",
@@ -409,11 +410,17 @@
    "9062546",
    "9062325"
   ],
+  "shop-八幡店": [
+   "9062481",
+   "9062228",
+   "9062163",
+   "9061051"
+  ],
   "shop-博多南店": [
+   "9062449",
    "9062414",
    "9062309",
-   "9062082",
-   "9061965"
+   "9062082"
   ],
   "shop-福岡西店": [
    "9062392",
@@ -424,20 +431,14 @@
   "shop-小倉東店": [
    "9062350",
    "9062201",
-   "9062139",
-   "9062091"
+   "9062155",
+   "9062139"
   ],
   "shop-飯塚店": [
    "9062279",
    "9062147",
    "9062031",
    "9061990"
-  ],
-  "shop-八幡店": [
-   "9062228",
-   "9061051",
-   "9060811",
-   "9060560"
   ],
   "shop-久留米インター店": [
    "9062210",
@@ -587,39 +588,6 @@
    "listedAt": "2026-12-08T17:05:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018401002&Sdlr=18101"
   },
-  "8401495": {
-   "id": "8401495",
-   "model": "ハイエースバン",
-   "modelRaw": "ハイエースバン",
-   "name": "ハイエースV DX",
-   "comment": "人気のハイエースバン3/6人乗りディーゼル!当社の社用車でした",
-   "shop": "福岡インター店",
-   "tel": "092-938-1422",
-   "image": "https://gazoo.com/U-Car/carImg/18101/8401495/84014952026120814494401_L.jpg",
-   "priceTotal": 249.5,
-   "priceVehicle": 241.9,
-   "fee": 7.6,
-   "year": 2022,
-   "shaken": "2027年8月",
-   "km": "43,000km",
-   "score": "3.5",
-   "color": "白",
-   "warranty": [
-    "ロングラン保証付"
-   ],
-   "supportCar": true,
-   "view360": true,
-   "isNew": false,
-   "cert": "standard",
-   "hybrid": false,
-   "genres": [
-    "business"
-   ],
-   "maintenance": true,
-   "repair": "なし",
-   "listedAt": "2026-12-08T14:49:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018401495&Sdlr=18101"
-  },
   "8401509": {
    "id": "8401509",
    "model": "ハイエースバン",
@@ -719,40 +687,6 @@
    "repair": "なし",
    "listedAt": "2026-12-11T11:55:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018402254&Sdlr=18101"
-  },
-  "8402807": {
-   "id": "8402807",
-   "model": "アルファード",
-   "modelRaw": "アルファード",
-   "name": "アルファードHEVエグゼクティブ",
-   "comment": "トヨタ人気の高級ミニバン　これぞVIP仕様!豪華な内装でリラックス",
-   "shop": "福岡インター店",
-   "tel": "092-938-1422",
-   "image": "https://gazoo.com/U-Car/carImg/18101/8402807/84028072026121214581101_L.jpg",
-   "priceTotal": 436,
-   "priceVehicle": 423.2,
-   "fee": 12.8,
-   "year": 2018,
-   "shaken": "車検整備付",
-   "km": "39,000km",
-   "score": "3.5",
-   "color": "パール",
-   "warranty": [
-    "ロングラン保証付",
-    "ハイブリッド保証付"
-   ],
-   "supportCar": true,
-   "view360": true,
-   "isNew": false,
-   "cert": "standard",
-   "hybrid": true,
-   "genres": [
-    "minivan"
-   ],
-   "maintenance": true,
-   "repair": "なし",
-   "listedAt": "2026-12-12T14:58:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018402807&Sdlr=18101"
   },
   "8402866": {
    "id": "8402866",
@@ -888,6 +822,39 @@
    "listedAt": "2026-12-12T17:22:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018403277&Sdlr=18101"
   },
+  "8403285": {
+   "id": "8403285",
+   "model": "ハイエースバン",
+   "modelRaw": "ハイエースバン",
+   "name": "ハイエースV DX",
+   "comment": "人気のハイエースバン　3/6人乗りディーゼル!当社の社用車でした",
+   "shop": "博多南店",
+   "tel": "092-581-3131",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8403285/84032852026122316571301_L.jpg",
+   "priceTotal": 250.3,
+   "priceVehicle": 242.6,
+   "fee": 7.7,
+   "year": 2022,
+   "shaken": "2027年7月",
+   "km": "40,000km",
+   "score": "3.5",
+   "color": "白",
+   "warranty": [
+    "ロングラン保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": true,
+   "cert": "standard",
+   "hybrid": false,
+   "genres": [
+    "business"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-23T16:57:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018403285&Sdlr=18101"
+  },
   "8403439": {
    "id": "8403439",
    "model": "ハイエースバン",
@@ -953,40 +920,6 @@
    "repair": "なし",
    "listedAt": "2026-12-15T17:20:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018403650&Sdlr=18101"
-  },
-  "8403706": {
-   "id": "8403706",
-   "model": "プリウス",
-   "modelRaw": "プリウス",
-   "name": "プリウス G",
-   "comment": "街中で視線を集める、美しいシルエット　燃費があなたの力強い味方です",
-   "shop": "八幡店",
-   "tel": "093-621-5352",
-   "image": "https://gazoo.com/U-Car/carImg/18101/8403706/84037062026121615332101_L.jpg",
-   "priceTotal": 240.2,
-   "priceVehicle": 228,
-   "fee": 12.2,
-   "year": 2024,
-   "shaken": "車検整備付",
-   "km": "53,000km",
-   "score": "4",
-   "color": "パール",
-   "warranty": [
-    "ロングラン保証付",
-    "ハイブリッド保証付"
-   ],
-   "supportCar": true,
-   "view360": true,
-   "isNew": true,
-   "cert": "standard",
-   "hybrid": true,
-   "genres": [
-    "sedan"
-   ],
-   "maintenance": true,
-   "repair": "なし",
-   "listedAt": "2026-12-16T15:33:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018403706&Sdlr=18101"
   },
   "8403773": {
    "id": "8403773",
@@ -1054,48 +987,14 @@
    "listedAt": "2026-12-17T15:38:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018404273&Sdlr=18101"
   },
-  "8404290": {
-   "id": "8404290",
-   "model": "ノア",
-   "modelRaw": "ノア",
-   "name": "ノアHEV S-Z",
-   "comment": "大人気の7人乗りミニバン・NOAH　使い勝手も運転しやすさもおすすめ",
-   "shop": "久留米インター店",
-   "tel": "0942-44-6144",
-   "image": "https://gazoo.com/U-Car/carImg/18101/8404290/84042902026121815303101_L.jpg",
-   "priceTotal": 346,
-   "priceVehicle": 332.8,
-   "fee": 13.2,
-   "year": 2023,
-   "shaken": "車検整備付",
-   "km": "35,000km",
-   "score": "3.5",
-   "color": "黒",
-   "warranty": [
-    "ロングラン保証付",
-    "ハイブリッド保証付"
-   ],
-   "supportCar": true,
-   "view360": true,
-   "isNew": true,
-   "cert": "standard",
-   "hybrid": true,
-   "genres": [
-    "minivan"
-   ],
-   "maintenance": true,
-   "repair": "なし",
-   "listedAt": "2026-12-18T15:30:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018404290&Sdlr=18101"
-  },
   "8404311": {
    "id": "8404311",
    "model": "プリウス",
    "modelRaw": "プリウス",
    "name": "プリウスSセーフティープラスツートン",
    "comment": "トヨタ自慢のハイブリッド　人気のプリウス!オシャレな白黒2色ボディ",
-   "shop": "八幡店",
-   "tel": "093-621-5352",
+   "shop": "久留米インター店",
+   "tel": "0942-44-6144",
    "image": "https://gazoo.com/U-Car/carImg/18101/8404311/84043112026121814513601_L.jpg",
    "priceTotal": 151,
    "priceVehicle": 139.8,
@@ -1128,8 +1027,8 @@
    "modelRaw": "アルファード",
    "name": "アルファードHEV Z",
    "comment": "快適な室内・高い走行性能!ついつい遠出したくなるトヨタの高級ミニバン",
-   "shop": "福岡インター店",
-   "tel": "092-938-1422",
+   "shop": "飯塚店",
+   "tel": "0948-82-2594",
    "image": "https://gazoo.com/U-Car/carImg/18101/8404761/84047612026122214542401_L.jpg",
    "priceTotal": 556.1,
    "priceVehicle": 541.4,
@@ -1155,39 +1054,6 @@
    "repair": "なし",
    "listedAt": "2026-12-22T14:54:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018404761&Sdlr=18101"
-  },
-  "8405059": {
-   "id": "8405059",
-   "model": "アルファード",
-   "modelRaw": "アルファード",
-   "name": "アルファード S Cパッケージ",
-   "comment": "人気の高級ミニバン・アルファード　誰もが憧れる存在感と、快適な室内空間",
-   "shop": "久留米インター店",
-   "tel": "0942-44-6144",
-   "image": "https://gazoo.com/U-Car/carImg/18101/8405059/84050592026121916483301_L.jpg",
-   "priceTotal": 386.7,
-   "priceVehicle": 372.4,
-   "fee": 14.3,
-   "year": 2022,
-   "shaken": "車検整備付",
-   "km": "37,000km",
-   "score": "3.5",
-   "color": "黒",
-   "warranty": [
-    "ロングラン保証付"
-   ],
-   "supportCar": true,
-   "view360": true,
-   "isNew": true,
-   "cert": "standard",
-   "hybrid": false,
-   "genres": [
-    "minivan"
-   ],
-   "maintenance": true,
-   "repair": "なし",
-   "listedAt": "2026-12-19T16:48:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405059&Sdlr=18101"
   },
   "8405091": {
    "id": "8405091",
@@ -1325,6 +1191,141 @@
    "listedAt": "2026-12-22T16:39:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405521&Sdlr=18101"
   },
+  "8405598": {
+   "id": "8405598",
+   "model": "アルファード",
+   "modelRaw": "アルファード",
+   "name": "アルファード S Cパッケージ",
+   "comment": "人気高級ミニバン・アルファード　上質インテリア!移動をくつろぎに変える",
+   "shop": "福岡インター店",
+   "tel": "092-938-1422",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8405598/84055982026122215135901_L.jpg",
+   "priceTotal": 438.8,
+   "priceVehicle": 429.7,
+   "fee": 9.1,
+   "year": 2023,
+   "shaken": "2028年3月",
+   "km": "23,000km",
+   "score": "4",
+   "color": "黒",
+   "warranty": [
+    "ロングラン保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": true,
+   "cert": "standard",
+   "hybrid": false,
+   "genres": [
+    "minivan"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-22T15:13:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405598&Sdlr=18101"
+  },
+  "8405628": {
+   "id": "8405628",
+   "model": "ハリアー",
+   "modelRaw": "ハリアー",
+   "name": "ハリアーHEV G",
+   "comment": "人気のSUV・ハリアーハイブリッド　ドライブに行きたくなる快適さ",
+   "shop": "福岡西店",
+   "tel": "092-894-8639",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8405628/84056282026122314295001_L.jpg",
+   "priceTotal": 309.1,
+   "priceVehicle": 295.8,
+   "fee": 13.3,
+   "year": 2023,
+   "shaken": "車検整備付",
+   "km": "30,000km",
+   "score": "4",
+   "color": "黒",
+   "warranty": [
+    "ロングラン保証付",
+    "ハイブリッド保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": true,
+   "cert": "standard",
+   "hybrid": true,
+   "genres": [
+    "suv"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-23T14:29:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405628&Sdlr=18101"
+  },
+  "8405776": {
+   "id": "8405776",
+   "model": "プリウス",
+   "modelRaw": "プリウス",
+   "name": "プリウス Sセーフティープラス2",
+   "comment": "燃費の良さに加えて安全装備充実のプリウス　大切な人を守る安心のクルマ",
+   "shop": "飯塚店",
+   "tel": "0948-82-2594",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8405776/84057762026122216423601_L.jpg",
+   "priceTotal": 150.9,
+   "priceVehicle": 138.9,
+   "fee": 12,
+   "year": 2021,
+   "shaken": "車検整備付",
+   "km": "111,000km",
+   "score": "4",
+   "color": "シルバー",
+   "warranty": [
+    "ロングラン保証付",
+    "ハイブリッド保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": true,
+   "cert": "light",
+   "hybrid": true,
+   "genres": [
+    "sedan"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-22T16:42:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405776&Sdlr=18101"
+  },
+  "8405849": {
+   "id": "8405849",
+   "model": "カローラツーリング",
+   "modelRaw": "カローラツーリング",
+   "name": "カローラツーリングHEV WxB",
+   "comment": "スポーティなデザインに白と黒のコントラストが魅力!実用性高い人気ワゴン",
+   "shop": "久留米インター店",
+   "tel": "0942-44-6144",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8405849/84058492026122217050901_L.jpg",
+   "priceTotal": 251.1,
+   "priceVehicle": 238.9,
+   "fee": 12.2,
+   "year": 2024,
+   "shaken": "車検整備付",
+   "km": "22,000km",
+   "score": "4.5",
+   "color": "パール",
+   "warranty": [
+    "ロングラン保証付",
+    "ハイブリッド保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": true,
+   "cert": "standard",
+   "hybrid": true,
+   "genres": [
+    "wagon"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-22T17:05:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405849&Sdlr=18101"
+  },
   "9059880": {
    "id": "9059880",
    "model": "プリウスα",
@@ -1388,39 +1389,6 @@
    "listedAt": "2026-10-27T17:11:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019060292&Sdlr=18101"
   },
-  "9060560": {
-   "id": "9060560",
-   "model": "アクア",
-   "modelRaw": "アクア",
-   "name": "アクア Gブラックソフトレザーセレク",
-   "comment": "トヨタ自慢のハイブリッド　人気のアクア!レザーシートの上質なインテリア",
-   "shop": "八幡店",
-   "tel": "093-621-5352",
-   "image": "https://gazoo.com/U-Car/carImg/18101/9060560/90605602026110719270001_L.jpg",
-   "priceTotal": 61.8,
-   "priceVehicle": 49.8,
-   "fee": 12,
-   "year": 2014,
-   "shaken": "車検整備付",
-   "km": "84,000km",
-   "score": null,
-   "color": "シルバー",
-   "warranty": [
-    "ロングラン保証付"
-   ],
-   "supportCar": false,
-   "view360": true,
-   "isNew": false,
-   "cert": "",
-   "hybrid": true,
-   "genres": [
-    "compact"
-   ],
-   "maintenance": true,
-   "repair": "なし",
-   "listedAt": "2026-11-07T19:27:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181019060560&Sdlr=18101"
-  },
   "9060616": {
    "id": "9060616",
    "model": "ランドクルーザー・プラド",
@@ -1453,39 +1421,6 @@
    "repair": "あり",
    "listedAt": "2026-11-11T15:33:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019060616&Sdlr=18101"
-  },
-  "9060811": {
-   "id": "9060811",
-   "model": "アクア",
-   "modelRaw": "アクア",
-   "name": "アクア G",
-   "comment": "トヨタ自慢のハイブリッド　毎日使う相棒としての親しみやすさがあります",
-   "shop": "八幡店",
-   "tel": "093-621-5352",
-   "image": "https://gazoo.com/U-Car/carImg/18101/9060811/90608112026111515252801_L.jpg",
-   "priceTotal": 90.7,
-   "priceVehicle": 82.5,
-   "fee": 8.2,
-   "year": 2021,
-   "shaken": "2028年10月",
-   "km": "126,000km",
-   "score": null,
-   "color": "ベージュ",
-   "warranty": [
-    "ロングラン保証付"
-   ],
-   "supportCar": true,
-   "view360": true,
-   "isNew": false,
-   "cert": "",
-   "hybrid": true,
-   "genres": [
-    "compact"
-   ],
-   "maintenance": true,
-   "repair": "あり",
-   "listedAt": "2026-11-15T15:25:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181019060811&Sdlr=18101"
   },
   "9060861": {
    "id": "9060861",
@@ -1716,37 +1651,6 @@
    "repair": "なし",
    "listedAt": "2026-11-25T11:37:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019061400&Sdlr=18101"
-  },
-  "9061477": {
-   "id": "9061477",
-   "model": "ヤリスクロス",
-   "modelRaw": "ヤリスクロス",
-   "name": "ヤリスクロス Z",
-   "comment": "",
-   "shop": "U-Car総合センター",
-   "tel": "092-938-1411",
-   "image": "https://gazoo.com/U-Car/carImg/18101/9061477/90614772026112516395701_L.jpg",
-   "priceTotal": 167.5,
-   "priceVehicle": 159.8,
-   "fee": 7.7,
-   "year": 2020,
-   "shaken": "2027年11月",
-   "km": "101,000km",
-   "score": null,
-   "color": "黒",
-   "warranty": [],
-   "supportCar": true,
-   "view360": false,
-   "isNew": false,
-   "cert": "",
-   "hybrid": false,
-   "genres": [
-    "suv"
-   ],
-   "maintenance": false,
-   "repair": "なし",
-   "listedAt": "2026-11-25T16:39:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181019061477&Sdlr=18101"
   },
   "9061493": {
    "id": "9061493",
@@ -2075,9 +1979,9 @@
    "shop": "小倉東店",
    "tel": "093-472-1234",
    "image": "https://gazoo.com/U-Car/carImg/18101/9061795/90617952026120914140501_L.jpg",
-   "priceTotal": 252.3,
+   "priceTotal": 252.2,
    "priceVehicle": 244.8,
-   "fee": 7.5,
+   "fee": 7.4,
    "year": 2021,
    "shaken": "2027年8月",
    "km": "91,000km",
@@ -2108,9 +2012,9 @@
    "shop": "小倉東店",
    "tel": "093-472-1234",
    "image": "https://gazoo.com/U-Car/carImg/18101/9061817/90618172026121113593901_L.jpg",
-   "priceTotal": 53,
+   "priceTotal": 52.9,
    "priceVehicle": 45.7,
-   "fee": 7.3,
+   "fee": 7.2,
    "year": 2017,
    "shaken": "2028年6月",
    "km": "87,000km",
@@ -2577,7 +2481,7 @@
    ],
    "supportCar": true,
    "view360": true,
-   "isNew": true,
+   "isNew": false,
    "cert": "",
    "hybrid": false,
    "genres": [
@@ -2677,7 +2581,7 @@
    ],
    "supportCar": true,
    "view360": true,
-   "isNew": true,
+   "isNew": false,
    "cert": "",
    "hybrid": false,
    "genres": [
@@ -2743,7 +2647,7 @@
    ],
    "supportCar": false,
    "view360": true,
-   "isNew": true,
+   "isNew": false,
    "cert": "",
    "hybrid": true,
    "genres": [
@@ -2809,7 +2713,7 @@
    ],
    "supportCar": true,
    "view360": true,
-   "isNew": true,
+   "isNew": false,
    "cert": "",
    "hybrid": true,
    "genres": [
@@ -2842,7 +2746,7 @@
    ],
    "supportCar": true,
    "view360": true,
-   "isNew": true,
+   "isNew": false,
    "cert": "",
    "hybrid": true,
    "genres": [
@@ -2959,8 +2863,8 @@
    "modelRaw": "エブリィワゴン",
    "name": "エブリィW PZターボ",
    "comment": "たっぷり積める!ゆったり乗れる!大空間!スズキの軽 エブリィワゴン",
-   "shop": "福岡西店",
-   "tel": "092-894-8639",
+   "shop": "小倉東店",
+   "tel": "093-472-1234",
    "image": "https://gazoo.com/U-Car/carImg/18101/9062155/90621552026121717294901_L.jpg",
    "priceTotal": 89.5,
    "priceVehicle": 82.3,
@@ -2992,8 +2896,8 @@
    "modelRaw": "ミニキャブバン",
    "name": "ミニキャブV G",
    "comment": "三菱の軽商用バン　広い荷室と積載性能で仕事からアウトドアまで大活躍!",
-   "shop": "福岡西店",
-   "tel": "092-894-8639",
+   "shop": "八幡店",
+   "tel": "093-621-5352",
    "image": "https://gazoo.com/U-Car/carImg/18101/9062163/90621632026121616573901_L.jpg",
    "priceTotal": 56.9,
    "priceVehicle": 49.8,
@@ -3008,7 +2912,7 @@
    ],
    "supportCar": false,
    "view360": true,
-   "isNew": true,
+   "isNew": false,
    "cert": "",
    "hybrid": false,
    "genres": [
@@ -3426,7 +3330,7 @@
    "warranty": [],
    "supportCar": true,
    "view360": false,
-   "isNew": true,
+   "isNew": false,
    "cert": "",
    "hybrid": false,
    "genres": [
@@ -3568,6 +3472,72 @@
    "repair": "あり",
    "listedAt": "2026-12-19T15:54:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062414&Sdlr=18101"
+  },
+  "9062449": {
+   "id": "9062449",
+   "model": "ハリアー",
+   "modelRaw": "ハリアー",
+   "name": "ハリアー プレミアム",
+   "comment": "60系ハリアー上級モデル　快適な乗り味でロングドライブも楽しくなる",
+   "shop": "博多南店",
+   "tel": "092-581-3131",
+   "image": "https://gazoo.com/U-Car/carImg/18101/9062449/90624492026122215102901_L.jpg",
+   "priceTotal": 166.9,
+   "priceVehicle": 153.8,
+   "fee": 13.1,
+   "year": 2017,
+   "shaken": "車検整備付",
+   "km": "83,000km",
+   "score": null,
+   "color": "黒",
+   "warranty": [
+    "ロングラン保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": true,
+   "cert": "",
+   "hybrid": false,
+   "genres": [
+    "suv"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-22T15:10:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062449&Sdlr=18101"
+  },
+  "9062481": {
+   "id": "9062481",
+   "model": "ヴォクシー",
+   "modelRaw": "ヴォクシー",
+   "name": "ヴォクシーHEV S-Z",
+   "comment": "さまざまなシーンで大活躍!充実した装備と内外装の質感が大人気!",
+   "shop": "八幡店",
+   "tel": "093-621-5352",
+   "image": "https://gazoo.com/U-Car/carImg/18101/9062481/90624812026122314340601_L.jpg",
+   "priceTotal": 331,
+   "priceVehicle": 317.8,
+   "fee": 13.2,
+   "year": 2022,
+   "shaken": "車検整備付",
+   "km": "27,000km",
+   "score": null,
+   "color": "パール",
+   "warranty": [
+    "ロングラン保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": true,
+   "cert": "",
+   "hybrid": true,
+   "genres": [
+    "minivan"
+   ],
+   "maintenance": true,
+   "repair": "あり",
+   "listedAt": "2026-12-23T14:34:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062481&Sdlr=18101"
   },
   "9062546": {
    "id": "9062546",
