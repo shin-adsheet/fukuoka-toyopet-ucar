@@ -1,0 +1,79 @@
+# 中古車トップページの自動更新（「Gazoo自動更新」と同じ仕組み）
+#   data/latest.json … GAZOOの全在庫から、新着・ジャンル別・予算別・店舗別の一覧と、店舗ごとの在庫台数
+#   data/news.json   … 公式サイトから、中古車フェア・店舗ブログ・店長紹介
+# 更新する時刻は日本時間の 6・10・13・16・20時（data/settings.json の latestHours で変更できます）。
+# GitHubの定期実行は数時間遅れることがあるため、こまめに起動して
+# 「予定時刻を過ぎてまだ動いていなければ動かす」方式にしています。
+# すぐ更新したいとき： Actions タブ →「中古車トップ自動更新」→「Run workflow」
+name: 中古車トップ自動更新
+
+on:
+  schedule:
+    - cron: "13,43 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update-latest-stock.mjs"
+      - "scripts/update-news.mjs"
+      - ".github/workflows/update-ucar-top.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ucar-top
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # 定期実行のときだけ時刻で判定し、手動・プログラム変更のときはすぐ動かす
+      EVENT_NAME: ${{ github.event_name == 'schedule' && 'schedule' || 'workflow_dispatch' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: 読み取り処理を確認
+        run: |
+          node scripts/test-latest.mjs
+          node scripts/test-news.mjs
+
+      - name: 在庫（GAZOO）を更新
+        id: stock
+        run: node scripts/update-latest-stock.mjs
+
+      # 在庫の更新に失敗しても、最新情報の更新と保存は続ける
+      - name: 最新情報・店長（公式サイト）を更新
+        if: ${{ !cancelled() && (steps.stock.outcome == 'success' || steps.stock.outcome == 'failure') }}
+        run: node scripts/update-news.mjs
+
+      - name: 変更があれば保存
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "gazoo-bot"
+          git config user.email "actions@users.noreply.github.com"
+          for f in data/latest.json data/latest-state.json data/news.json data/news-state.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "変更はありませんでした"
+            exit 0
+          fi
+          git commit -m "自動更新: 中古車トップの在庫・最新情報"
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            echo "他の更新が入ったため取り込んで再試行します（${i}回目）"
+            git pull --rebase origin main
+            sleep 5
+          done
+          echo "::error::保存できませんでした"
+          exit 1
+
+      - name: 止まっていないか確認
+        run: node scripts/check-freshness.mjs
