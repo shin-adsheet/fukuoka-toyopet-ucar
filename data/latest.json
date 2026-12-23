@@ -2,7 +2,7 @@
  "version": 1,
  "dealer": "18101",
  "source": "GAZOO DealerU-Car",
- "updatedAt": "2026-12-23T10:28:28.023Z",
+ "updatedAt": "2026-12-23T11:52:09.876Z",
  "stats": {
   "total": 450,
   "cert": 259,
@@ -1342,9 +1342,7 @@
    "km": "154,000km",
    "score": null,
    "color": "黒",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": false,
    "view360": false,
    "isNew": false,
@@ -1376,9 +1374,7 @@
    "km": "168,000km",
    "score": null,
    "color": "シルバー",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": false,
    "view360": false,
    "isNew": false,
@@ -1640,9 +1636,7 @@
    "km": "75,000km",
    "score": null,
    "color": "シルバー",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": true,
    "view360": false,
    "isNew": false,
@@ -1740,9 +1734,7 @@
    "km": "101,000km",
    "score": null,
    "color": "黒",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": true,
    "view360": false,
    "isNew": false,
@@ -1773,9 +1765,7 @@
    "km": "127,000km",
    "score": null,
    "color": "パール",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": true,
    "view360": false,
    "isNew": false,
@@ -1806,9 +1796,7 @@
    "km": "124,000km",
    "score": null,
    "color": "黒",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": true,
    "view360": false,
    "isNew": false,
@@ -1971,9 +1959,7 @@
    "km": "123,000km",
    "score": null,
    "color": "赤",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": true,
    "view360": false,
    "isNew": false,
@@ -2004,9 +1990,7 @@
    "km": "152,000km",
    "score": null,
    "color": "茶",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": true,
    "view360": false,
    "isNew": false,
@@ -2037,9 +2021,7 @@
    "km": "89,000km",
    "score": null,
    "color": "パール",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": false,
    "view360": false,
    "isNew": false,
@@ -2070,9 +2052,7 @@
    "km": "75,000km",
    "score": null,
    "color": "パール",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": true,
    "view360": false,
    "isNew": false,
@@ -2169,9 +2149,7 @@
    "km": "87,000km",
    "score": null,
    "color": "シルバー",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": true,
    "view360": false,
    "isNew": false,
@@ -2202,9 +2180,7 @@
    "km": "65,000km",
    "score": null,
    "color": "シルバー",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": false,
    "view360": false,
    "isNew": false,
@@ -2301,9 +2277,7 @@
    "km": "177,000km",
    "score": null,
    "color": "白",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": false,
    "view360": false,
    "isNew": false,
@@ -2435,9 +2409,7 @@
    "km": "65,000km",
    "score": null,
    "color": "パール",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": true,
    "view360": false,
    "isNew": false,
@@ -3065,9 +3037,7 @@
    "km": "56,000km",
    "score": null,
    "color": "パール",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": false,
    "view360": false,
    "isNew": true,
@@ -3263,9 +3233,7 @@
    "km": "99,000km",
    "score": null,
    "color": "赤",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": false,
    "view360": false,
    "isNew": false,
@@ -3329,9 +3297,7 @@
    "km": "114,000km",
    "score": null,
    "color": "黒",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": true,
    "view360": false,
    "isNew": false,
@@ -3362,9 +3328,7 @@
    "km": "51,000km",
    "score": null,
    "color": "ピンク",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": true,
    "view360": false,
    "isNew": false,
@@ -3428,9 +3392,7 @@
    "km": "103,000km",
    "score": null,
    "color": "ピンク",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": true,
    "view360": false,
    "isNew": false,
@@ -3461,9 +3423,7 @@
    "km": "79,000km",
    "score": null,
    "color": "パール",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": true,
    "view360": false,
    "isNew": true,
@@ -3626,9 +3586,7 @@
    "km": "164,000km",
    "score": null,
    "color": "パール",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": true,
    "view360": false,
    "isNew": true,
@@ -3659,9 +3617,7 @@
    "km": "40,000km",
    "score": null,
    "color": "黒",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": true,
    "view360": false,
    "isNew": true,
@@ -3692,9 +3648,7 @@
    "km": "44,000km",
    "score": null,
    "color": "パール",
-   "warranty": [
-    "保証なし"
-   ],
+   "warranty": [],
    "supportCar": true,
    "view360": false,
    "isNew": true,
