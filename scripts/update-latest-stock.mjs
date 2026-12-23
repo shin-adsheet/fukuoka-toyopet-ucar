@@ -133,7 +133,8 @@ export function toCar(c, tags = {}) {
     km: nfkc((c.mileageList || []).join("")),
     score: c.totalScore && c.totalScore !== "-" ? String(c.totalScore) : null,
     color: nfkc(c.searchColorNm),
-    warranty: (c.warList || []).map(nfkc).filter(Boolean),
+    // GAZOOは保証がない車にも「保証なし」という値を入れてくるので、保証がある分だけを残す
+    warranty: (c.warList || []).map(nfkc).filter((w) => w && !/なし/.test(w)),
     supportCar: !!c.sapocarImageAlt,
     view360: c.view360Flg === "1",
     isNew: c.newIconDispFlg === "1",

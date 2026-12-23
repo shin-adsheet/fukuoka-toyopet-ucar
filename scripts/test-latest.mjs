@@ -34,6 +34,7 @@ assert.equal(c.image, "https://gazoo.com/U-Car/carImg/18101/8397714/839771420261
 assert.equal(c.url, "https://gazoo.com/DealerU-Car/detail?Id=181018397714&Sdlr=18101");
 assert.equal(c.comment, "人気の高級ミニバン　快適");
 assert.deepEqual(c.warranty, ["ロングラン保証付"]);
+assert.deepEqual(toCar({ ...apiCar("1"), warList: ["保証なし"] }, {}).warranty, [], "「保証なし」を保証ありとして扱わない");
 assert.equal(c.shaken, "車検整備付");
 
 // ---- GAZOOとのやりとり（にせのGAZOOで確認） ----
