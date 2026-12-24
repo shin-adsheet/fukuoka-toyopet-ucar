@@ -167,6 +167,8 @@ export function buildLatest({ all, genreMap = {}, hybridIds = new Set(), now = n
   const lists = {};
   const take = (key, arr) => { lists[key] = arr.slice(0, LIST_SIZE[key] || DEFAULT_LIST_SIZE).map((c) => c.id); };
   take("new", priced.filter((c) => c.isNew).length ? priced.filter((c) => c.isNew) : priced);
+  // 新着のうち「トヨタ認定中古車」になっている車。入荷した直後はまだ認定が付いていないので、新着の先頭20台とは別に探しておく
+  take("newCert", priced.filter((c) => c.isNew && c.cert));
   for (const g of GENRES) take(g, priced.filter((c) => c.genres.includes(g)));
   take("hybrid", priced.filter((c) => c.hybrid));
   take("under100", priced.filter((c) => c.priceTotal <= 100));
@@ -210,6 +212,7 @@ export function buildLatest({ all, genreMap = {}, hybridIds = new Set(), now = n
       certLight: cars.filter((c) => c.cert === "light").length,
       hybrid: cars.filter((c) => c.hybrid).length,
       newArrivals: cars.filter((c) => c.isNew).length,
+      newCert: cars.filter((c) => c.isNew && c.cert).length,
       genres,
       under100: priced.filter((c) => c.priceTotal <= 100).length,
       premium: priced.filter((c) => c.priceTotal >= 400).length,

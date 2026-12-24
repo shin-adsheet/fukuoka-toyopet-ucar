@@ -72,6 +72,8 @@ const data = buildLatest({ all: got.all, hybridIds: got.hybridIds, genreMap: got
 assert.equal(data.stats.total, 134);
 assert.equal(data.stats.newArrivals, 2);
 assert.deepEqual(data.lists.new, ["9061477", "9061299"]);
+assert.deepEqual(data.lists.newCert, ["9061477", "9061299"]); // 認定でも新着でない車（アクア）は入らない
+assert.equal(data.stats.newCert, 2);
 assert.equal(data.lists.minivan[0], "9061299", "新しく掲載された順");
 assert.deepEqual(data.lists.suv, ["9061477"]);
 assert.deepEqual(data.lists.under100, ["9060942"]);
