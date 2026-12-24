@@ -14,10 +14,16 @@ on:
     workflows: ["Gazoo自動更新"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      reason:                # 30分ごとの起動（ucar-top-timer.yml）からは timer が入る。手動のときは空でよい
+        description: "起動の種類（手動のときは空のまま）"
+        required: false
+        default: ""
   push:
     branches: [main]
     paths:
       - "scripts/update-latest-stock.mjs"
+      - "scripts/gazoo-verify.mjs"
       - "scripts/update-news.mjs"
       - ".github/workflows/update-ucar-top.yml"
 
@@ -34,7 +40,7 @@ jobs:
     timeout-minutes: 15
     env:
       # 定期実行のときだけ時刻で判定し、手動・プログラム変更のときはすぐ動かす
-      EVENT_NAME: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_run') && 'schedule' || 'workflow_dispatch' }}
+      EVENT_NAME: ${{ inputs.reason == 'timer' && 'timer' || (github.event_name == 'schedule' || github.event_name == 'workflow_run') && 'schedule' || 'workflow_dispatch' }}
     steps:
       - uses: actions/checkout@v5
 
@@ -61,7 +67,7 @@ jobs:
         run: |
           git config user.name "gazoo-bot"
           git config user.email "actions@users.noreply.github.com"
-          for f in data/latest.json data/latest-state.json data/genre-map.json data/news.json data/news-state.json; do
+          for f in data/latest.json data/latest-state.json data/verify.json data/genre-map.json data/news.json data/news-state.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then
