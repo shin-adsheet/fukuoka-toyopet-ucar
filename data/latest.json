@@ -2,13 +2,14 @@
  "version": 1,
  "dealer": "18101",
  "source": "GAZOO DealerU-Car",
- "updatedAt": "2026-12-23T21:48:52.169Z",
+ "updatedAt": "2026-12-24T00:46:59.761Z",
  "stats": {
   "total": 466,
   "cert": 269,
   "certLight": 43,
   "hybrid": 233,
   "newArrivals": 94,
+  "newCert": 63,
   "genres": {
    "minivan": 116,
    "sedan": 42,
@@ -193,6 +194,20 @@
    "9062155",
    "9062147",
    "9062139"
+  ],
+  "newCert": [
+   "8405849",
+   "8405776",
+   "8405661",
+   "8405628",
+   "8405598",
+   "8405580",
+   "8405521",
+   "8405458",
+   "8405393",
+   "8405253",
+   "8405211",
+   "8405202"
   ],
   "minivan": [
    "9062627",
@@ -1157,6 +1172,174 @@
    "listedAt": "2026-12-19T16:01:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405148&Sdlr=18101"
   },
+  "8405202": {
+   "id": "8405202",
+   "model": "C-HR",
+   "modelRaw": "Ｃ－ＨＲ",
+   "name": "C-HRHEV G",
+   "comment": "クーペのようにシャープなデザインが人気!ドライブしたくなる個性的SUV",
+   "shop": "福岡インター店",
+   "tel": "092-938-1422",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8405202/84052022026122317330001_L.jpg",
+   "priceTotal": 161.3,
+   "priceVehicle": 152.7,
+   "fee": 8.6,
+   "year": 2019,
+   "shaken": "2028年9月",
+   "km": "63,000km",
+   "score": "4",
+   "color": "パール",
+   "warranty": [
+    "ロングラン保証付",
+    "ハイブリッド保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": true,
+   "cert": "standard",
+   "hybrid": true,
+   "genres": [
+    "suv"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-23T17:33:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405202&Sdlr=18101"
+  },
+  "8405211": {
+   "id": "8405211",
+   "model": "シエンタ",
+   "modelRaw": "シエンタ",
+   "name": "シエンタ ファンベースGセーフティー2",
+   "comment": "5人乗りのコンパクトミニバン　スライドドアと背の高い広々空間が魅力",
+   "shop": "小倉東店",
+   "tel": "093-472-1234",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8405211/84052112026122314371401_L.jpg",
+   "priceTotal": 151.7,
+   "priceVehicle": 139.8,
+   "fee": 11.9,
+   "year": 2021,
+   "shaken": "車検整備付",
+   "km": "73,000km",
+   "score": "4",
+   "color": "パール",
+   "warranty": [
+    "ロングラン保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": true,
+   "cert": "standard",
+   "hybrid": false,
+   "genres": [
+    "minivan"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-23T14:37:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405211&Sdlr=18101"
+  },
+  "8405253": {
+   "id": "8405253",
+   "model": "アクア",
+   "modelRaw": "アクア",
+   "name": "アクア G",
+   "comment": "親しみやすいベージュ色のアクア　小回りきいて毎日の運転が楽しくなる",
+   "shop": "福岡インター店",
+   "tel": "092-938-1422",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8405253/84052532026122314410401_L.jpg",
+   "priceTotal": 200.5,
+   "priceVehicle": 188.5,
+   "fee": 12,
+   "year": 2024,
+   "shaken": "車検整備付",
+   "km": "5,000km",
+   "score": "4.5",
+   "color": "ベージュ",
+   "warranty": [
+    "ロングラン保証付",
+    "ハイブリッド保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": true,
+   "cert": "standard",
+   "hybrid": true,
+   "genres": [
+    "compact"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-23T14:41:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405253&Sdlr=18101"
+  },
+  "8405393": {
+   "id": "8405393",
+   "model": "ルーミー",
+   "modelRaw": "ルーミー",
+   "name": "ルーミー カスタムG",
+   "comment": "人気のコンパクト　オシャレなカスタムグレード、背の高い広々空間が魅力",
+   "shop": "八幡店",
+   "tel": "093-621-5352",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8405393/84053932026122215011001_L.jpg",
+   "priceTotal": 165.7,
+   "priceVehicle": 153.8,
+   "fee": 11.9,
+   "year": 2022,
+   "shaken": "車検整備付",
+   "km": "18,000km",
+   "score": "4",
+   "color": "パール",
+   "warranty": [
+    "ロングラン保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": true,
+   "cert": "standard",
+   "hybrid": false,
+   "genres": [
+    "compact"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-22T15:01:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405393&Sdlr=18101"
+  },
+  "8405458": {
+   "id": "8405458",
+   "model": "アクア",
+   "modelRaw": "アクア",
+   "name": "アクア Z",
+   "comment": "経済性を優先する方におすすめ　安全装備も充実し安心のアクア",
+   "shop": "福岡西店",
+   "tel": "092-894-8639",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8405458/84054582026122216315101_L.jpg",
+   "priceTotal": 159.6,
+   "priceVehicle": 147.8,
+   "fee": 11.8,
+   "year": 2022,
+   "shaken": "車検整備付",
+   "km": "52,000km",
+   "score": "4",
+   "color": "パール",
+   "warranty": [
+    "ロングラン保証付",
+    "ハイブリッド保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": true,
+   "cert": "standard",
+   "hybrid": true,
+   "genres": [
+    "compact"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-22T16:31:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405458&Sdlr=18101"
+  },
   "8405521": {
    "id": "8405521",
    "model": "カローラクロス",
@@ -1190,6 +1373,40 @@
    "repair": "なし",
    "listedAt": "2026-12-22T16:39:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405521&Sdlr=18101"
+  },
+  "8405580": {
+   "id": "8405580",
+   "model": "ヤリスクロス",
+   "modelRaw": "ヤリスクロス",
+   "name": "ヤリスクロスHEV Z",
+   "comment": "街乗りも快適に走れる人気のコンパクトSUV　うれしいハイブリッド仕様",
+   "shop": "飯塚店",
+   "tel": "0948-82-2594",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8405580/84055802026122311210201_L.jpg",
+   "priceTotal": 260.5,
+   "priceVehicle": 248.5,
+   "fee": 12,
+   "year": 2024,
+   "shaken": "車検整備付",
+   "km": "17,000km",
+   "score": "4.5",
+   "color": "パール",
+   "warranty": [
+    "ロングラン保証付",
+    "ハイブリッド保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": true,
+   "cert": "standard",
+   "hybrid": true,
+   "genres": [
+    "suv"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-23T11:21:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405580&Sdlr=18101"
   },
   "8405598": {
    "id": "8405598",
@@ -1257,6 +1474,40 @@
    "repair": "なし",
    "listedAt": "2026-12-23T14:29:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405628&Sdlr=18101"
+  },
+  "8405661": {
+   "id": "8405661",
+   "model": "カローラスポーツ",
+   "modelRaw": "カローラスポーツ",
+   "name": "カローラスポーツHEV G Z",
+   "comment": "低重心で安定した乗り心地!高速道路も山道も運転が楽しくなる",
+   "shop": "博多南店",
+   "tel": "092-581-3131",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8405661/84056612026122311135301_L.jpg",
+   "priceTotal": 261,
+   "priceVehicle": 248.8,
+   "fee": 12.2,
+   "year": 2024,
+   "shaken": "車検整備付",
+   "km": "25,000km",
+   "score": "4",
+   "color": "黒",
+   "warranty": [
+    "ロングラン保証付",
+    "ハイブリッド保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": true,
+   "cert": "standard",
+   "hybrid": true,
+   "genres": [
+    "compact"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-23T11:13:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405661&Sdlr=18101"
   },
   "8405776": {
    "id": "8405776",
