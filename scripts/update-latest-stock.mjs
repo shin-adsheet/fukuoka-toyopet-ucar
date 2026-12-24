@@ -5,7 +5,7 @@
 // ・GAZOOの検索結果ページが「次の車両を読み込む」で使っている一覧API（GsScAi0050）で全在庫を読む
 // ・ページに載せる車は、1台ずつ「詳しいページ」と全項目を突き合わせ、すべて一致した車だけを使う
 //   （scripts/gazoo-verify.mjs）。食い違う車・売約済みの車・認定の区分がはっきりしない車は載せない。
-//   結果は data/verify.json に覚えておき、内容が変わった車と、前回から24時間たった車だけ見直す
+//   結果は data/verify.json に覚えておき、内容が変わった車と、前回から時間がたった車（1日1回）だけ見直す
 // ・ジャンル（ミニバン・SUVなど）は車種で決まるので data/genre-map.json に覚えておき、
 //   週に1回か、覚えていない車種が入荷したときだけ読み直す。ハイブリッドかどうかも、新しい車があるときだけ調べる
 // ・以前、間を空けずに約60回続けてアクセスし、GAZOOに止められた（HTTP 403）ことがある。
@@ -18,7 +18,7 @@
 //
 // 中古車イベントのカード（data/cars.json）には一切さわりません。
 // =============================================================
-import { readFile, writeFile } from "node:fs/promises";
+import { appendFile, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { jstHour, normalizeHours, shouldRunNow } from "./update-from-gazoo.mjs";
@@ -45,8 +45,8 @@ const GENRE_MAX_AGE_HOURS = 24 * 7; // ジャンルを読み直す間隔
 const GENRE_MIN_AGE_HOURS = 20; // 知らない車種があっても、これより短い間隔では読み直さない
 const ERROR_BACKOFF_HOURS = 1; // 読めなかったあと、次に試すまで空ける時間
 const MAX_DETAIL = 40; // 1回に見る「詳しいページ」の上限（残りは次の回。照合が済むまで載せない）
-const RECHECK_HOURS = 24; // 内容が変わっていなくても、これより古い照合は見直す
-const RECHECK_PER_RUN = 12; // 見直しは1回にこの台数まで
+const RECHECK_HOURS = 20; // 内容が変わっていなくても、これより古い照合は見直す（1日1回は必ず見直すため、24時間より短くする）
+const RECHECK_PER_RUN = 40; // 見直しは1回にこの台数まで
 const DEFAULT_MAX_AGE_HOURS = 14; // これより古い一覧は、ページに出さない（settings.json の latestMaxAgeHours で変更できる）
 
 // トップページのタブ。GAZOOのジャンル名（Ge）と同じ。
@@ -518,6 +518,8 @@ export async function main() {
   );
   console.log(`照合：詳しいページ${r.pages}台を確認 / 載せる車${data.check.shown}台（すべて一致） / 外した車${r.excluded.length}台 / 区分がはっきりしない車${r.unknownCert.length}台 / 次の回に確認${r.pending}台${r.blocked ? ` / GAZOOに止められたため途中まで（${r.blocked}）` : ""}`);
   for (const x of r.excluded) console.log(`  外した車：${x.id} ${x.name}（${x.shop}）${x.why}${x.diff ? " → " + x.diff.map((d) => `${d.item}：一覧「${d.list}」/ページ「${d.page}」`).join("、") : ""}`);
+  // 次の手順（実際の画面での確認）に、新しい一覧ができたことを伝える
+  if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, "updated=true\n");
   await writeFile(STATE_FILE, JSON.stringify({ lastRunAt: now.toISOString(), total: data.stats.total, newArrivals: data.stats.newArrivals, ...(state.lastAlertAt ? { lastAlertAt: state.lastAlertAt } : {}) }, null, 2) + "\n");
 }
 
