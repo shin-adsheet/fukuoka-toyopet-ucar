@@ -160,8 +160,9 @@ function priceBand(total) {
 // 全在庫・ハイブリッドの読み込み結果と、車種ごとのジャンルから data/latest.json の中身を作る
 export function buildLatest({ all, genreMap = {}, hybridIds = new Set(), now = new Date() }) {
   const cars = all.map((c) => toCar(c, { genres: genreMap[c.carNm] || [], hybrid: hybridIds.has(c.id) }));
-  // 新しく掲載された順（GAZOOの車両番号は掲載順に増える）
-  cars.sort((a, b) => Number(b.id) - Number(a.id));
+  // 新しく掲載された順。GAZOOの車両番号は、認定中古車（84…）とそれ以外（90…）で範囲が分かれていて、
+  // 番号順だと認定でない車ばかりが先に並ぶ。そのため掲載日で並べる（掲載日が読めない車は最後）
+  cars.sort((a, b) => (b.listedAt || "").localeCompare(a.listedAt || "") || Number(b.id) - Number(a.id));
   const priced = cars.filter((c) => c.priceTotal != null && c.priceTotal > 0);
 
   const lists = {};

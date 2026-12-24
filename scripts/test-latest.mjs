@@ -11,7 +11,7 @@ function apiCar(gid, o = {}) {
     carExpenses: "15", carExpensesDecimal: "", modelYear: "2024年", carInspectY: "車検整備付", carInspectM: "",
     mileageList: ["27,000km"], totalScore: "4.5", searchColorNm: "パール", warList: ["ロングラン保証付", ""],
     sapocarImageAlt: "サポカーS", view360Flg: "1", repairHistory: "なし", legalMaintenance: "定期点検整備付",
-    carImagePath: `/U-Car/carImg/18101/${gid}/${gid}2026112116504901_M.jpg`,
+    carImagePath: `/U-Car/carImg/18101/${gid}/${gid}${o.at || "202611211650"}4901_M.jpg`,
     gaCar: { aaGzCommTValue: o.cert ? "y" : "n", scprop41: "U-Car Detail " + (o.cert === "light" ? "トヨタ認定中古車ライト" : "トヨタ認定中古車") },
   };
 }
@@ -74,6 +74,9 @@ assert.equal(data.stats.newArrivals, 2);
 assert.deepEqual(data.lists.new, ["9061477", "9061299"]);
 assert.deepEqual(data.lists.newCert, ["9061477", "9061299"]); // 認定でも新着でない車（アクア）は入らない
 assert.equal(data.stats.newCert, 2);
+// 並び順は車両番号ではなく掲載日（番号が大きいだけの車を先頭にしない。写真がなく掲載日が読めない車は最後）
+const order = buildLatest({ all: [{ ...apiCar("9099999", { isNew: true }), carImagePath: "" }, apiCar("9062449", { isNew: true, at: "202612221510" }), apiCar("8405202", { isNew: true, cert: "standard", at: "202612231733" })], now });
+assert.deepEqual(order.lists.new, ["8405202", "9062449", "9099999"]);
 assert.equal(data.lists.minivan[0], "9061299", "新しく掲載された順");
 assert.deepEqual(data.lists.suv, ["9061477"]);
 assert.deepEqual(data.lists.under100, ["9060942"]);
