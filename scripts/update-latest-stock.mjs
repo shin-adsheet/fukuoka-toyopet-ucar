@@ -9,7 +9,10 @@
 // ・ジャンル（ミニバン・SUVなど）は車種で決まるので data/genre-map.json に覚えておき、
 //   週に1回か、覚えていない車種が入荷したときだけ読み直す。ハイブリッドかどうかも、新しい車があるときだけ調べる
 // ・以前、間を空けずに約60回続けてアクセスし、GAZOOに止められた（HTTP 403）ことがある。
-//   1回ごとに3秒空ける。止められたらその回の照合はやめ、次の回に続きをする
+//   詳しいページはCookieを付けずに5秒ずつ空けて読む（1分に20回を超えると止められた）。
+//   それでも止められたら、その回の照合はやめ、次の回に続きをする
+// ・「スタッフのおすすめ」は、中古車イベントの管理画面（data/cars.json）から「どの車か」だけを受け取り、
+//   価格や認定などの中身は必ずGAZOOと照合したものを使う
 // ・GitHub Actions（.github/workflows/update-ucar-top.yml）から自動で実行されます
 // ・手動で試す場合： node scripts/update-latest-stock.mjs
 //
@@ -26,6 +29,7 @@ const OUT_FILE = "data/latest.json";
 const GENRE_FILE = "data/genre-map.json"; // 車種名 → ジャンル
 const STATE_FILE = "data/latest-state.json"; // 最後に動かした時刻と結果（このプログラムだけが書く）
 const VERIFY_FILE = "data/verify.json"; // 1台ずつの照合の記録（このプログラムだけが書く）
+const ADMIN_FILE = "data/cars.json"; // 中古車イベントのカード（読むだけ）
 const SETTINGS_FILE = "data/settings.json";
 const DEFAULT_LATEST_HOURS = [6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]; // 日本時間。settings.json の latestHours で変更できる
 const DEALER = "18101";
@@ -36,6 +40,7 @@ const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ucar-top-updater/1.0";
 const PAGE_SIZE = 100;
 const MAX_PAGES = 12; // 100台×12ページ＝1,200台まで（今は500台前後）
 const WAIT_MS = 3000; // 相手に負荷をかけないよう、1回ごとに3秒待つ（カードの自動更新と同じ）
+const DETAIL_WAIT_MS = 5000; // 詳しいページは、さらにゆっくり読む
 const GENRE_MAX_AGE_HOURS = 24 * 7; // ジャンルを読み直す間隔
 const GENRE_MIN_AGE_HOURS = 20; // 知らない車種があっても、これより短い間隔では読み直さない
 const ERROR_BACKOFF_HOURS = 1; // 読めなかったあと、次に試すまで空ける時間
@@ -47,7 +52,7 @@ const DEFAULT_MAX_AGE_HOURS = 14; // これより古い一覧は、ページに�
 // トップページのタブ。GAZOOのジャンル名（Ge）と同じ。
 export const GENRES = ["minivan", "suv", "compact", "small", "sedan", "wagon", "sports", "business"];
 // タブごとに何台まで載せるか
-const LIST_SIZE = { new: 20, premium: 10 };
+const LIST_SIZE = { new: 20, premium: 10, staff: 8 };
 const DEFAULT_LIST_SIZE = 12;
 const SHOP_LIST_SIZE = 4; // 店舗ごとに載せる「新しい車」の台数
 // 予算タブの区切り（ページ側の BANDS と同じ）。[キー, 下限（より大きい）, 上限（以下）] 万円
@@ -162,11 +167,23 @@ export function toCars({ all, genreMap = {}, hybridIds = new Set() }) {
   return cars.sort((a, b) => (b.listedAt || "").localeCompare(a.listedAt || "") || Number(b.id) - Number(a.id));
 }
 
+// スタッフのおすすめ：中古車イベントの管理画面で作った、いちばん新しいページの車（いま在庫にある車が4台以上あるページ）。
+// 使うのは車両番号だけ。イベント用データの価格や認定は使わない（GAZOOで変わっても残っていることがあるため）
+export function staffPicks(admin, inStock) {
+  const byUid = new Map(((admin && admin.cars) || []).filter((c) => c && c.uid).map((c) => [c.uid, c]));
+  for (const pageData of [...((admin && admin.pages) || [])].reverse()) {
+    const ids = (pageData.carUids || []).map((u) => byUid.get(u)).filter((c) => c && !c.hidden).map((c) => String(c.id || "")).filter((id) => id && inStock(id));
+    if (ids.length >= 4) return [...new Set(ids)];
+  }
+  return [];
+}
+
 // タブごとの一覧を作る。値段がない車、認定の区分がはっきりしない車、usable が false の車は使わない
-export function makeLists(cars, usable = () => true) {
+export function makeLists(cars, usable = () => true, staff = []) {
   const priced = cars.filter((c) => c.priceTotal != null && c.priceTotal > 0 && c.cert != null && usable(c));
   const lists = {};
   const take = (key, arr) => { lists[key] = arr.slice(0, LIST_SIZE[key] || DEFAULT_LIST_SIZE).map((c) => c.id); };
+  take("staff", staff.map((id) => priced.find((c) => c.id === id)).filter(Boolean));
   take("new", priced.filter((c) => c.isNew).length ? priced.filter((c) => c.isNew) : priced);
   // 新着のうち「トヨタ認定中古車」（赤のマーク）だけ。認定中古車ライト（緑のマーク）は別の区分なので入れない
   take("newCert", priced.filter((c) => c.isNew && c.cert === "standard"));
@@ -190,10 +207,10 @@ export function isVerified(car, records) {
 }
 
 // data/latest.json の中身を作る。records（照合の記録）を渡すと、照合が済んだ車だけを載せる
-export function buildLatest({ all, genreMap = {}, hybridIds = new Set(), now = new Date(), records = null }) {
+export function buildLatest({ all, genreMap = {}, hybridIds = new Set(), now = new Date(), records = null, staff = [] }) {
   const cars = toCars({ all, genreMap, hybridIds });
   const priced = cars.filter((c) => c.priceTotal != null && c.priceTotal > 0);
-  const lists = makeLists(cars, records ? (c) => isVerified(c, records) : undefined);
+  const lists = makeLists(cars, records ? (c) => isVerified(c, records) : undefined, staff);
 
   const used = new Set(Object.values(lists).flat());
   const carMap = {};
@@ -265,7 +282,7 @@ export function validUntil(now, maxAgeHours = DEFAULT_MAX_AGE_HOURS) {
 // records：前回までの記録 { 車両番号: { sig, at, ok, why, diff } }
 // 載せる候補のうち、まだ照合していない車・内容が変わった車・食い違っていた車を、詳しいページと突き合わせる。
 // 外れた車の代わりに繰り上がる車も続けて照合する（上限 max 台まで。残りは次の回）
-export async function verifyCars({ cars, records = {}, cookie = "", now = new Date(), fetchImpl = fetch, wait = WAIT_MS, max = MAX_DETAIL, recheck = RECHECK_PER_RUN } = {}) {
+export async function verifyCars({ cars, records = {}, staff = [], now = new Date(), fetchImpl = fetch, wait = DETAIL_WAIT_MS, max = MAX_DETAIL, recheck = RECHECK_PER_RUN } = {}) {
   const byId = new Map(cars.map((c) => [c.id, c]));
   const sigs = new Map(cars.map((c) => [c.id, signature(c)]));
   // もう在庫にない車の記録は消す
@@ -278,12 +295,12 @@ export async function verifyCars({ cars, records = {}, cookie = "", now = new Da
   const look = async (id) => {
     const car = byId.get(id);
     seen.add(id);
-    if (result.pages) await sleep(wait);
+    await sleep(wait);
     result.pages += 1;
     const base = { sig: sigs.get(id), at: now.toISOString() };
     let d;
     try {
-      const res = await fetchImpl(car.url, { headers: { "User-Agent": UA, "Accept-Language": "ja", ...(cookie ? { Cookie: cookie } : {}) }, redirect: "follow" });
+      const res = await fetchImpl(car.url, { headers: { "User-Agent": UA, "Accept-Language": "ja" }, redirect: "follow" });
       if (res.status === 403 || res.status === 429) { result.blocked = `HTTP ${res.status}`; return; }
       d = parseDetail(res.status, await res.text(), res.url);
     } catch (e) {
@@ -303,7 +320,7 @@ export async function verifyCars({ cars, records = {}, cookie = "", now = new Da
 
   // 食い違いなどで外れた車の分は、次の車を繰り上げて照合する
   for (let round = 0; round < 6 && !result.blocked && result.pages < max; round++) {
-    const lists = makeLists(cars, (c) => !(seen.has(c.id) && !known(c.id)));
+    const lists = makeLists(cars, (c) => !(seen.has(c.id) && !known(c.id)), staff);
     const need = [...new Set(Object.values(lists).flat())].filter((id) => !seen.has(id) && !known(id));
     if (!need.length) break;
     for (const id of need) {
@@ -312,7 +329,7 @@ export async function verifyCars({ cars, records = {}, cookie = "", now = new Da
     }
   }
   // 照合から時間がたった車を、古い順に見直す
-  const old = [...new Set(Object.values(makeLists(cars, (c) => known(c.id))).flat())]
+  const old = [...new Set(Object.values(makeLists(cars, (c) => known(c.id), staff)).flat())]
     .filter((id) => !seen.has(id) && age(rec[id]) >= RECHECK_HOURS)
     .sort((a, b) => Date.parse(rec[a].at) - Date.parse(rec[b].at));
   for (const id of old.slice(0, recheck)) {
@@ -320,7 +337,7 @@ export async function verifyCars({ cars, records = {}, cookie = "", now = new Da
     await look(id);
   }
 
-  const want = [...new Set(Object.values(makeLists(cars, (c) => !(rec[c.id] && !rec[c.id].ok && rec[c.id].sig === sigs.get(c.id)))).flat())];
+  const want = [...new Set(Object.values(makeLists(cars, (c) => !(rec[c.id] && !rec[c.id].ok && rec[c.id].sig === sigs.get(c.id)), staff)).flat())];
   result.pending = want.filter((id) => !known(id)).length; // まだ照合していない候補（次の回に続きをする）
   result.excluded = Object.entries(rec).filter(([id, r]) => !r.ok && r.sig === sigs.get(id)).map(([id, r]) => ({ id, name: byId.get(id).name, shop: byId.get(id).shop, url: byId.get(id).url, at: r.at, why: r.why, ...(r.diff ? { diff: r.diff } : {}) }));
   result.unknownCert = cars.filter((c) => c.cert == null).map((c) => ({ id: c.id, name: c.name, shop: c.shop, url: c.url }));
@@ -426,7 +443,7 @@ export async function collect({ genres = null, hybrid = null, now = new Date(), 
       console.log(`::warning::ジャンルの読み直しに失敗しました。前回の分を使います（${e.message}）`);
     }
   }
-  return { all: Array.from(new Map(all.map((c) => [c.id, c])).values()), hybridIds, hybrid: nextHybrid, genres: next, session };
+  return { all: Array.from(new Map(all.map((c) => [c.id, c])).values()), hybridIds, hybrid: nextHybrid, genres: next };
 }
 
 // ---------------------------------------------------------------
@@ -471,12 +488,14 @@ export async function main() {
   let verified;
   try {
     got = await collect({ genres: await readJSON(GENRE_FILE, null), hybrid: memo.hybrid || null, now });
-    const stock = { all: got.all, hybridIds: got.hybridIds, genreMap: (got.genres && got.genres.map) || {} };
+    const inStock = new Set(got.all.map((c) => String(c.id).replace(new RegExp("^" + DEALER), "")));
+    const staff = staffPicks(await readJSON(ADMIN_FILE, null), (id) => inStock.has(id));
+    const stock = { all: got.all, hybridIds: got.hybridIds, genreMap: (got.genres && got.genres.map) || {}, staff };
     // 読み込みが途中で切れたときに、在庫が急に減った一覧で上書きしないための安全装置
     const prevTotal = prev && prev.stats ? prev.stats.total : 0;
     if (prevTotal && got.all.length < prevTotal * 0.5) return giveUp(`在庫台数が前回の半分未満です（前回${prevTotal}台→今回${got.all.length}台）`, true);
 
-    verified = await verifyCars({ cars: toCars(stock), records: memo.records || {}, cookie: got.session.cookie, now });
+    verified = await verifyCars({ cars: toCars(stock), staff, records: memo.records || {}, now });
     const problem = verifyProblem({ result: verified.result, total: got.all.length });
     if (problem) return giveUp(problem, true);
     data = buildLatest({ ...stock, now, records: verified.records });

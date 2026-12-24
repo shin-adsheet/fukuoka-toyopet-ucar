@@ -1,7 +1,7 @@
 // 最新在庫（data/latest.json）を作る処理のテスト。ネットにはつながない。
 // 実行： node scripts/test-latest.mjs
 import assert from "node:assert/strict";
-import { buildLatest, certKind, collect, isVerified, listedAtFromImage, sameContent, shopName, toCar, toCars, validUntil, verifyCars, verifyProblem } from "./update-latest-stock.mjs";
+import { buildLatest, certKind, collect, isVerified, listedAtFromImage, sameContent, shopName, staffPicks, toCar, toCars, validUntil, verifyCars, verifyProblem } from "./update-latest-stock.mjs";
 import { compareCar, isGone, parseDetail, signature } from "./gazoo-verify.mjs";
 
 function apiCar(gid, o = {}) {
@@ -241,6 +241,21 @@ const SOLD = '<html><body><h2>福岡トヨペット</h2><h2>お選びのU-Car（
   assert.equal(verifyProblem({ result: v1.result, total: 460 }), "");
   assert.match(verifyProblem({ result: { ...v1.result, unknownCert: Array(40).fill({}) }, total: 460 }), /はっきりしない/);
   assert.match(verifyProblem({ result: { ...v1.result, pages: 20, errors: 15, mismatches: 0 }, total: 460 }), /作りが変わった/);
+}
+
+// ---- スタッフのおすすめ：イベント用データからは「どの車か」だけを受け取り、中身はGAZOOのものを使う ----
+{
+  const all = [0, 1, 2, 3, 4].map((i) => apiCar(String(8400000 + i), { cert: i ? "standard" : "" }));
+  const admin = {
+    cars: [...[0, 1, 2, 3, 4].map((i) => ({ uid: "u" + i, id: String(8400000 + i), cert: "standard", priceTotal: 1 })), { uid: "u9", id: "8399999", cert: "standard" }, { uid: "h", id: "8400001", hidden: true }],
+    pages: [{ id: "old", carUids: ["u1", "u2", "u3", "u4"] }, { id: "new", carUids: ["u4", "u0", "u9", "h", "u1", "u2"] }, { id: "few", carUids: ["u1", "u2"] }],
+  };
+  const staff = staffPicks(admin, (id) => all.some((c) => c.id.endsWith(id)));
+  assert.deepEqual(staff, ["8400004", "8400000", "8400001", "8400002"], "新しいページの順。売れた車・非表示の車・台数の少ないページは使わない");
+  const d = buildLatest({ all, staff });
+  assert.deepEqual(d.lists.staff, staff);
+  assert.equal(d.cars["8400000"].cert, "", "イベント用データで「認定」になっていても、GAZOOで認定でなければ認定にしない");
+  assert.equal(d.cars["8400000"].priceTotal, 534.8);
 }
 
 // ---- 一覧の期限 ----
