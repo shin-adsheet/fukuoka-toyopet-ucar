@@ -168,7 +168,7 @@ p,li,dd,blockquote{text-wrap:pretty}
    GAZOOの写真は撮影ブースの中で暗めに写っている。明るい部分はそのまま、暗い部分だけを持ち上げて車を見やすくする（色味は変えない）。
    写真の上に入っている緑の帯（高さの約11.5%）は、枠の外に出して隠す */
 .cph{position:relative;display:block;overflow:hidden;isolation:isolate;aspect-ratio:1.51;background:#e4e8e6}
-.cph img{position:absolute;left:0;bottom:0;width:100%;height:114.6%;max-width:none;object-fit:cover;object-position:50% 100%;filter:brightness(1.1) contrast(1.05) saturate(1.1)}
+.cph img{position:absolute;left:0;bottom:0;width:100%;height:calc(113.1% + 1px);max-width:none;object-fit:cover;object-position:50% 100%;filter:brightness(1.1) contrast(1.05) saturate(1.1)}
 .cph::after{content:"";position:absolute;inset:0;background:rgba(236,245,255,.95);mix-blend-mode:soft-light;pointer-events:none}
 /* 写真の上のラベル。車に重ならないように、写真の外（上）に置く */
 .lb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 6px;height:30px;overflow:hidden;padding:0 10px;background:#dff1e7;color:var(--deep);font-size:13.5px;line-height:1.3;letter-spacing:0;white-space:nowrap}
