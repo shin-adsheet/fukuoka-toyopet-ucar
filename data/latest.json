@@ -2,15 +2,15 @@
  "version": 2,
  "dealer": "18101",
  "source": "GAZOO DealerU-Car",
- "updatedAt": "2026-12-24T09:25:07.595Z",
+ "updatedAt": "2026-12-24T16:52:14.671Z",
  "stats": {
   "total": 466,
   "cert": 268,
   "certLight": 43,
   "hybrid": 233,
-  "newArrivals": 96,
-  "newCert": 56,
-  "newCertLight": 7,
+  "newArrivals": 74,
+  "newCert": 45,
+  "newCertLight": 6,
   "genres": {
    "suv": 169,
    "minivan": 116,
@@ -34,14 +34,14 @@
    "久留米インター店": 53
   },
   "newByShop": {
-   "U-Car総合センター": 7,
-   "福岡インター店": 12,
-   "博多南店": 16,
-   "八幡店": 11,
-   "小倉東店": 15,
-   "福岡西店": 16,
-   "飯塚店": 10,
-   "久留米インター店": 9
+   "U-Car総合センター": 6,
+   "福岡インター店": 10,
+   "博多南店": 11,
+   "八幡店": 10,
+   "小倉東店": 11,
+   "福岡西店": 12,
+   "飯塚店": 6,
+   "久留米インター店": 8
   },
   "priceBands": {
    "50-100": 42,
@@ -850,7 +850,7 @@
    ],
    "supportCar": true,
    "view360": true,
-   "isNew": true,
+   "isNew": false,
    "cert": "standard",
    "hybrid": true,
    "genres": [
@@ -860,7 +860,7 @@
    "repair": "なし",
    "listedAt": "2026-12-17T17:37:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018402815&Sdlr=18101",
-   "checkedAt": "2026-12-24T02:14:38.736Z"
+   "checkedAt": "2026-12-24T16:52:14.671Z"
   },
   "8402963": {
    "id": "8402963",
@@ -2462,7 +2462,7 @@
    ],
    "supportCar": false,
    "view360": true,
-   "isNew": true,
+   "isNew": false,
    "cert": "",
    "hybrid": true,
    "genres": [
@@ -2472,7 +2472,7 @@
    "repair": "なし",
    "listedAt": "2026-12-17T11:45:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019061973&Sdlr=18101",
-   "checkedAt": "2026-12-24T02:19:45.876Z"
+   "checkedAt": "2026-12-24T16:52:14.671Z"
   },
   "9062015": {
    "id": "9062015",
@@ -2701,7 +2701,7 @@
    ],
    "supportCar": true,
    "view360": true,
-   "isNew": true,
+   "isNew": false,
    "cert": "",
    "hybrid": false,
    "genres": [
@@ -2711,7 +2711,7 @@
    "repair": "なし",
    "listedAt": "2026-12-17T17:22:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062121&Sdlr=18101",
-   "checkedAt": "2026-12-24T02:14:38.736Z"
+   "checkedAt": "2026-12-24T16:52:14.671Z"
   },
   "9062139": {
    "id": "9062139",
@@ -2770,7 +2770,7 @@
    ],
    "supportCar": true,
    "view360": true,
-   "isNew": true,
+   "isNew": false,
    "cert": "",
    "hybrid": false,
    "genres": [
@@ -2780,7 +2780,7 @@
    "repair": "なし",
    "listedAt": "2026-12-17T17:29:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062155&Sdlr=18101",
-   "checkedAt": "2026-12-24T02:19:45.876Z"
+   "checkedAt": "2026-12-24T16:52:14.671Z"
   },
   "9062163": {
    "id": "9062163",
@@ -2837,7 +2837,7 @@
    "warranty": [],
    "supportCar": false,
    "view360": false,
-   "isNew": true,
+   "isNew": false,
    "cert": "",
    "hybrid": false,
    "genres": [
@@ -2847,7 +2847,7 @@
    "repair": "なし",
    "listedAt": "2026-12-17T16:45:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062180&Sdlr=18101",
-   "checkedAt": "2026-12-24T02:19:45.876Z"
+   "checkedAt": "2026-12-24T16:52:14.671Z"
   },
   "9062210": {
    "id": "9062210",
@@ -2905,7 +2905,7 @@
    ],
    "supportCar": true,
    "view360": true,
-   "isNew": true,
+   "isNew": false,
    "cert": "",
    "hybrid": false,
    "genres": [
@@ -2915,7 +2915,7 @@
    "repair": "なし",
    "listedAt": "2026-12-17T17:12:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062228&Sdlr=18101",
-   "checkedAt": "2026-12-24T02:19:45.876Z"
+   "checkedAt": "2026-12-24T16:52:14.671Z"
   },
   "9062236": {
    "id": "9062236",
@@ -3378,10 +3378,10 @@
    "checkedAt": "2026-12-24T09:25:07.595Z"
   }
  },
- "validUntil": "2026-12-25T00:30:00.000Z",
+ "validUntil": "2026-12-25T06:52:14.671Z",
  "check": {
-  "at": "2026-12-24T09:25:07.595Z",
-  "pages": 3,
+  "at": "2026-12-24T16:52:14.671Z",
+  "pages": 6,
   "shown": 87,
   "pending": 0,
   "excluded": [],
