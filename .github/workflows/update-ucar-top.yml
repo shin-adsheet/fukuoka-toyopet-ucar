@@ -1,7 +1,13 @@
 # 中古車トップページの自動更新（「Gazoo自動更新」と同じ仕組み）
 #   data/latest.json … GAZOOの全在庫から、新着・ジャンル別・予算別・店舗別の一覧と、店舗ごとの在庫台数
+#   data/verify.json … 載せる車を、GAZOOの詳しいページと1台ずつ照合した記録
 #   data/news.json   … 公式サイトから、中古車フェア・店舗ブログ・店長紹介
-# 更新する時刻は日本時間の 6・10・13・16・20時（data/settings.json の latestHours で変更できます）。
+# 間違った情報を載せないための流れ：
+#   1. 一覧と詳しいページで、価格・認定の区分など全項目が一致した車だけを載せる（scripts/gazoo-verify.mjs）
+#   2. 実際の画面を4つの大きさで開き、表示がデータと同じかを確かめる（scripts/check-display.mjs）
+#   3. 食い違いがあれば新しい一覧は載せない。古くなった一覧（validUntil を過ぎたもの）は、ページが出さない
+#   照合の結果は preview/ucar-check/ で見られます。
+# 更新する時刻は日本時間の6時と8〜20時の毎時（data/settings.json の latestHours で変更できます）。
 # GitHubの定期実行は数時間遅れることがあるため、こまめに起動して
 # 「予定時刻を過ぎてまだ動いていなければ動かす」方式にしています。
 # すぐ更新したいとき： Actions タブ →「中古車トップ自動更新」→「Run workflow」
@@ -14,10 +20,18 @@ on:
     workflows: ["Gazoo自動更新"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      reason:                # 30分ごとの起動（ucar-top-timer.yml）からは timer が入る。手動のときは空でよい
+        description: "起動の種類（手動のときは空のまま）"
+        required: false
+        default: ""
   push:
     branches: [main]
     paths:
       - "scripts/update-latest-stock.mjs"
+      - "scripts/gazoo-verify.mjs"
+      - "scripts/check-display.mjs"
+      - "preview/ucar-top/index.html"
       - "scripts/update-news.mjs"
       - ".github/workflows/update-ucar-top.yml"
 
@@ -34,9 +48,12 @@ jobs:
     timeout-minutes: 15
     env:
       # 定期実行のときだけ時刻で判定し、手動・プログラム変更のときはすぐ動かす
-      EVENT_NAME: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_run') && 'schedule' || 'workflow_dispatch' }}
+      EVENT_NAME: ${{ inputs.reason == 'timer' && 'timer' || (github.event_name == 'schedule' || github.event_name == 'workflow_run') && 'schedule' || 'workflow_dispatch' }}
     steps:
+      # 順番待ちをしていた回でも、必ずいちばん新しいデータの上に続きを書く
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@v5
         with:
@@ -51,6 +68,17 @@ jobs:
         id: stock
         run: node scripts/update-latest-stock.mjs
 
+      # 新しい一覧ができたら、公開する前に実際の画面で確かめる
+      - name: 実際の画面で、表示がデータと同じか確かめる
+        id: display
+        if: ${{ steps.stock.outputs.updated == 'true' }}
+        run: |
+          npm install --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.66.1
+          node scripts/check-display.mjs
+      - name: 食い違いがあれば、新しい一覧を載せない
+        if: ${{ failure() && steps.display.outcome == 'failure' }}
+        run: git checkout -- data/latest.json && echo "前の一覧のままにします"
+
       # 在庫の更新に失敗しても、最新情報の更新と保存は続ける
       - name: 最新情報・店長（公式サイト）を更新
         if: ${{ !cancelled() && (steps.stock.outcome == 'success' || steps.stock.outcome == 'failure') }}
@@ -61,7 +89,7 @@ jobs:
         run: |
           git config user.name "gazoo-bot"
           git config user.email "actions@users.noreply.github.com"
-          for f in data/latest.json data/latest-state.json data/genre-map.json data/news.json data/news-state.json; do
+          for f in data/latest.json data/latest-state.json data/verify.json data/genre-map.json data/news.json data/news-state.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then
