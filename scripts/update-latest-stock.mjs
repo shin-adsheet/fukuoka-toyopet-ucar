@@ -47,7 +47,7 @@ const ERROR_BACKOFF_HOURS = 1; // 読めなかったあと、次に試すまで�
 const MAX_DETAIL = 40; // 1回に見る「詳しいページ」の上限（残りは次の回。照合が済むまで載せない）
 const RECHECK_HOURS = 20; // 内容が変わっていなくても、これより古い照合は見直す（1日1回は必ず見直すため、24時間より短くする）
 const RECHECK_PER_RUN = 40; // 見直しは1回にこの台数まで
-const DEFAULT_MAX_AGE_HOURS = 14; // これより古い一覧は、ページに出さない（settings.json の latestMaxAgeHours で変更できる）
+const DEFAULT_MAX_AGE_HOURS = 6; // これより古い一覧は、ページに出さない（ふだんは30分ごとに新しくなる。settings.json の latestMaxAgeHours で変更できる）
 
 // GAZOOのジャンル名（Ge）
 export const GENRES = ["minivan", "suv", "compact", "small", "sedan", "wagon", "sports", "business"];

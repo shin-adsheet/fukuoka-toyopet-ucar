@@ -1,0 +1,62 @@
+# 中古車トップの照合を、30分ごとに確実に起動する見張り役。
+# GitHubの定期実行（schedule）は1日に数回しか動かないことがあるため、
+# 「30分待つ → 次の30分を予約 → 更新を起動」をくり返す。待っている間は計算機を使わない。
+# 30分の待ち時間は、GitHubの Settings → Environments → wait-30min の「Wait timer（待機タイマー）」で決めている。
+# 止めたいとき： Actions タブ →「中古車トップ 30分ごとの起動」→ 右上の「…」→ Disable workflow
+name: 中古車トップ 30分ごとの起動
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "22 * * * *"   # くり返しが途切れたときに、つなぎ直すための予備
+
+permissions:
+  actions: write
+
+concurrency:
+  group: ucar-top-timer    # 予備の起動が重なっても、くり返しは1本だけにする
+  cancel-in-progress: false
+
+jobs:
+  kick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: wait-30min
+      deployment: false    # 待ち時間だけを使う（GitHubに「デプロイ」の記録を残さない）
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.run_id }}
+    steps:
+      - name: 待ち時間が効いているか確認
+        run: |
+          created=""
+          for i in 1 2 3 4 5; do
+            created=$(gh api "repos/$REPO/actions/runs/$RUN_ID" -q .created_at) && [ -n "$created" ] && break
+            echo "読めなかったため、やり直します（${i}回目）"; created=""; sleep 20
+          done
+          if [ -z "$created" ]; then echo "::error::GitHubの応答がないため止めます（予備の起動でつなぎ直します）"; exit 1; fi
+          waited=$(( $(date +%s) - $(date -d "$created" +%s) ))
+          echo "起動から ${waited} 秒"
+          # 待ち時間の設定が消えていると、休みなく動き続けてしまう。そのときはここで止める
+          if [ "$waited" -lt 900 ]; then echo "::error::30分の待ち時間が効いていません。Settings → Environments → wait-30min の待機タイマーを確認してください"; exit 1; fi
+
+      - name: 次の30分を予約
+        run: |
+          for i in 1 2 3 4 5; do
+            if gh api -X POST "repos/$REPO/actions/workflows/ucar-top-timer.yml/dispatches" -f ref=main; then echo "予約しました"; exit 0; fi
+            echo "予約できなかったため、やり直します（${i}回目）"; sleep 20
+          done
+          echo "::error::次の30分を予約できませんでした（予備の起動でつなぎ直します）"
+          exit 1
+
+      - name: 更新を起動（日本時間の8〜20時台だけ）
+        run: |
+          h=$(TZ=Asia/Tokyo date +%-H)
+          if [ "$h" -lt 8 ] || [ "$h" -gt 20 ]; then echo "夜のあいだは更新しません（いま ${h}時台）"; exit 0; fi
+          for i in 1 2 3; do
+            if gh api -X POST "repos/$REPO/actions/workflows/update-ucar-top.yml/dispatches" -f ref=main -f "inputs[reason]=timer"; then echo "更新を起動しました"; exit 0; fi
+            echo "起動できなかったため、やり直します（${i}回目）"; sleep 20
+          done
+          echo "::warning::更新を起動できませんでした（30分後にもう一度試します）"
