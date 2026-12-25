@@ -2,52 +2,52 @@
  "version": 2,
  "dealer": "18101",
  "source": "GAZOO DealerU-Car",
- "updatedAt": "2026-12-25T07:01:08.331Z",
+ "updatedAt": "2026-12-25T07:42:50.641Z",
  "stats": {
   "total": 478,
-  "cert": 279,
+  "cert": 278,
   "certLight": 43,
-  "hybrid": 243,
-  "newArrivals": 92,
+  "hybrid": 242,
+  "newArrivals": 93,
   "newCert": 58,
   "newCertLight": 6,
   "genres": {
+   "minivan": 114,
    "suv": 176,
    "small": 43,
    "business": 25,
-   "minivan": 114,
    "sedan": 47,
    "compact": 76,
    "wagon": 7,
    "sports": 5
   },
-  "under100": 60,
+  "under100": 61,
   "premium": 63,
   "shops": {
-   "博多南店": 59,
+   "U-Car総合センター": 40,
+   "博多南店": 58,
    "小倉東店": 69,
    "飯塚店": 63,
    "久留米インター店": 54,
    "福岡インター店": 50,
    "福岡西店": 81,
-   "八幡店": 63,
-   "U-Car総合センター": 39
+   "八幡店": 63
   },
   "newByShop": {
+   "U-Car総合センター": 5,
    "博多南店": 15,
    "小倉東店": 13,
    "飯塚店": 9,
    "久留米インター店": 10,
    "福岡インター店": 12,
    "福岡西店": 16,
-   "八幡店": 13,
-   "U-Car総合センター": 4
+   "八幡店": 13
   },
   "priceBands": {
-   "200-300": 135,
+   "50-100": 41,
+   "200-300": 134,
    "100-200": 157,
    "300~": 126,
-   "50-100": 40,
    "~50": 20
   },
   "models": [
@@ -64,7 +64,7 @@
    [
     "アルファード",
     "アルファード",
-    33
+    34
    ],
    [
     "ハリアー",
@@ -84,7 +84,7 @@
    [
     "ヴォクシー",
     "ヴォクシー",
-    20
+    19
    ],
    [
     "プリウス",
@@ -185,6 +185,7 @@
    "8392861"
   ],
   "new": [
+   "9062520",
    "9062431",
    "8390698",
    "8407213",
@@ -195,8 +196,7 @@
    "9062619",
    "9062643",
    "8404711",
-   "8406110",
-   "8402661"
+   "8406110"
   ],
   "newCert": [
    "8407213",
@@ -213,6 +213,7 @@
    "8404737"
   ],
   "minivan": [
+   "9062520",
    "8405474",
    "9062643",
    "8404443",
@@ -223,8 +224,7 @@
    "8403692",
    "8404770",
    "8403919",
-   "8405598",
-   "8404451"
+   "8405598"
   ],
   "suv": [
    "9062431",
@@ -311,6 +311,7 @@
    "9061680"
   ],
   "band-b2": [
+   "9062520",
    "9062619",
    "9062465",
    "9062244",
@@ -321,8 +322,7 @@
    "9062228",
    "9061973",
    "9062015",
-   "9062091",
-   "9062040"
+   "9062091"
   ],
   "band-b3": [
    "8390698",
@@ -1137,40 +1137,6 @@
    "listedAt": "2026-12-24T14:48:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018404443&Sdlr=18101",
    "checkedAt": "2026-12-24T21:53:49.400Z"
-  },
-  "8404451": {
-   "id": "8404451",
-   "model": "シエンタ",
-   "modelRaw": "シエンタ",
-   "name": "シエンタ G",
-   "comment": "5人乗りコンパクトミニバン・シエンタ　広いトランクにたくさんの思い出を",
-   "shop": "飯塚店",
-   "tel": "0948-82-2594",
-   "image": "https://gazoo.com/U-Car/carImg/18101/8404451/84044512026122215041401_L.jpg",
-   "priceTotal": 233,
-   "priceVehicle": 224.5,
-   "fee": 8.5,
-   "year": 2025,
-   "shaken": "2028年8月",
-   "km": "7,000km",
-   "score": "4",
-   "color": "青",
-   "warranty": [
-    "ロングラン保証付"
-   ],
-   "supportCar": true,
-   "view360": true,
-   "isNew": true,
-   "cert": "standard",
-   "hybrid": false,
-   "genres": [
-    "minivan"
-   ],
-   "maintenance": true,
-   "repair": "なし",
-   "listedAt": "2026-12-22T15:04:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018404451&Sdlr=18101",
-   "checkedAt": "2026-12-25T07:01:08.331Z"
   },
   "8404711": {
    "id": "8404711",
@@ -2679,40 +2645,6 @@
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062031&Sdlr=18101",
    "checkedAt": "2026-12-25T05:58:55.627Z"
   },
-  "9062040": {
-   "id": "9062040",
-   "model": "ルーミー",
-   "modelRaw": "ルーミー",
-   "name": "ルーミー カスタムGS",
-   "comment": "人気のコンパクト・ルーミー　スライドドアと背の高い広々空間が魅力です",
-   "shop": "小倉東店",
-   "tel": "093-472-1234",
-   "image": "https://gazoo.com/U-Car/carImg/18101/9062040/90620402026121611313301_L.jpg",
-   "priceTotal": 90.3,
-   "priceVehicle": 78.5,
-   "fee": 11.8,
-   "year": 2018,
-   "shaken": "車検整備付",
-   "km": "73,000km",
-   "score": null,
-   "color": "黒",
-   "warranty": [
-    "ロングラン保証付"
-   ],
-   "supportCar": true,
-   "view360": true,
-   "isNew": false,
-   "cert": "",
-   "hybrid": false,
-   "genres": [
-    "compact"
-   ],
-   "maintenance": true,
-   "repair": "なし",
-   "listedAt": "2026-12-16T11:31:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062040&Sdlr=18101",
-   "checkedAt": "2026-12-25T06:42:05.598Z"
-  },
   "9062066": {
    "id": "9062066",
    "model": "SAI",
@@ -3251,6 +3183,38 @@
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062503&Sdlr=18101",
    "checkedAt": "2026-12-24T21:53:49.400Z"
   },
+  "9062520": {
+   "id": "9062520",
+   "model": "アルファード",
+   "modelRaw": "アルファード",
+   "name": "アルファード 240X",
+   "comment": "",
+   "shop": "U-Car総合センター",
+   "tel": "092-938-1411",
+   "image": "https://gazoo.com/U-Car/carImg/18101/9062520/90625202026122516295501_L.jpg",
+   "priceTotal": 69,
+   "priceVehicle": 59.8,
+   "fee": 9.2,
+   "year": 2013,
+   "shaken": "2028年9月",
+   "km": "70,000km",
+   "score": null,
+   "color": "シルバー",
+   "warranty": [],
+   "supportCar": false,
+   "view360": false,
+   "isNew": true,
+   "cert": "",
+   "hybrid": false,
+   "genres": [
+    "minivan"
+   ],
+   "maintenance": false,
+   "repair": "なし",
+   "listedAt": "2026-12-25T16:29:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062520&Sdlr=18101",
+   "checkedAt": "2026-12-25T07:42:50.641Z"
+  },
   "9062546": {
    "id": "9062546",
    "model": "カムリ",
@@ -3348,11 +3312,11 @@
    "checkedAt": "2026-12-25T05:58:55.627Z"
   }
  },
- "validUntil": "2026-12-25T13:01:08.331Z",
+ "validUntil": "2026-12-25T13:42:50.641Z",
  "check": {
-  "at": "2026-12-25T07:01:08.331Z",
+  "at": "2026-12-25T07:42:50.641Z",
   "pages": 1,
-  "shown": 86,
+  "shown": 85,
   "pending": 0,
   "excluded": [],
   "unknownCert": []
