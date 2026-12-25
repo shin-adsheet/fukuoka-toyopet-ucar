@@ -53,19 +53,23 @@ function doPost(e) {
 
 // 公開中のページIDと車IDの一覧。誰でも送れる口なので、実在するものだけ数える。
 // 毎回GitHubを見に行かなくて済むよう、しばらく手元に持っておく。
-function validTargets_() {
+// 手元の一覧に無いページ・車が来たら、10分に1回まで取り直す。以前は6時間そのままで、
+// 公開した直後のページのアクセスが数えられていなかった。
+function validTargets_(page, uid) {
   const cache = CacheService.getScriptCache();
-  const cached = cache.get('UCAR_TARGETS');
-  if (cached) {
-    try { return JSON.parse(cached); } catch (err) { /* 壊れていたら取り直す */ }
+  let kept = null;
+  try { kept = JSON.parse(cache.get('UCAR_TARGETS') || 'null'); } catch (err) { /* 壊れていたら取り直す */ }
+  if (kept) {
+    const known = kept.pages[page] && (uid === CLICK.pvUid || kept.uids[uid]);
+    if (known || Date.now() - (kept.at || 0) < 600000) return kept;
   }
-  const out = { pages: {}, uids: {} };
+  const out = { at: Date.now(), pages: {}, uids: {} };
   try {
     const data = readPublished_();
     (data.pages || []).forEach(function (p) { if (p && p.id) out.pages[p.id] = 1; });
     (data.cars || []).forEach(function (c) { if (c && c.uid) out.uids[c.uid] = 1; });
     cache.put('UCAR_TARGETS', JSON.stringify(out), 21600);
-  } catch (err) { /* 読めないときは記録を見送る */ }
+  } catch (err) { return kept || out; /* 読めないときは、前の一覧のまま続ける */ }
   return out;
 }
 
@@ -76,7 +80,7 @@ function recordClick_(body) {
   if (!page || !uid || !kind) return;
 
   // 実在しないページ・車の水増しを弾く。GitHubへの問い合わせはロックの外で済ませる。
-  const valid = validTargets_();
+  const valid = validTargets_(page, uid);
   if (!valid.pages[page]) return;
   // ページ表示は車に紐づかないので、決め打ちのIDだけ許す
   if (kind === 'v') { if (uid !== CLICK.pvUid) return; }
@@ -118,19 +122,18 @@ function pendingClicks_() {
   return out;
 }
 
+// 保存済みの記録を読む。まだファイルが無いときだけ空を返し、読めなかったときは止める。
+// 空として扱うと、次の書き出しで過去の記録をまるごと消してしまう。
 function readClicks_() {
-  try {
-    const cfg = getConfig_();
-    const res = githubFetch_('/contents/' + CLICK.path + '?ref=' + encodeURIComponent(cfg.branch), 'get');
-    if (res.getResponseCode() !== 200) return { version: 1, days: {} };
-    const j = JSON.parse(res.getContentText());
-    const json = Utilities.newBlob(Utilities.base64Decode(String(j.content || '').replace(/\s/g, ''))).getDataAsString('UTF-8');
-    const data = JSON.parse(json);
-    data.days = data.days && typeof data.days === 'object' ? data.days : {};
-    return data;
-  } catch (err) {
-    return { version: 1, days: {} };
-  }
+  const cfg = getConfig_();
+  const res = githubFetch_('/contents/' + CLICK.path + '?ref=' + encodeURIComponent(cfg.branch), 'get');
+  if (res.getResponseCode() === 404) return { version: 1, days: {} };
+  if (res.getResponseCode() !== 200) throw githubError_(res, 'アクセスの記録を読めませんでした');
+  const j = JSON.parse(res.getContentText());
+  const json = Utilities.newBlob(Utilities.base64Decode(String(j.content || '').replace(/\s/g, ''))).getDataAsString('UTF-8');
+  const data = JSON.parse(json);
+  data.days = data.days && typeof data.days === 'object' ? data.days : {};
+  return data;
 }
 
 function mergeClicks_(store, pending) {
@@ -312,6 +315,8 @@ function publishCurrent(auth, expectedRevision) {
     validateModel_(model);
     model.updatedAt = new Date().toISOString();
     putJsonToGitHub_(APP.dataPath, model, '管理画面から掲載内容を公開', file ? file.sha : null);
+    // 新しいページや車のアクセスを、公開したときから数える
+    try { CacheService.getScriptCache().remove('UCAR_TARGETS'); } catch (err) { /* 公開そのものは止めない */ }
     // たまったクリック数もこのタイミングでGitHubへ残す
     try { flushClicks_(); } catch (err) { /* 公開そのものは止めない */ }
 
@@ -1206,7 +1211,30 @@ function mergeAutomatedFields_(draft, published) {
     fields.forEach(function (k) { if (Object.prototype.hasOwnProperty.call(src, k)) c[k] = src[k]; });
     if (!c.listedAt && src.listedAt) c.listedAt = src.listedAt;
   });
+  // 外した車の記録は、下書きと公開側のどちらかにあれば残す
+  const gone = normalizeGone_((published.gone || []).concat(out.gone || []), out.pages);
+  if (gone.length) out.gone = gone; else delete out.gone;
   return out;
+}
+
+// ページから外した車の記録（分析の集計だけに使い、サイトには出ない）。
+// ページに載っている車は除き、新しいものから300台までを残す。
+function normalizeGone_(list, pages) {
+  const on = {}, by = {};
+  (pages || []).forEach(function (p) { (p.carUids || []).forEach(function (u) { on[u] = true; }); });
+  (Array.isArray(list) ? list : []).forEach(function (g) {
+    const uid = String(g && g.uid || '').replace(/[^0-9A-Za-z_-]/g, '').slice(0, 60);
+    if (!uid || on[uid]) return;
+    const text = function (k, n) { return String(g[k] == null ? '' : g[k]).slice(0, n); };
+    by[uid] = {
+      uid: uid, id: text('id', 20), name: text('name', 60), store: text('store', 20), price: numberOrNull_(g.price),
+      fuel: text('fuel', 20), year: text('year', 20), cert: text('cert', 12),
+      listedAt: text('listedAt', 30), soldout: g.soldout === true, soldoutAt: text('soldoutAt', 30), goneAt: text('goneAt', 30),
+      pages: (Array.isArray(g.pages) ? g.pages : []).slice(0, 10).map(function (x) { return String(x).replace(/[^0-9A-Za-z_-]/g, '-').slice(0, 40); }),
+    };
+  });
+  return Object.keys(by).map(function (k) { return by[k]; })
+    .sort(function (a, b) { return a.goneAt < b.goneAt ? -1 : a.goneAt > b.goneAt ? 1 : 0; }).slice(-300);
 }
 
 // カードの色：決まった5色か #rrggbb のみ受け付ける
@@ -1317,6 +1345,8 @@ function normalizeModel_(input) {
     if (p.photoBoost === true) out.photoBoost = true;
     return out;
   });
+  const gone = normalizeGone_(d.gone, d.pages);
+  if (gone.length) d.gone = gone; else delete d.gone;
   return d;
 }
 

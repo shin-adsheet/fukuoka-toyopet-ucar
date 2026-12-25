@@ -60,27 +60,6 @@
 .view-tabs{display:flex;gap:4px;background:#eef0f2;border-radius:999px;padding:3px;margin-right:auto;margin-left:14px}
 .view-tab{border:0;background:none;font:inherit;font-size:12px;font-weight:800;color:var(--muted);padding:6px 16px;border-radius:999px;cursor:pointer}
 .view-tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.an-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.an-page-pick{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;color:var(--muted)}
-.an-page-pick select{font:inherit;font-size:12px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);min-width:200px}
-.chart{margin:6px 0 4px}
-.chart-title{font-size:12px;font-weight:800;margin:16px 0 8px}
-.bars{display:grid;gap:7px}
-.bar-row{display:grid;grid-template-columns:minmax(80px,132px) 1fr auto;align-items:center;gap:10px;font-size:12px}
-.bar-row .lb{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar-track{background:#eceef0;border-radius:4px;height:14px;position:relative;overflow:hidden}
-.bar-fill{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--series-1)}
-.bar-row .vl{font-variant-numeric:tabular-nums;color:var(--muted);font-size:11px;white-space:nowrap}
-.split{display:flex;height:16px;border-radius:4px;overflow:hidden;background:#eceef0}
-.split i{display:block;height:100%}
-.split i+i{margin-left:2px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:8px}
-.legend span{display:flex;align-items:center;gap:5px}
-.legend i{width:10px;height:10px;border-radius:2px;display:block}
-.spark{display:flex;align-items:flex-end;gap:3px;height:70px}
-.spark div{flex:1;min-width:4px;background:var(--series-1);border-radius:3px 3px 0 0;position:relative}
-.spark-labels{display:flex;gap:3px;margin-top:5px;font-size:9px;color:var(--muted)}
-.spark-labels span{flex:1;min-width:4px;text-align:center;overflow:hidden;white-space:nowrap}
 
 .theme-row{display:flex;align-items:center;gap:8px;margin:10px 0 4px;flex-wrap:wrap}
 .theme-label{font-size:11px;font-weight:800;color:var(--muted)}
@@ -153,29 +132,6 @@
 .sync-banner{background:#fff3dd;border:1px solid #f1c27d;color:#7a4a00;border-radius:9px;padding:10px 12px;margin:0 auto 12px;max-width:1240px;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .sync-banner[hidden]{display:none!important}
 
-/* 分析 */
-.analytics-panel{grid-column:1/-1}
-.an-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
-.an-tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;color:var(--muted)}
-.an-tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.an-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
-.an-card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.an-card .k{font-size:11px;color:var(--muted);font-weight:700}
-.an-card .v{font-size:24px;font-weight:900;line-height:1.2;margin-top:2px}
-.an-card .s{font-size:11px;color:var(--muted);margin-top:2px}
-.an-table{width:100%;border-collapse:collapse;font-size:12px}
-.an-table th,.an-table td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;white-space:nowrap}
-.an-table th{background:var(--bg);font-size:11px;color:var(--muted);font-weight:800;position:sticky;top:0}
-.an-table td.num,.an-table th.num{text-align:right}
-.an-scroll{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:10px}
-.an-bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden;min-width:60px}
-.an-bar i{display:block;height:100%;background:var(--blue)}
-.an-empty{color:var(--muted);font-size:12px;padding:14px 2px}
-.an-heat{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.an-heat span{width:34px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;background:#cdd3d9}
-.an-legend{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-top:10px}
-.an-legend i{width:22px;height:10px;border-radius:3px;display:block}
-.an-note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:12px}
 .pending-note{display:none;margin-top:8px;font-size:11px;line-height:1.6;background:var(--blue2);border:1px solid #cfdcf3;color:#123f80;border-radius:8px;padding:8px 10px}
 .pending-note.show{display:block}
 </style>
@@ -264,6 +220,53 @@ button:focus-visible,summary:focus-visible,.car-row:focus-visible{outline:2px so
 .swap-keep{border:0;padding:12px 0 0;font-size:13px}
 /* インスタ画像 */
 .ig-pickrow{display:flex;gap:4px}.ig-pickrow select{flex:1;min-width:0}.ig-form.working{opacity:.55;pointer-events:none}
+/* ===== 分析（v31） ===== */
+.analytics-panel{grid-column:1/-1;background:none;border:0;padding:0;box-shadow:none;--c-reach:#1769d2;--c-left:#82b1e8;--c-act:#d9662b;--c-sold:#5b6470}
+.an-bar{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-bottom:16px}
+.an-tabs{display:flex;gap:4px;background:#e9ebee;border-radius:10px;padding:4px}
+.an-tab{border:0;background:none;border-radius:7px;padding:8px 16px;font:inherit;font-size:13px;font-weight:700;color:#52575d;cursor:pointer}.an-tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.an-pick{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;flex:0 1 420px;min-width:0}.an-pick span{flex:none}.an-pick select{flex:1;min-width:0;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fff;font:inherit;font-size:14px;font-weight:700}
+.an-acts{margin-left:auto;display:flex;gap:8px}
+#anBody{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.an-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:12px}
+.an-tile{padding:16px 20px;border-left:1px solid var(--line);min-width:0}.an-tile:first-child{border-left:0}
+.an-tile .k{font-size:12px;font-weight:700;color:#52575d}.an-tile .v{font-size:30px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}.an-tile .v small{font-size:14px;margin-left:3px;color:#52575d}.an-tile .s{font-size:12px;color:var(--muted);line-height:1.6}
+.an-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.an-box h3{margin:0;font-size:15px;font-weight:700;color:var(--ink)}.an-box h4{margin:20px 0 8px;font-size:13px;font-weight:700}
+.an-boxhead{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:12px}.an-chips{display:flex;flex-wrap:wrap;gap:4px}
+.an-box>h3+.an-scroll{margin-top:12px}.an-lead{margin:4px 0 12px;font-size:13px;color:#52575d;line-height:1.7}.an-boxhead+.an-lead{margin-top:0}
+.an-cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}.an-side{display:grid;gap:16px;min-width:0}
+.an-find{list-style:none;margin:8px 0 0;padding:0}.an-find li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}.an-find li:first-child{border-top:0}.an-find li:last-child{padding-bottom:0}
+.an-find p{margin:0;font-size:14px;line-height:1.75;max-width:92ch}.an-find .tagk{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;line-height:24px;color:#52575d}.an-find .tagk .ic{width:16px;height:16px;margin:0;fill:currentColor}.an-find .warn .tagk{color:#a35500}.an-find .good .tagk{color:var(--green)}
+.an-go{border:0;background:none;color:var(--blue);font:inherit;font-size:13px;font-weight:700;padding:0;margin-left:8px;cursor:pointer;white-space:nowrap}.an-go:hover{text-decoration:underline}
+.an-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:#52575d;margin-bottom:12px}.an-legend span{display:flex;align-items:center;gap:6px}.an-legend b{color:var(--ink);font-variant-numeric:tabular-nums}.an-legend i{width:10px;height:10px;border-radius:3px;flex:none}.an-legend i.line{width:16px;height:2px;border-radius:0}
+.c-reach{background:var(--c-reach)}.c-left{background:var(--c-left)}.c-act{background:var(--c-act)}.c-sold{background:var(--c-sold)}
+.an-legend .me{background:var(--c-reach)}.an-legend .ot{background:#9aa1a8}
+.an-chart{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding:8px 0 24px}
+.an-y{display:flex;flex-direction:column;justify-content:space-between;text-align:right;font-size:11px;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums;margin:-5px 0;min-width:34px}
+.an-plot{position:relative;height:228px;display:flex;border-bottom:1px solid #c9cdd2;background:linear-gradient(var(--line),var(--line)) 0 0/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}.an-plot.short{height:128px}.an-side .an-plot{height:160px}.an-side .an-plot.short{height:112px}.an-side>:only-child .an-plot{height:300px}
+.an-col{flex:1;min-width:0;position:relative;display:flex;justify-content:center;padding:0 1px}.an-col.hl{background:rgba(23,40,66,.07)}
+.an-stack{width:100%;max-width:24px;height:100%;display:flex;flex-direction:column;justify-content:flex-end}.an-stack i{display:block;flex:none;min-height:1px}.an-stack i:first-child{border-radius:4px 4px 0 0}.an-stack i+i{border-top:2px solid #fff}
+.an-x,.an-xt{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;font-size:11px;line-height:1;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.an-pace svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.an-pace path{fill:none;stroke-width:2;stroke-linejoin:round;stroke:var(--c-reach)}.an-pace path.ot{stroke:#9aa1a8}.an-pace{margin-right:12px}
+.an-dot{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--c-reach);box-shadow:0 0 0 2px #fff}.an-dot.ot{background:#9aa1a8}.an-cross{position:absolute;top:0;bottom:0;width:1px;background:#8b9299}
+.an-tip{position:fixed;z-index:60;pointer-events:none;background:#fff;border:1px solid #cfd3d7;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.12);padding:8px 12px;font-size:12px;line-height:1.7;max-width:280px}.an-tip span{display:flex;justify-content:space-between;gap:16px;color:#52575d}.an-tip em{font-style:normal;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.an-more summary,.an-help summary{cursor:pointer;font-size:13px;font-weight:700;color:#52575d}.an-more .an-scroll{margin-top:8px;max-height:320px}
+.an-scroll{overflow:auto;max-height:max(560px,80vh);border:1px solid var(--line);border-radius:8px}
+.an-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}
+.an-table th,.an-table td{border-bottom:1px solid var(--line);padding:8px 12px;text-align:left;white-space:nowrap}.an-table tbody tr:last-child td{border-bottom:0}.an-table tbody tr:hover td{background:#fafbfc}
+.an-table th{background:var(--bg);font-size:12px;color:#52575d;font-weight:700;position:sticky;top:0;z-index:2}.an-table .num{text-align:right}.an-table small{font-size:12px;color:var(--muted);font-weight:500}
+.an-table th button{border:0;background:none;font:inherit;color:inherit;padding:4px 0;cursor:pointer}.an-table th button:hover{color:var(--ink);text-decoration:underline}
+.an-table th[aria-sort]{color:var(--ink)}.an-table th[aria-sort] button::after{content:'▼';font-size:9px;margin-left:4px}.an-table th[aria-sort=ascending] button::after{content:'▲'}
+.an-table td:first-child b,.an-table td:first-child small{display:block;line-height:1.5}.an-table td.bar b{display:inline-block;min-width:44px}.an-table tr.few td{color:var(--muted)}.an-table tr.few .an-mini{opacity:.45}
+.an-car{display:block;border:0;background:none;padding:0;font:inherit;text-align:left;color:inherit;max-width:320px;overflow:hidden;text-overflow:ellipsis}.an-car b{overflow:hidden;text-overflow:ellipsis}button.an-car{cursor:pointer}button.an-car:hover b{color:var(--blue);text-decoration:underline}
+.an-mini{display:inline-block;vertical-align:middle;width:88px;height:8px;margin-right:8px;background:#eef0f2;border-radius:0 4px 4px 0;overflow:hidden}.an-mini i{display:block;height:100%;border-radius:0 4px 4px 0}
+.an-mark{font-size:11px;font-weight:700;margin-right:8px}.an-mark.up{color:var(--green)}.an-mark.dn{color:#a35500}.tag.live{background:#e8f5ee;color:var(--green)}.an-table .tag{background:#eef0f2;color:#52575d}.an-table .tag.live{background:#e8f5ee;color:#0f6b3c}.an-table .tag.sold{background:#fde9e9;color:#b32222}
+.an-none{color:var(--muted);font-size:12px}.an-note{font-size:12px;color:var(--muted);line-height:1.8;margin:12px 0 0}.an-empty{color:var(--muted);font-size:13px;padding:16px 0;margin:0}
+.an-err{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff7ec;border-radius:12px;padding:12px 20px}.an-err p{margin:0;font-size:13px;flex:1 1 300px}.an-err small{display:block;font-size:12px;color:#7a5a30}
+.an-help{margin-top:16px;padding:16px 20px;background:#fff;border:1px solid var(--line);border-radius:12px}.an-help dl{display:grid;grid-template-columns:180px minmax(0,1fr);gap:8px 16px;margin:12px 0 0;font-size:13px;line-height:1.8}.an-help dt{font-weight:700}.an-help dd{margin:0;color:#52575d}
+@media(max-width:1100px){.an-cols{grid-template-columns:minmax(0,1fr)}.an-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.an-tile:nth-child(odd){border-left:0}.an-tile:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:900px){.an-tabs{width:100%}.an-tab{flex:1;padding:10px 4px;font-size:12px}.an-pick{flex:1 1 100%}.an-pick select{font-size:16px;min-height:44px}.an-acts{margin:0;width:100%}.an-acts .btn{flex:1;min-height:44px;padding:8px}.an-tile{padding:12px}.an-tile .v{font-size:24px}.an-box{padding:16px 12px}.an-find li{grid-template-columns:minmax(0,1fr);gap:0}.an-table th,.an-table td{padding:8px}.an-car{max-width:170px}.an-mini{width:48px}.an-help dl{grid-template-columns:minmax(0,1fr);gap:0}.an-help dd{margin-bottom:8px}.an-scroll{scroll-padding-left:190px}.an-table th:first-child,.an-table td:first-child{position:sticky;left:0;background:#fff;z-index:1}.an-table th:first-child{background:var(--bg);z-index:3}}
 @media(max-width:1180px){.editor-grid{grid-template-columns:minmax(0,1fr)}.editor-form,.editor-preview{grid-column:1;grid-row:auto}.editor-preview{position:static;max-width:420px}}
 @media(max-width:1100px) and (min-width:901px){.editrow{grid-template-columns:348px minmax(0,1fr)}}
 @media(max-width:900px){
@@ -423,25 +426,26 @@ button:focus-visible,summary:focus-visible,.car-row:focus-visible{outline:2px so
   </section>
   </div>
 
-  <section class="panel analytics-panel">
-    <div class="an-head">
-      <div>
-        <h2>分析</h2>
-        <p class="tip">掲載中のデータから集計します。売却日数は、掲載を始めてから売約になるまでの日数です。</p>
+  <section class="panel analytics-panel" aria-label="分析">
+    <div class="an-bar">
+      <div class="an-tabs">
+        <button class="an-tab on" data-an="page" type="button">ページの成績</button>
+        <button class="an-tab" data-an="compare" type="button">ページを比べる</button>
+        <button class="an-tab" data-an="trend" type="button">売れる車の傾向</button>
       </div>
-      <label class="an-page-pick">対象<select id="anPage"></select></label>
-    </div>
-    <div class="an-tabs">
-      <button class="an-tab on" data-an="summary" type="button">サマリー</button>
-      <button class="an-tab" data-an="pages" type="button">ページ別</button>
-      <button class="an-tab" data-an="speed" type="button">売れたスピード</button>
-      <button class="an-tab" data-an="rest" type="button">売れ残り</button>
-      <button class="an-tab" data-an="model" type="button">車種・タイプ</button>
-      <button class="an-tab" data-an="price" type="button">価格帯</button>
-      <button class="an-tab" data-an="click" type="button">アクセス解析</button><button class="an-tab" data-an="order" type="button">掲載順ヒートマップ</button>
-      <button class="an-tab" data-an="time" type="button">期間推移</button>
+      <label class="an-pick" id="anPick"><span>ページ</span><select id="anPage"></select></label>
+      <div class="an-acts"><button class="btn" id="anReport" type="button">報告用の文をコピー</button><button class="btn" id="anCsv" type="button">表をCSVで保存</button></div>
     </div>
     <div id="anBody"></div>
+    <details class="an-help"><summary>数字の見方</summary><dl>
+      <dt>ページ表示</dt><dd>カードを貼ったページが開かれた回数です。同じ人が開き直した分も数えます。</dd>
+      <dt>カードまで見た人</dt><dd>ページを開いたうち、どれか1台でもカードが画面に入った割合の目安です。低いときは、カードの位置が下すぎるか、来た人がすぐ離れています。</dd>
+      <dt>反応</dt><dd>カードから「Gazooで見る」か「電話で確認」を押した回数の合計です。</dd>
+      <dt>反応率</dt><dd>その車のカードが見られた回数のうち、反応があった割合です。売約になるとボタンが押せなくなるので、売約の日までで計算します。</dd>
+      <dt>30日で売れた割合</dt><dd>掲載から30日たった時点で売約になっている割合です。まだ30日たっていない車は、たった日数の分だけ計算に入れます。</dd>
+      <dt>多い・少ない</dt><dd>同じページのほかの車と比べて、たまたまとは言いにくい差があるときだけ付きます。</dd>
+      <dt>ページから外した車</dt><dd>入れ替えや削除でページから外した車も、集計用の記録だけを残して数えています。サイトには出ません。</dd>
+    </dl></details>
   </section>
 
   <section class="panel full-preview-panel">
@@ -498,6 +502,7 @@ button:focus-visible,summary:focus-visible,.car-row:focus-visible{outline:2px so
 
 <div class="blocker" id="blocker"><div class="blockcard"><h2>中古車カード管理</h2><p id="blockMsg">管理パスワードを入力してください。</p><div class="loginform" id="loginBox"><label for="editorKey">管理パスワード</label><input id="editorKey" type="password" autocomplete="current-password" autofocus><label class="remember"><input id="rememberKey" type="checkbox" checked>この端末にパスワードを保存する</label><button class="btn primary" id="loginBtn">管理画面を開く</button><p class="loginhint">共有PCでは「この端末に保存する」をオフにしてください。</p></div><div class="error" id="blockErr"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="an-tip" id="anTip" hidden></div>
 
 <script>
 'use strict';
@@ -559,7 +564,7 @@ function isNarrow(){return window.matchMedia('(max-width:900px)').matches}
 
 /* ===== 元に戻す・やり直す ===== */
 var HIST={stack:[],at:-1,timer:null,max:40};
-function histSnap(){return JSON.stringify({cars:state.cars,pages:state.pages})}
+function histSnap(){return JSON.stringify({cars:state.cars,pages:state.pages,gone:state.gone||[]})}
 function histReset(){clearTimeout(HIST.timer);HIST.timer=null;HIST.stack=[histSnap()];HIST.at=0;histButtons()}
 // 文字を打っている間は1回分にまとめ、クリックやドラッグは1操作ずつ記録する
 function histTouch(){var a=document.activeElement,typing=a&&/^(INPUT|TEXTAREA)$/.test(a.tagName);clearTimeout(HIST.timer);HIST.timer=setTimeout(histCommit,typing?600:0);histButtons()}
@@ -579,7 +584,7 @@ function histGo(d){
   histCommit();
   var to=HIST.at+d;if(to<0||to>=HIST.stack.length)return;
   HIST.at=to;
-  var m=JSON.parse(HIST.stack[to]);state.cars=m.cars;state.pages=m.pages;
+  var m=JSON.parse(HIST.stack[to]);state.cars=m.cars;state.pages=m.pages;state.gone=m.gone;
   if(!byUid(selectedUid)||page().carUids.indexOf(selectedUid)<0)selectedUid=(pageCars()[0]||{}).uid||null;
   bubbleCustomUid=null;markDirty(true);renderAll();histButtons();
   showToast(d<0?'1つ前に戻しました':'やり直しました');
@@ -967,441 +972,427 @@ async function copyCmsCode(){var el=document.getElementById('cmsCode'),btn=docum
 
 function initForm(){F.fStore=document.getElementById('fStore');F.fStore.innerHTML=STORES.map(function(s){return'<option>'+esc(s)+'</option>'}).join('');['fAutoImage','fName','fGazoo','fId','fStock','fCert','fTotal','fVehicle','fYear','fKm','fShaken','fFuel','fMission','fColor','fSold'].forEach(function(id){F[id]=document.getElementById(id)});document.getElementById('badges').innerHTML=BADGES.map(function(b){return'<label class="check"><input type="checkbox" value="'+esc(b)+'">'+esc(b)+'</label>'}).join('');Object.keys(F).forEach(function(k){F[k].addEventListener('input',applyForm);F[k].addEventListener('change',applyForm)});document.querySelectorAll('#badges input').forEach(function(cb){cb.addEventListener('change',applyForm)});F.fGazoo.addEventListener('input',function(){scheduleGazooImport(false)});F.fGazoo.addEventListener('change',function(){scheduleGazooImport(true)});F.fGazoo.addEventListener('paste',function(){setTimeout(function(){applyForm();scheduleGazooImport(true)},0)});bindSeg('segPublish',setCarPublished);bindSeg('segAuto',setCarAuto);F.fAutoImage.addEventListener('change',function(){setAutoLocks(selected())})}
 
-/* ===== 分析 ===== */
-var anTab='summary';
-var DAY=86400000;
+/* ===== 分析：計算 =====
+ * 数字の決まりごと（画面の「数字の見方」にも同じ内容を出す）
+ *  見られた   … カードが画面に1秒以上入った回数。1回の来訪につき1台1回
+ *  反応       … Gazooを開いた回数＋電話を押した回数
+ *  車の反応率 … 反応 ÷ 見られた回数。売約になると押せないので、売約の日までで数える
+ *  カードまで見られた割合 … その日いちばん見られたカードの回数 ÷ ページ表示。ページを開いてカードまで届いた人の目安
+ *  N日で売れる割合・半分が売れるまで … 掲載日からの経過で見る。まだ売れていない車と途中で外した車も、
+ *    たった日数ぶんだけ計算に入れる（カプラン・マイヤー法）。古いページほど有利になるのを防ぐ */
+var AN_DAY=86400000,anPageId=null,anTab='page',anSort={key:'act',dir:-1},anFilter='all',anDim='type';
 function anDate(v){var t=Date.parse(String(v||''));return isFinite(t)?t:null}
-function anDays(from,to){if(from==null||to==null)return null;var d=Math.round((to-from)/DAY);return d<0?0:d}
-// 掲載してからの日数。売約済みなら売約までの日数
-function soldDays(c){var s=anDate(c.listedAt),e=anDate(c.soldoutAt);return c.soldout?anDays(s,e):null}
-function liveDays(c){var s=anDate(c.listedAt);return c.soldout?null:anDays(s,Date.now())}
-// 「アクア クロスオーバー」→「アクア」。車種のまとまりを作る
-function modelOf(c){return String(c.name||'').trim().split(/[\s　]/)[0]||'（車名なし）'}
-// 車名からボディタイプを判定する。上から順に見て最初に当たったものを採用。
-// クラウンは「クロスオーバー」が付くとSUV扱いなので、車名より先に見る。
-var BODY_TYPES=[
-  ['コンパクト',/アクア|パッソ|ヴィッツ|ルーミー|タンク|ポルテ|スペイド|ライズ/],
-  ['SUV',/ランクル|ランドクルーザー|プラド|ハリアー|RAV4|C-?HR|ヤリスクロス|カローラクロス|クロスオーバー|ハイラックス|SUV/i],
-  ['ミニバン',/アルファード|ヴェルファイア|ノア|ヴォクシー|エスクァイア|シエンタ|エスティマ|グランエース/],
-  ['セダン',/クラウン|カムリ|プリウス|カローラセダン|カローラアクシオ|センチュリー|MIRAI/i],
-  ['ワゴン',/カローラツーリング|カローラフィールダー|プロボックス|サクシード/],
-  ['コンパクト',/ヤリス|カローラ|プリウス/],
-];
-function bodyTypeOf(c){
-  var name=String(c.name||'');
-  for(var i=0;i<BODY_TYPES.length;i++){if(BODY_TYPES[i][1].test(name))return BODY_TYPES[i][0]}
-  return name?'その他':'不明';
+function jstDay(t){return new Date(t+9*3600000).toISOString().slice(0,10)}
+function md(day){return Number(day.slice(5,7))+'/'+Number(day.slice(8,10))}
+function num(n){return n==null?'−':Number(n).toLocaleString('ja-JP')}
+function pct1(a,b){return b?Math.round(a/b*1000)/10:null}
+function pct0(a,b){return b?Math.round(a/b*100):null}
+function median(a){var v=a.filter(function(x){return x!=null}).sort(function(x,y){return x-y}),n=v.length;return n?(n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2):null}
+// 「ヤリスHEV G」「ヤリス HEV G」を同じ車種として数える。長い名前から順に見る
+var MODELS=['ヤリスクロス','カローラクロス','カローラツーリング','カローラフィールダー','カローラスポーツ','カローラセダン','カローラアクシオ','カローラ','プリウスアルファ','プリウス','ランクルプラド','ランドクルーザープラド','ランドクルーザー250','ランドクルーザー300','ランドクルーザー','マークX','CX-80','C-HR','RAV4','GR86'];
+function modelOf(c){
+  var n=String(c.name||'').normalize('NFKC').trim();if(!n)return'車名なし';
+  var hit=MODELS.filter(function(m){return n.indexOf(m)===0})[0];if(hit)return hit;
+  if(/^クラウン/.test(n))return/クロスオーバー/.test(n)?'クラウン クロスオーバー':/スポーツ/.test(n)?'クラウン スポーツ':'クラウン';
+  return n.split(/\s/)[0].replace(/(PHEV|PHV|HEV).*$/,'')||n;
 }
-function fuelOf(c){var f=String((c.specs||{}).fuel||'').toUpperCase();
-  if(/PHEV|PHV/.test(f))return'PHEV';
-  if(/ハイブリッド|HYBRID|HEV/.test(f))return'ハイブリッド';
-  if(/ディーゼル/.test(f))return'ディーゼル';
-  if(/EV|電気/.test(f))return'EV';
-  return f?'ガソリン':'不明'}
-// 支払総額が未取得の間は車両価格で代用する（カードの表示と同じ考え方）
-function priceOf(c){return c.priceTotal!=null?Number(c.priceTotal):(c.priceVehicle!=null?Number(c.priceVehicle):null)}
-function avg(list){var v=list.filter(function(x){return x!=null&&isFinite(x)});return v.length?Math.round(v.reduce(function(a,b){return a+b},0)/v.length*10)/10:null}
-function pct(a,b){return b?Math.round(a/b*1000)/10:0}
-function fmt(v,unit){return v==null?'−':v+(unit||'')}
+var BODY=[
+  ['SUV',/ランクル|ランドクルーザー|プラド|ハリアー|RAV4|C-HR|ヤリスクロス|カローラクロス|クラウン.*(クロスオーバー|スポーツ|エステート)|ハイラックス|ライズ|ヴェゼル|CX-/],
+  ['コンパクト',/アクア|パッソ|ヴィッツ|ルーミー|タンク|ポルテ|スペイド/],
+  ['ミニバン',/アルファード|ヴェルファイア|ノア|ヴォクシー|エスクァイア|シエンタ|エスティマ|グランエース/],
+  ['ワゴン',/ツーリングHEV|カローラツーリング|フィールダー|プリウスアルファ|プロボックス|サクシード/],
+  ['セダン',/クラウン|カムリ|プリウス|セダン|アクシオ|センチュリー|MIRAI|マークX/],
+  ['スポーツ',/GR86|スープラ|86/],
+  ['コンパクト',/ヤリス|カローラ/]
+];
+function bodyTypeOf(c){var n=String(c.name||'').normalize('NFKC'),h=BODY.filter(function(b){return b[1].test(n)})[0];return h?h[0]:n?'その他':'車名なし'}
+function fuelOf(c){var f=String(c.fuel||'').toUpperCase();return/PHEV|PHV|プラグイン/.test(f)?'プラグインハイブリッド':/ハイブリッド|HYBRID|HEV/.test(f)?'ハイブリッド':/ディーゼル/.test(f)?'ディーゼル':/電気|EV/.test(f)?'電気':f?'ガソリン':'不明'}
+var PRICE_BANDS=[[0,150],[150,200],[200,300],[300,400],[400,1e9]];
+function priceBandOf(c){var b=PRICE_BANDS.filter(function(x){return c.price!=null&&c.price>=x[0]&&c.price<x[1]})[0];return b?b[1]>1e8?b[0]+'万円以上':b[0]?b[0]+'〜'+b[1]+'万円':b[1]+'万円未満':'価格なし'}
+function ageOf(c){var y=Number((String(c.year||'').match(/\d{4}/)||[])[0]),n=new Date().getFullYear();if(!y)return'不明';var a=n-y;return a<=3?'3年以内':a<=6?'4〜6年':'7年以上'}
+var AN_DIMS={type:['タイプ',bodyTypeOf],model:['車種',modelOf],price:['価格帯',priceBandOf],store:['店舗',function(c){return c.store||'店舗なし'}],fuel:['燃料',fuelOf],age:['年式の新しさ',ageOf],cert:['認定区分',function(c){return CERT_LABEL[c.cert]||'認定なし'}]};
 
-// 集計の元になる一覧。ページ内の掲載順も持たせる。
-// anPageId が空なら全ページ（総合）、指定があればそのページだけ。
-var anPageId='';
-function anCars(){
-  var out=[];
-  state.pages.forEach(function(p){
-    if(anPageId&&p.id!==anPageId)return;
-    (p.carUids||[]).forEach(function(u,i){
-      var c=byUid(u);if(!c)return;
-      out.push({car:c,pageId:p.id,pageName:p.name,order:i+1});
+// ページから外した車の記録。集計にだけ使う（サイトには出ない）
+function goneRecord(c,pageIds){var s=c.specs||{};return{uid:c.uid,id:c.id||'',name:c.name||'',store:c.store||'',price:c.priceTotal!=null?c.priceTotal:c.priceVehicle!=null?c.priceVehicle:null,fuel:s.fuel||'',year:s.year||'',cert:c.cert||'',listedAt:c.listedAt||'',soldout:!!c.soldout,soldoutAt:c.soldoutAt||'',goneAt:new Date().toISOString(),pages:pageIds}}
+// サイトに出たことがある車だけ残す（まちがえて追加してすぐ消した車は数えない）
+function keepGone(c,pageIds){if(!pubBase||!pubBase.cars[c.uid]||!pageIds.length)return;state.gone=(state.gone||[]).filter(function(g){return g.uid!==c.uid}).concat([goneRecord(c,pageIds)]).slice(-300)}
+
+var anCache=null;
+function anData(){
+  var days=(clickData&&clickData.days)||{},key=[state.cars,state.pages,state.gone,clickData];
+  if(anCache&&anCache.key.every(function(x,i){return x===key[i]})&&anCache.sig===anSig())return anCache;
+  var now=Date.now(),units=[],by={},pages={},ids={};
+  state.pages.forEach(function(p){pages[p.id]={id:p.id,name:p.name,units:[],byDay:{},pv:0,reach:0,d:0,p:0,cars:{},first:null,last:null}});
+  var add=function(u){
+    u.from=anDate(u.listedAt);u.soldAt=u.soldout?anDate(u.soldoutAt):null;
+    var end=u.soldAt!=null?u.soldAt:u.goneAt?anDate(u.goneAt):now;
+    u.days=u.from!=null&&end!=null?Math.max(0,(end-u.from)/AN_DAY):null;u.sold=!!u.soldout;
+    u.i=0;u.live=0;u.d=0;u.p=0;units.push(u);by[u.uid]=u;
+    // 同じ掲載番号が2つ登録されていたら、売れ方の集計では掲載日のあるほう1台だけを数える
+    var o=u.id&&ids[u.id];if(o&&(o.from!=null||u.from==null))u.dup=true;else{if(o)o.dup=true;if(u.id)ids[u.id]=u}
+    u.pages.forEach(function(id){if(pages[id])pages[id].units.push(u)});
+  };
+  state.pages.forEach(function(p){p.carUids.forEach(function(id,i){
+    var c=byUid(id);if(!c)return;if(by[id]){by[id].pages.push(p.id);by[id].order[p.id]=i+1;pages[p.id].units.push(by[id]);return}
+    var o={};o[p.id]=i+1;add(Object.assign(goneRecord(c,[p.id]),{goneAt:'',car:c,order:o}));
+  })});
+  (state.gone||[]).forEach(function(g){if(!by[g.uid])add(Object.assign({},g,{order:{},pages:(g.pages||[]).slice()}))});
+  Object.keys(days).sort().forEach(function(day){Object.keys(days[day]).forEach(function(pid){
+    var pg=pages[pid];if(!pg)return;
+    var m=days[day][pid],row=pg.byDay[day]={pv:0,reach:0,d:0,p:0,i:0};
+    Object.keys(m).forEach(function(k){
+      var at=k.lastIndexOf('|'),uid=k.slice(0,at),t=k.slice(at+1),n=Number(m[k])||0;
+      if(t==='v'){row.pv+=n;return}
+      if(t!=='i'&&t!=='d'&&t!=='p')return;
+      var u=by[uid],c=pg.cars[uid]=pg.cars[uid]||{i:0,live:0,d:0,p:0,first:day};
+      c[t]+=n;row[t]+=n;if(u)u[t]+=n;
+      if(t==='i'){row.reach=Math.max(row.reach,n);if(!u||u.soldAt==null||day<=jstDay(u.soldAt)){c.live+=n;if(u)u.live+=n}}
     });
-  });
+    // 計測の順番が前後しても、ページ表示より多くならないようにする
+    row.reach=Math.min(row.reach,row.pv);
+    pg.pv+=row.pv;pg.reach+=row.reach;pg.d+=row.d;pg.p+=row.p;
+    if(row.pv){pg.first=pg.first||day;pg.last=day}
+  })});
+  Object.keys(pages).forEach(function(id){var p=pages[id];p.act=p.d+p.p;p.list=p.units;p.sold=p.units.filter(function(u){return u.sold}).length});
+  anCache={key:key,sig:anSig(),units:units,by:by,pages:pages,list:state.pages.map(function(p){return pages[p.id]}),lastDay:Object.keys(days).sort().pop()||null};
+  return anCache;
+}
+function anSig(){return state.cars.length+'|'+(state.gone||[]).length+'|'+state.pages.map(function(p){return p.name+p.carUids.join()}).join()+'|'+state.cars.map(function(c){return(c.soldout?1:0)+(c.soldoutAt||'')+c.priceTotal}).join()}
+// すべてのページをまとめた形
+function anAll(d){
+  var o={id:'',name:'すべてのページ',units:d.units,byDay:{},pv:0,reach:0,d:0,p:0,act:0,cars:{},first:null,last:null};
+  d.list.forEach(function(p){['pv','reach','d','p','act'].forEach(function(k){o[k]+=p[k]});if(p.first&&(!o.first||p.first<o.first))o.first=p.first;if(p.last&&(!o.last||p.last>o.last))o.last=p.last;
+    Object.keys(p.byDay).forEach(function(x){var r=o.byDay[x]=o.byDay[x]||{pv:0,reach:0,d:0,p:0,i:0};Object.keys(r).forEach(function(k){r[k]+=p.byDay[x][k]})});
+    Object.keys(p.cars).forEach(function(u){var c=o.cars[u]=o.cars[u]||{i:0,live:0,d:0,p:0,first:p.cars[u].first};['i','live','d','p'].forEach(function(k){c[k]+=p.cars[u][k]})})});
+  o.list=o.units.filter(function(u){return !u.dup});o.sold=o.list.filter(function(u){return u.sold}).length;return o;
+}
+// 掲載からの経過で見た「まだ残っている割合」。at日時点の売れた割合と、半分が売れる日数を返す
+function survival(units,at){
+  var a=units.filter(function(u){return u.days!=null}).sort(function(x,y){return x.days-y.days}),s=1,left=a.length,half=null,byAt=null,max=a.length?a[a.length-1].days:0;
+  for(var i=0;i<a.length;){
+    var t=a[i].days,sold=0,n=0;while(i<a.length&&a[i].days===t){if(a[i].sold)sold++;n++;i++}
+    if(byAt===null&&t>at)byAt=1-s;
+    if(sold)s*=1-sold/left;left-=n;
+    if(half===null&&s<=.5)half=t;
+  }
+  if(byAt===null&&(max>=at||s===0))byAt=1-s;
+  return{n:a.length,at:byAt==null?null:Math.round(byAt*100),half:half==null?null:Math.max(1,Math.round(half)),max:Math.floor(max),now:Math.round((1-s)*100)};
+}
+// ページの中で、たまたまとは言いにくいほど反応が多い・少ない車か（200回以上見られた車だけ）
+function standOut(c,tot){
+  var a=c.d+c.p,ri=tot.live-c.live,ra=tot.act-a;if(c.live<200||ri<400||ra<10)return 0;
+  var p=ra/ri,z=(a/c.live-p)/Math.sqrt(p*(1-p)/c.live);return z>2.4?1:z<-2.4?-1:0;
+}
+function carTotals(pg){var t={live:0,act:0};Object.keys(pg.cars).forEach(function(u){t.live+=pg.cars[u].live;t.act+=pg.cars[u].d+pg.cars[u].p});return t}
+function shortCar(u){return(u.name||'車名なし')+'（'+(u.id||'番号なし')+'）'}
+
+/* 数字から読み取れることを、文章にする。言い切れないことは「可能性」と書く */
+function anFindings(pg,d){
+  if(!pg.id)return anFindingsAll(d);
+  var out=[],others=d.list.filter(function(p){return p.id!==pg.id&&p.pv>=300}),tot=carTotals(pg),enough=pg.pv>=100;
+  var reach=pct0(pg.reach,pg.pv),oReach=median(others.map(function(p){return pct0(p.reach,p.pv)}));
+  var rate=pct1(pg.act,pg.pv),oRate=median(others.map(function(p){return pct1(p.act,p.pv)}));
+  // 1. 売れ方：同じ日数がたった時点で、ほかのページと比べる
+  var sv=survival(pg.units,30),age=Math.min(30,sv.max),rest=otherUnits(pg,d);
+  if(sv.n>=4&&age>=7){
+    var mine=survival(pg.units,age).at,base=survival(rest,age);
+    if(mine!=null&&base.at!=null&&base.n>=10){
+      // 台数が少ないと割合は大きくぶれるので、その分をこえた差だけを取り上げる
+      var diff=mine-base.at,far=Math.max(15,150*Math.sqrt(base.at/100*(1-base.at/100)/sv.n)),head='掲載から'+age+'日で売れたのは'+mine+'%です。ほかのページは同じ日数で'+base.at+'%でした。';
+      if(diff<=-far)out.push(['見直し',head+'いつもより売れるのが遅いペースです。']);
+      else if(diff>=far)out.push(['良い点',head+'いつもより早く売れています。']);
+      else out.push(['参考',head]);
+    }
+  }
+  // 2. カードまで届いているか
+  if(enough&&oReach!=null){
+    if(reach<oReach*.7)out.push(['見直し','ページを開いた人のうち、カードまで見たのは'+reach+'%です（ほかのページは'+Math.round(oReach)+'%前後）。カードの位置がページの下のほうにあるか、来た人がすぐ離れている可能性があります。']);
+    else if(reach>oReach*1.3)out.push(['良い点','ページを開いた人の'+reach+'%がカードまで見ています（ほかのページは'+Math.round(oReach)+'%前後）。']);
+  }
+  // 3. 急に増えた日が、カードまで届いていたか
+  var ds=Object.keys(pg.byDay).filter(function(x){return pg.byDay[x].pv>=30}),mid=median(ds.map(function(x){return pg.byDay[x].pv}));
+  if(ds.length>=6){
+    var hi=ds.filter(function(x){return pg.byDay[x].pv>=Math.max(200,mid*2.2)}).sort(),lo=ds.filter(function(x){return hi.indexOf(x)<0}),sum=function(a,k){return a.reduce(function(n,x){return n+pg.byDay[x][k]},0)};
+    if(hi.length&&lo.length>=3){
+      var hr=pct0(sum(hi,'reach'),sum(hi,'pv')),lr=pct0(sum(lo,'reach'),sum(lo,'pv')),when=hi.length>1?md(hi[0])+'〜'+md(hi[hi.length-1])+'のうち'+hi.length+'日':md(hi[0]);
+      if(hr<=lr*.65)out.push(['見直し',when+'はアクセスが急に増えましたが（1日'+num(Math.round(sum(hi,'pv')/hi.length))+'回）、カードまで見た割合は'+hr+'%でした（ほかの日は'+lr+'%）。広告や配信で来た人が、車を見る前に離れている可能性があります。']);
+    }
+  }
+  // 4. 反応が多い・少ない車（販売中だけ）
+  var cars=pg.units.filter(function(u){return u.car&&!u.sold&&pg.cars[u.uid]}).map(function(u){var c=pg.cars[u.uid];return{u:u,c:c,a:c.d+c.p,s:standOut(c,tot),r:pct1(c.d+c.p,c.live)}});
+  var up=cars.filter(function(x){return x.s>0}).sort(function(x,y){return y.r-x.r}),dn=cars.filter(function(x){return x.s<0}).sort(function(x,y){return x.r-y.r}),avgR=(pct1(tot.act,tot.live)||0).toFixed(1);
+  if(up.length)out.push(['良い点','反応がとくに多いのは '+up.slice(0,2).map(function(x){return shortCar(x.u)+' '+x.r.toFixed(1)+'%'}).join('、')+' です（平均'+avgR+'%）。まだ販売中なので、問い合わせの状況を店舗に確かめる価値があります。',up[0].u.uid]);
+  if(dn.length)out.push(['見直し','見られているのに反応が少ないのは '+dn.slice(0,2).map(function(x){return shortCar(x.u)+' '+x.r.toFixed(1)+'%'}).join('、')+' です（平均'+avgR+'%）。写真・価格・吹き出しを見直す候補です。',dn[0].u.uid]);
+  // 5. 反応率
+  if(enough&&oRate!=null&&(rate>=oRate*1.4||rate<=oRate*.6))out.push([rate>oRate?'良い点':'見直し','ページ表示100回あたりの反応は'+rate+'件です（ほかのページは'+oRate+'件前後）。']);
+  // 6. 長く残っている車
+  var old=pg.units.filter(function(u){return u.car&&!u.sold&&u.days>=45}).sort(function(a,b){return b.days-a.days});
+  if(old.length)out.push(['参考','掲載から45日以上たった販売中の車が'+old.length+'台あります。いちばん長いのは '+shortCar(old[0])+' の'+Math.floor(old[0].days)+'日です。',old[0].uid]);
+  // 7. 記録が止まっていないか
+  var rest2=pg.units.filter(function(u){return u.car&&!u.sold}),live=rest2.length>0,quiet=pg.last?Math.floor((Date.now()-Date.parse(pg.last+'T00:00:00+09:00'))/AN_DAY)-1:0;
+  if(live&&enough&&quiet>=4)out.push(pg.id===defaultPageId()?['見直し',md(pg.last)+'を最後に、'+quiet+'日間アクセスの記録がありません。サイトからこのページのコードが外れていないか確かめてください。']
+    :['参考',md(pg.last)+'を最後にアクセスの記録がありません。公開が終わったページなら、売れていない'+rest2.length+'台は次のページに載せる候補です。']);
+  if(!pg.units.length)out.push(['参考','このページには、まだクルマが載っていません。']);
+  else if(!pg.pv&&clickData)out.push(['参考',live?'アクセスの記録がまだありません。CMSにコードを貼ると、その日から記録が始まります。':'アクセスの計測は9月15日に始めたため、それより前に終わったページの記録はありません。']);
+  if(!out.length)out.push(['参考','ほかのページと比べて、大きく目立つ違いはありません。']);
+  var rank={'見直し':0,'良い点':1,'参考':2};return out.sort(function(a,b){return rank[a[0]]-rank[b[0]]});
+}
+function otherUnits(pg,d){return d.units.filter(function(u){return !u.dup&&u.pages.indexOf(pg.id)<0})}
+function anFindingsAll(d){
+  var out=[],ps=d.list.filter(function(p){return p.pv>=300}),sv=survival(d.units.filter(function(u){return !u.dup}),30),by=function(f){return ps.slice().sort(function(a,b){return f(b)-f(a)})};
+  if(sv.at!=null)out.push(['参考','掲載から30日で売れるのは'+sv.at+'%です'+(sv.half?'。半分が売れるまでの日数は'+sv.half+'日です':'')+'（掲載日の記録がある'+sv.n+'台）。']);
+  if(ps.length>=3){
+    var reach=function(p){return pct0(p.reach,p.pv)},rate=function(p){return pct1(p.act,p.pv)},r=by(reach),a=by(rate),lo=r[r.length-1];
+    if(reach(lo)<median(ps.map(reach))*.7)out.unshift(['見直し','カードまで見られた割合がいちばん低いのは「'+lo.name+'」の'+reach(lo)+'%です。いちばん高い「'+r[0].name+'」は'+reach(r[0])+'%でした。',null,lo.id]);
+    out.push(['良い点','ページ表示100回あたりの反応がいちばん多いのは「'+a[0].name+'」の'+rate(a[0])+'件です。',null,a[0].id]);
+  }
   return out;
 }
-function anScopeName(){
-  if(!anPageId)return'総合（すべての掲載ページ）';
-  var p=state.pages.filter(function(x){return x.id===anPageId})[0];
-  return p?p.name:'総合';
-}
-function renderAnPageSelect(){
-  var sel=document.getElementById('anPage');if(!sel)return;
-  sel.innerHTML='<option value="">総合（すべて）</option>'+state.pages.map(function(p){
-    return'<option value="'+esc(p.id)+'"'+(anPageId===p.id?' selected':'')+'>'+esc(p.name)+'</option>';
-  }).join('');
-  sel.onchange=function(){anPageId=sel.value;renderAnalytics()};
-}
 
-/* ---- グラフ部品。単系列は凡例なし、値は必ず数字でも出す ---- */
-function barChart(title,rows,unit){
-  if(!rows.length)return'';
-  var max=Math.max.apply(null,rows.map(function(r){return r.value}).concat([1]));
-  return'<div class="chart">'+(title?'<div class="chart-title">'+esc(title)+'</div>':'')
-   +'<div class="bars">'+rows.map(function(r){
-      var w=Math.max(r.value>0?2:0,Math.round(r.value/max*100));
-      return'<div class="bar-row"><span class="lb" title="'+esc(r.label)+'">'+esc(r.label)+'</span>'
-        +'<span class="bar-track"><i class="bar-fill" style="width:'+w+'%'+(r.color?';background:'+r.color:'')+'"></i></span>'
-        +'<span class="vl">'+esc(r.value+(unit||''))+(r.sub?'　'+esc(r.sub):'')+'</span></div>';
-    }).join('')+'</div></div>';
-}
-function splitBar(title,parts){
-  var total=parts.reduce(function(a,b){return a+b.value},0);
-  if(!total)return'';
-  return'<div class="chart">'+(title?'<div class="chart-title">'+esc(title)+'</div>':'')
-   +'<div class="split">'+parts.map(function(p){
-      return'<i style="width:'+(p.value/total*100)+'%;background:'+p.color+'" title="'+esc(p.label+' '+p.value)+'"></i>';
-    }).join('')+'</div>'
-   +'<div class="legend">'+parts.map(function(p){
-      return'<span><i style="background:'+p.color+'"></i>'+esc(p.label)+' '+p.value+'台（'+pct(p.value,total)+'%）</span>';
-    }).join('')+'</div></div>';
-}
-function columnChart(title,rows,unit){
-  if(!rows.length)return'';
-  var max=Math.max.apply(null,rows.map(function(r){return r.value}).concat([1]));
-  return'<div class="chart"><div class="chart-title">'+esc(title)+'</div>'
-   +'<div class="spark">'+rows.map(function(r){
-      return'<div style="height:'+Math.max(3,Math.round(r.value/max*100))+'%" title="'+esc(r.label+' '+r.value+(unit||''))+'"></div>';
-    }).join('')+'</div>'
-   +'<div class="spark-labels">'+rows.map(function(r){return'<span>'+esc(r.short||r.label)+'</span>'}).join('')+'</div>'
-   +'<p class="an-note">最大 '+max+(unit||'')+'（'+esc(rows.filter(function(r){return r.value===max})[0].label)+'）</p></div>';
-}
-function anStats(rows){
-  var cars=rows.map(function(r){return r.car});
-  var sold=cars.filter(function(c){return c.soldout});
-  return {
-    total:cars.length, sold:sold.length, rest:cars.length-sold.length,
-    rate:pct(sold.length,cars.length),
-    price:avg(cars.map(priceOf)),
-    speed:avg(sold.map(soldDays)),
-  };
-}
-function anCardsHtml(s){
-  return'<div class="an-cards">'
-   +'<div class="an-card"><div class="k">掲載台数</div><div class="v">'+s.total+'</div><div class="s">台</div></div>'
-   +'<div class="an-card"><div class="k">売約済み</div><div class="v">'+s.sold+'</div><div class="s">売約率 '+s.rate+'%</div></div>'
-   +'<div class="an-card"><div class="k">売れ残り</div><div class="v">'+s.rest+'</div><div class="s">台</div></div>'
-   +'<div class="an-card"><div class="k">平均支払総額</div><div class="v">'+fmt(s.price)+'</div><div class="s">万円</div></div>'
-   +'<div class="an-card"><div class="k">平均売却日数</div><div class="v">'+fmt(s.speed)+'</div><div class="s">日</div></div>'
-   +'</div>';
-}
-function anTableHtml(cols,rows){
-  if(!rows.length)return'<div class="an-empty">対象のデータがありません。</div>';
-  return'<div class="an-scroll"><table class="an-table"><thead><tr>'
-   +cols.map(function(c){return'<th'+(c.num?' class="num"':'')+'>'+esc(c.label)+'</th>'}).join('')
-   +'</tr></thead><tbody>'
-   +rows.map(function(r){return'<tr>'+r.map(function(v,i){return'<td'+(cols[i].num?' class="num"':'')+'>'+v+'</td>'}).join('')+'</tr>'}).join('')
-   +'</tbody></table></div>';
-}
-function anBarHtml(value,max){var w=max?Math.round(value/max*100):0;return'<div class="an-bar"><i style="width:'+w+'%"></i></div>'}
-
-function anSummary(){
-  var rows=anCars(),s=anStats(rows);
-  var unknown=rows.filter(function(r){return !r.car.listedAt}).length;
-  var html=anCardsHtml(s);
-  var byPage={};
-  rows.forEach(function(r){(byPage[r.pageId]=byPage[r.pageId]||{name:r.pageName,rows:[]}).rows.push(r)});
-  var list=Object.keys(byPage).map(function(id){var g=byPage[id],st=anStats(g.rows);return{name:g.name,st:st}});
-  html+=splitBar('売約と売れ残り',[
-    {label:'売約済み',value:s.sold,color:'var(--series-1)'},
-    {label:'売れ残り',value:s.rest,color:'var(--series-2)'}
-  ]);
-  html+=barChart('掲載ページごとの台数',list.map(function(x){
-    return{label:x.name,value:x.st.total,sub:'売約'+x.st.sold+'台'};
-  }),'台');
-  html+='<h3 style="font-size:13px;margin:16px 0 8px">ページごとの内訳</h3>';
-  html+=anTableHtml(
-    [{label:'掲載ページ'},{label:'台数',num:true},{label:'売約',num:true},{label:'売約率',num:true},{label:'構成'},{label:'平均価格',num:true},{label:'平均売却日数',num:true}],
-    list.map(function(x){return[esc(x.name),x.st.total,x.st.sold,x.st.rate+'%',anBarHtml(x.st.total,Math.max.apply(null,list.map(function(y){return y.st.total}).concat([1]))),fmt(x.st.price,'万円'),fmt(x.st.speed,'日')]})
-  );
-  if(unknown)html+='<p class="an-note">※ '+unknown+'台は掲載開始日が記録されていないため、売却日数の集計から除いています。今後追加・取込した車から記録されます。</p>';
-  return html;
-}
-function anPages(){
-  var rows=anCars(),byPage={};
-  rows.forEach(function(r){(byPage[r.pageId]=byPage[r.pageId]||{name:r.pageName,rows:[]}).rows.push(r)});
-  return Object.keys(byPage).map(function(id){
-    var g=byPage[id],st=anStats(g.rows);
-    return'<h3 style="font-size:13px;margin:14px 0 8px">'+esc(g.name)+'</h3>'+anCardsHtml(st)
-      +anTableHtml([{label:'順'},{label:'車名'},{label:'店舗'},{label:'支払総額',num:true},{label:'状態'},{label:'経過日数',num:true}],
-        g.rows.map(function(r){var c=r.car,d=c.soldout?soldDays(c):liveDays(c);
-          return[r.order,esc(c.name||'（車名なし）'),esc(c.store||''),fmt(c.priceTotal,'万円'),c.soldout?'売約':'掲載中',fmt(d,'日')]}));
-  }).join('')||'<div class="an-empty">掲載ページがありません。</div>';
-}
-function anSpeed(){
-  var rows=anCars().filter(function(r){return r.car.soldout&&soldDays(r.car)!=null});
-  rows.sort(function(a,b){return soldDays(a.car)-soldDays(b.car)});
-  return'<p class="an-note" style="margin:0 0 10px">売約になるまでが早かった順です。</p>'
-   +anTableHtml([{label:'順位',num:true},{label:'車名'},{label:'店舗'},{label:'掲載ページ'},{label:'支払総額',num:true},{label:'売却日数',num:true}],
-     rows.map(function(r,i){return[i+1,esc(r.car.name||''),esc(r.car.store||''),esc(r.pageName),fmt(r.car.priceTotal,'万円'),fmt(soldDays(r.car),'日')]}));
-}
-// 売れ残りを、店舗・タイプ・価格帯といった切り口で見比べられるようにする。
-// 「残っている数」だけでなく「そのくくりの中でどれだけ残っているか」も出す。
-function restBreakdown(label,rows,keyFn){
-  var all={},rest={};
-  rows.forEach(function(r){
-    var k=keyFn(r.car);
-    all[k]=(all[k]||0)+1;
-    if(!r.car.soldout)rest[k]=(rest[k]||0)+1;
-  });
-  var list=Object.keys(all).map(function(k){
-    return{key:k,all:all[k],rest:rest[k]||0,ratio:pct(rest[k]||0,all[k]),
-           days:avg(rows.filter(function(r){return keyFn(r.car)===k&&!r.car.soldout}).map(function(r){return liveDays(r.car)}))};
-  }).sort(function(a,b){return b.rest-a.rest});
-  var max=Math.max.apply(null,list.map(function(x){return x.rest}).concat([1]));
-  return'<h3 style="font-size:13px;margin:16px 0 8px">'+esc(label)+'</h3>'
-   +anTableHtml([{label:label},{label:'掲載',num:true},{label:'売れ残り',num:true},{label:'残っている割合',num:true},{label:'構成'},{label:'平均掲載日数',num:true}],
-     list.map(function(x){return[esc(x.key),x.all,x.rest,x.ratio+'%',anBarHtml(x.rest,max),fmt(x.days,'日')]}));
-}
-function priceBandOf(c){
-  var v=priceOf(c);
-  if(v==null)return'価格未入力';
-  for(var i=0;i<PRICE_BANDS.length;i++){
-    var b=PRICE_BANDS[i];
-    if(v>=b[0]&&v<b[1])return b[1]>=1e9?(b[0]+'万円〜'):(b[0]+'〜'+b[1]+'万円');
-  }
-  return'その他';
-}
-function anRest(){
-  var all=anCars(),rows=all.filter(function(r){return !r.car.soldout});
-  rows.sort(function(a,b){return (liveDays(b.car)||0)-(liveDays(a.car)||0)});
-  var st=anStats(rows);
-  return'<div class="an-cards">'
-   +'<div class="an-card"><div class="k">売れ残り</div><div class="v">'+rows.length+'</div><div class="s">'+all.length+'台中（'+pct(rows.length,all.length)+'%）</div></div>'
-   +'<div class="an-card"><div class="k">平均価格</div><div class="v">'+fmt(st.price)+'</div><div class="s">万円</div></div>'
-   +'<div class="an-card"><div class="k">平均掲載日数</div><div class="v">'+fmt(avg(rows.map(function(r){return liveDays(r.car)})))+'</div><div class="s">日</div></div>'
-   +'</div>'
-   +splitBar('全体に対する売れ残り',[
-      {label:'売約済み',value:all.length-rows.length,color:'var(--series-1)'},
-      {label:'売れ残り',value:rows.length,color:'var(--series-2)'}
-    ])
-   +barChart('店舗ごとの売れ残り台数',(function(){
-      var g={};all.forEach(function(r){if(!r.car.soldout){var k=r.car.store||'店舗なし';g[k]=(g[k]||0)+1}});
-      return Object.keys(g).map(function(k){return{label:k,value:g[k],color:'var(--series-2)'}}).sort(function(a,b){return b.value-a.value});
-    })(),'台')
-   +barChart('タイプごとの売れ残り台数',(function(){
-      var g={};all.forEach(function(r){if(!r.car.soldout){var k=bodyTypeOf(r.car);g[k]=(g[k]||0)+1}});
-      return Object.keys(g).map(function(k){return{label:k,value:g[k],color:'var(--series-2)'}}).sort(function(a,b){return b.value-a.value});
-    })(),'台')
-   +restBreakdown('店舗',all,function(c){return c.store||'店舗なし'})
-   +restBreakdown('タイプ',all,bodyTypeOf)
-   +restBreakdown('価格帯',all,priceBandOf)
-   +restBreakdown('車種',all,modelOf)
-   +'<h3 style="font-size:13px;margin:16px 0 8px">売れ残りの一覧（掲載が長い順）</h3>'
-   +anTableHtml([{label:'車名'},{label:'タイプ'},{label:'店舗'},{label:'掲載ページ'},{label:'順',num:true},{label:'価格',num:true},{label:'掲載日数',num:true}],
-     rows.map(function(r){return[esc(r.car.name||''),esc(bodyTypeOf(r.car)),esc(r.car.store||''),esc(r.pageName),r.order,fmt(priceOf(r.car),'万円'),fmt(liveDays(r.car),'日')]}));
-}
-function anGroup(rows,keyFn){
-  var g={};
-  rows.forEach(function(r){var k=keyFn(r.car);(g[k]=g[k]||[]).push(r)});
-  return Object.keys(g).map(function(k){return{key:k,st:anStats(g[k])}}).sort(function(a,b){return b.st.total-a.st.total});
-}
-function anModel(){
-  var rows=anCars();
-  var types=anGroup(rows,bodyTypeOf),models=anGroup(rows,modelOf),fuels=anGroup(rows,fuelOf);
-  var maxT=Math.max.apply(null,types.map(function(x){return x.st.total}).concat([1]));
-  var maxM=Math.max.apply(null,models.map(function(x){return x.st.total}).concat([1]));
-  var maxF=Math.max.apply(null,fuels.map(function(x){return x.st.total}).concat([1]));
-  return barChart('タイプ別の台数',types.map(function(x){return{label:x.key,value:x.st.total,sub:'売約率'+x.st.rate+'%'}}),'台')
-   +barChart('車種別の台数（上位10）',models.slice(0,10).map(function(x){return{label:x.key,value:x.st.total,sub:'売約率'+x.st.rate+'%'}}),'台')
-   +'<h3 style="font-size:13px;margin:16px 0 8px">タイプ別（SUV・セダンなど）</h3>'
-   +anTableHtml([{label:'タイプ'},{label:'台数',num:true},{label:'売約',num:true},{label:'売約率',num:true},{label:'構成'},{label:'平均価格',num:true},{label:'平均売却日数',num:true}],
-     types.map(function(x){return[esc(x.key),x.st.total,x.st.sold,x.st.rate+'%',anBarHtml(x.st.total,maxT),fmt(x.st.price,'万円'),fmt(x.st.speed,'日')]}))
-   +'<h3 style="font-size:13px;margin:16px 0 8px">車種別</h3>'
-   +anTableHtml([{label:'車種'},{label:'台数',num:true},{label:'売約',num:true},{label:'売約率',num:true},{label:'構成'},{label:'平均価格',num:true},{label:'平均売却日数',num:true}],
-     models.map(function(x){return[esc(x.key),x.st.total,x.st.sold,x.st.rate+'%',anBarHtml(x.st.total,maxM),fmt(x.st.price,'万円'),fmt(x.st.speed,'日')]}))
-   +'<h3 style="font-size:13px;margin:16px 0 8px">燃料・エンジン別</h3>'
-   +anTableHtml([{label:'燃料'},{label:'台数',num:true},{label:'売約',num:true},{label:'売約率',num:true},{label:'構成'},{label:'平均価格',num:true},{label:'平均売却日数',num:true}],
-     fuels.map(function(x){return[esc(x.key),x.st.total,x.st.sold,x.st.rate+'%',anBarHtml(x.st.total,maxF),fmt(x.st.price,'万円'),fmt(x.st.speed,'日')]}));
-}
-var PRICE_BANDS=[[0,100],[100,150],[150,200],[200,250],[250,300],[300,400],[400,500],[500,1e9]];
-function anPrice(){
-  var rows=anCars().filter(function(r){return priceOf(r.car)!=null});
-  var bands=PRICE_BANDS.map(function(b){
-    var inBand=rows.filter(function(r){var v=priceOf(r.car);return v>=b[0]&&v<b[1]});
-    return{label:b[1]>=1e9?(b[0]+'万円〜'):(b[0]+'〜'+b[1]+'万円'),st:anStats(inBand)};
-  }).filter(function(x){return x.st.total});
-  var max=Math.max.apply(null,bands.map(function(x){return x.st.total}).concat([1]));
-  var noPrice=anCars().length-rows.length;
-  return barChart('価格帯ごとの台数',bands.map(function(x){return{label:x.label,value:x.st.total,sub:'売約率'+x.st.rate+'%'}}),'台')
-   +anTableHtml([{label:'価格帯'},{label:'台数',num:true},{label:'売約',num:true},{label:'売約率',num:true},{label:'構成'},{label:'平均売却日数',num:true}],
-     bands.map(function(x){return[esc(x.label),x.st.total,x.st.sold,x.st.rate+'%',anBarHtml(x.st.total,max),fmt(x.st.speed,'日')]}))
-   +'<p class="an-note">支払総額がまだ取れていない車は、車両価格で集計しています。</p>'
-   +(noPrice?'<p class="an-note">※ 価格が未入力の'+noPrice+'台は含めていません。</p>':'');
-}
-function heatColor(rate,has){
-  if(!has)return'#e9ebed';
-  var t=Math.max(0,Math.min(1,rate/100));
-  // 薄い青 → 濃い青
-  var r=Math.round(214-(214-23)*t),g=Math.round(228-(228-105)*t),b=Math.round(245-(245-210)*t);
-  return'rgb('+r+','+g+','+b+')';
-}
-function anOrder(){
-  var rows=anCars(),byOrder={};
-  rows.forEach(function(r){(byOrder[r.order]=byOrder[r.order]||[]).push(r)});
-  var orders=Object.keys(byOrder).map(Number).sort(function(a,b){return a-b});
-  if(!orders.length)return'<div class="an-empty">対象のデータがありません。</div>';
-  var cells=orders.map(function(o){
-    var st=anStats(byOrder[o]);
-    return'<span title="'+o+'番目：'+st.total+'台中'+st.sold+'台が売約（'+st.rate+'%）" style="background:'+heatColor(st.rate,st.total)+'">'+o+'</span>';
-  }).join('');
-  return'<p class="an-note" style="margin:0 0 10px">掲載順ごとの売約率です。色が濃いほど売約率が高い＝その位置がよく売れています。数字は掲載順です。</p>'
-   +'<div class="an-heat">'+cells+'</div>'
-   +'<div class="an-legend"><span>売約率</span><i style="background:'+heatColor(0,1)+'"></i>0%<i style="background:'+heatColor(50,1)+'"></i>50%<i style="background:'+heatColor(100,1)+'"></i>100%</div>'
-   +'<h3 style="font-size:13px;margin:16px 0 8px">掲載順ごとの内訳</h3>'
-   +anTableHtml([{label:'掲載順',num:true},{label:'台数',num:true},{label:'売約',num:true},{label:'売約率',num:true},{label:'平均売却日数',num:true}],
-     orders.map(function(o){var st=anStats(byOrder[o]);return[o,st.total,st.sold,st.rate+'%',fmt(st.speed,'日')]}));
-}
-function weekKey(d){var t=new Date(d);var day=(t.getDay()+6)%7;t.setDate(t.getDate()-day);return t.getFullYear()+'/'+('0'+(t.getMonth()+1)).slice(-2)+'/'+('0'+t.getDate()).slice(-2)+'の週'}
-function anTime(){
-  var sold=anCars().filter(function(r){return r.car.soldout&&anDate(r.car.soldoutAt)});
-  if(!sold.length)return'<div class="an-empty">売約になった車がまだありません。売約になると、日別・週別・月別の推移がここに出ます。</div>';
-  function group(fn){
-    var g={};
-    sold.forEach(function(r){var d=new Date(anDate(r.car.soldoutAt));var k=fn(d);(g[k]=g[k]||[]).push(r)});
-    return Object.keys(g).sort().reverse().map(function(k){return{key:k,rows:g[k]}});
-  }
-  function block(title,list){
-    var max=Math.max.apply(null,list.map(function(x){return x.rows.length}).concat([1]));
-    return'<h3 style="font-size:13px;margin:14px 0 8px">'+title+'</h3>'
-     +anTableHtml([{label:'期間'},{label:'売約',num:true},{label:'件数'},{label:'平均価格',num:true},{label:'平均売却日数',num:true}],
-       list.map(function(x){var st=anStats(x.rows);return[esc(x.key),x.rows.length,anBarHtml(x.rows.length,max),fmt(st.price,'万円'),fmt(st.speed,'日')]}));
-  }
-  var pad=function(n){return('0'+n).slice(-2)};
-  var daily=group(function(d){return d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate())}).slice(0,30).reverse();
-  return columnChart('日別の売約件数（直近30日）',daily.map(function(x){
-      return{label:x.key,short:x.key.slice(5),value:x.rows.length};
-    }),'件')
-   +block('月別',group(function(d){return d.getFullYear()+'年'+(d.getMonth()+1)+'月'}))
-   +block('週別',group(weekKey))
-   +block('日別',group(function(d){return d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate())}));
-}
-/* クリック数。GitHubに保存した分＋まだ書き出していない分をGAS側で合算して受け取る */
-var clickData=null,clickState='idle';
-var CLICK_KIND={v:'ページ表示',i:'カード表示',d:'Gazoo遷移',p:'電話'};
-var CHECK_ICON='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>',CROSS_ICON='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>',DELETE_ICON='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
+/* ===== 分析：画面 ===== */
+var clickData=null,clickState='idle',clickAt=0,anUnit=null,anTable=null;
+var CHECK_ICON='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>',CROSS_ICON='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>',DELETE_ICON=CROSS_ICON;
+var AN_ICON={'見直し':'<path d="M12 5.99 19.53 19H4.47L12 5.99M12 2 1 21h22L12 2zm1 14h-2v2h2v-2zm0-6h-2v4h2v-4z"/>','良い点':'<path d="M16.59 7.58 10 14.17l-3.59-3.58L5 12l5 5 8-8zM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/>','参考':'<path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/>'};
+/* 反応の記録。GitHubに保存した分＋まだ書き出していない分を、サーバーが合算して返す */
 async function loadClicks(force){
   if(clickState==='loading')return;
-  if(clickData&&!force)return;
+  if(clickData&&!force&&Date.now()-clickAt<600000)return;
   clickState='loading';renderAnalytics();
-  try{clickData=await gas('getClickStats',[]);clickState='ready'}
-  catch(e){clickData=null;clickState='error:'+e.message}
+  try{clickData=await gas('getClickStats',[]);clickState='ready';clickAt=Date.now()}
+  catch(e){clickState='error:'+e.message}
   renderAnalytics();
 }
-// 計測結果を使いやすい形にまとめる。
-// 車ごと：i=表示 d=Gazoo遷移 p=電話、ページごと：v=ページ表示
-function clickIndex(){
-  var byCar={},byDay={},byPage={},pv=0,views=0,gazoo=0,phone=0;
-  var days=(clickData&&clickData.days)||{};
-  Object.keys(days).forEach(function(day){
-    Object.keys(days[day]).forEach(function(page){
-      if(anPageId&&page!==anPageId)return;
-      var d=byDay[day]=byDay[day]||{pv:0,i:0,d:0,p:0};
-      var pg=byPage[page]=byPage[page]||{pv:0,i:0,d:0,p:0};
-      Object.keys(days[day][page]).forEach(function(k){
-        var at=k.lastIndexOf('|');if(at<0)return;
-        var uid=k.slice(0,at),kind=k.slice(at+1),n=Number(days[day][page][k])||0;
-        if(kind==='v'){pv+=n;d.pv+=n;pg.pv+=n;return}
-        if(kind!=='i'&&kind!=='d'&&kind!=='p')return;
-        var c=byCar[uid]=byCar[uid]||{i:0,d:0,p:0};
-        c[kind]+=n;d[kind]+=n;pg[kind]+=n;
-        if(kind==='i')views+=n;else if(kind==='d')gazoo+=n;else phone+=n;
-      });
-    });
-  });
-  return{byCar:byCar,byDay:byDay,byPage:byPage,pv:pv,views:views,gazoo:gazoo,phone:phone,clicks:gazoo+phone};
+function anScope(d){return anPageId?d.pages[anPageId]||anAll(d):anAll(d)}
+function renderAnPageSelect(){
+  var sel=el('anPage'),opt=function(p){return'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>'},rev=state.pages.slice().reverse(),live=rev.filter(pageLive),done=rev.filter(function(p){return !pageLive(p)});
+  // 開いたときは、編集中のページの成績から見せる
+  if(anPageId===null||(anPageId&&!state.pages.some(function(p){return p.id===anPageId})))anPageId=currentPageId;
+  sel.innerHTML='<option value="">すべてのページ</option>'+(live.length?'<optgroup label="販売中の車があるページ">'+live.map(opt).join('')+'</optgroup>':'')+(done.length?'<optgroup label="すべて売約済みのページ">'+done.map(opt).join('')+'</optgroup>':'');
+  sel.value=anPageId;
 }
-function anClick(){
-  if(clickState==='loading')return'<div class="an-empty">計測データを読み込んでいます…</div>';
-  if(String(clickState).indexOf('error')===0)return'<div class="an-empty">計測データを読み込めませんでした：'+esc(clickState.slice(6))+'</div>';
-  if(clickState==='idle'){loadClicks();return'<div class="an-empty">計測データを読み込んでいます…</div>'}
-  var idx=clickIndex(),rows=anCars();
-  if(!idx.pv&&!idx.views&&!idx.clicks)
-    return'<div class="an-empty">まだ計測データがありません。<br>CMSへ貼るコードを最新のものに貼り替えると、その後の表示・クリックから記録が始まります。</div>';
 
-  // 車ごとの指標。クリック率は「見られた回数」に対する割合
-  var list=rows.map(function(r){
-    var c=idx.byCar[r.car.uid]||{i:0,d:0,p:0};
-    var clicks=c.d+c.p;
-    return{r:r,c:c,clicks:clicks,ctr:c.i?Math.round(clicks/c.i*1000)/10:null};
-  });
-  var maxClicks=Math.max.apply(null,list.map(function(x){return x.clicks}).concat([1]));
-  var maxViews=Math.max.apply(null,list.map(function(x){return x.c.i}).concat([1]));
-
-  var html='<div class="an-cards">'
-   +'<div class="an-card"><div class="k">ページ表示</div><div class="v">'+idx.pv+'</div><div class="s">回</div></div>'
-   +'<div class="an-card"><div class="k">カード表示</div><div class="v">'+idx.views+'</div><div class="s">回</div></div>'
-   +'<div class="an-card"><div class="k">Gazoo遷移</div><div class="v">'+idx.gazoo+'</div><div class="s">回</div></div>'
-   +'<div class="an-card"><div class="k">電話</div><div class="v">'+idx.phone+'</div><div class="s">回</div></div>'
-   +'<div class="an-card"><div class="k">クリック率</div><div class="v">'+(idx.views?Math.round(idx.clicks/idx.views*1000)/10:'−')+'</div><div class="s">%（クリック÷カード表示）</div></div>'
-   +'</div>';
-
-  html+=splitBar('クリックの内訳',[
-    {label:'Gazoo遷移',value:idx.gazoo,color:'var(--series-1)'},
-    {label:'電話',value:idx.phone,color:'var(--series-3)'}
-  ]);
-
-  // スクロール到達率：その掲載順のカードが見られた回数 ÷ ページ表示回数
-  if(idx.pv){
-    var byOrder={};
-    rows.forEach(function(r){
-      var c=idx.byCar[r.car.uid]||{i:0};
-      byOrder[r.order]=(byOrder[r.order]||0)+c.i;
-    });
-    var orders=Object.keys(byOrder).map(Number).sort(function(a,b){return a-b});
-    html+=columnChart('スクロール到達率（掲載順ごと）',orders.map(function(o){
-      return{label:o+'番目',short:String(o),value:Math.min(100,Math.round(byOrder[o]/idx.pv*100))};
-    }),'%');
-    html+='<p class="an-note">ページを開いた人のうち、その順番のカードが画面に入った割合です。下がるところが離脱の目安になります。</p>';
-  }
-
-  html+=barChart('Gazoo遷移が多い車（上位10）',list.slice().sort(function(a,b){return b.c.d-a.c.d}).slice(0,10)
-    .filter(function(x){return x.c.d>0}).map(function(x){
-      return{label:x.r.car.name||'（車名なし）',value:x.c.d,sub:'表示'+x.c.i+'回'};
-    }),'回');
-  html+=barChart('電話が多い車（上位10）',list.slice().sort(function(a,b){return b.c.p-a.c.p}).slice(0,10)
-    .filter(function(x){return x.c.p>0}).map(function(x){
-      return{label:x.r.car.name||'（車名なし）',value:x.c.p,sub:'表示'+x.c.i+'回',color:'var(--series-3)'};
-    }),'回');
-
-  // 見られているのに動かない車＝訴求か価格の見直し候補
-  var cold=list.filter(function(x){return !x.r.car.soldout&&x.c.i>=10&&x.ctr!=null}).sort(function(a,b){return a.ctr-b.ctr}).slice(0,10);
-  var hot=list.filter(function(x){return !x.r.car.soldout&&x.clicks>0}).sort(function(a,b){return b.clicks-a.clicks}).slice(0,10);
-
-  html+='<h3 style="font-size:13px;margin:16px 0 8px">反応が良いのに売れていない車</h3>'
-   +anTableHtml([{label:'車名'},{label:'掲載ページ'},{label:'順',num:true},{label:'表示',num:true},{label:'Gazoo',num:true},{label:'電話',num:true},{label:'クリック率',num:true}],
-     hot.map(function(x){return[esc(x.r.car.name||''),esc(x.r.pageName),x.r.order,x.c.i,x.c.d,x.c.p,x.ctr==null?'−':x.ctr+'%']}))
-   +'<p class="an-note">問い合わせは来ているので、在庫や価格の確認をする価値があります。</p>';
-
-  html+='<h3 style="font-size:13px;margin:16px 0 8px">見られているのに反応が薄い車</h3>'
-   +anTableHtml([{label:'車名'},{label:'掲載ページ'},{label:'順',num:true},{label:'表示',num:true},{label:'クリック',num:true},{label:'クリック率',num:true},{label:'価格',num:true}],
-     cold.map(function(x){return[esc(x.r.car.name||''),esc(x.r.pageName),x.r.order,x.c.i,x.clicks,x.ctr+'%',fmt(priceOf(x.r.car),'万円')]}))
-   +'<p class="an-note">写真・価格・装備の見直しや、掲載順を上げる検討の材料になります（表示10回以上の車のみ）。</p>';
-
-  html+='<h3 style="font-size:13px;margin:16px 0 8px">車ごとの一覧（クリックが多い順）</h3>'
-   +anTableHtml([{label:'車名'},{label:'順',num:true},{label:'表示',num:true},{label:'Gazoo',num:true},{label:'電話',num:true},{label:'クリック率',num:true},{label:'構成'},{label:'状態'}],
-     list.slice().sort(function(a,b){return b.clicks-a.clicks}).map(function(x){
-       return[esc(x.r.car.name||''),x.r.order,x.c.i,x.c.d,x.c.p,x.ctr==null?'−':x.ctr+'%',anBarHtml(x.clicks,maxClicks),x.r.car.soldout?'売約':'掲載中'];
-     }));
-
-  var dayKeys=Object.keys(idx.byDay).sort();
-  html+=columnChart('日別のクリック数',dayKeys.map(function(d){
-      return{label:d,short:d.slice(5),value:idx.byDay[d].d+idx.byDay[d].p};
-    }),'回')
-   +anTableHtml([{label:'日付'},{label:'ページ表示',num:true},{label:'カード表示',num:true},{label:'Gazoo',num:true},{label:'電話',num:true},{label:'クリック率',num:true}],
-     dayKeys.slice().reverse().map(function(d){
-       var x=idx.byDay[d],cl=x.d+x.p;
-       return[esc(d),x.pv,x.i,x.d,x.p,x.i?(Math.round(cl/x.i*1000)/10)+'%':'−'];
-     }));
-
-  html+='<p class="an-note">計測結果はGitHubの data/clicks.json に保存されます。「変更をサイトへ反映」を押したときにまとめて書き出されます。'
-   +(clickData&&clickData.updatedAt?'<br>最後に保存した日時：'+esc(new Date(clickData.updatedAt).toLocaleString('ja-JP')):'')+'</p>';
-  return html;
+/* ---- 部品 ---- */
+function per(v){return v==null?'−':v+'%'}
+function tip(title,rows){return esc([title].concat(rows.map(function(r){return r[0]+'\t'+r[1]})).join('\n'))}
+function mini(v,max,cls){return'<span class="an-mini" aria-hidden="true"><i class="'+(cls||'')+'" style="width:'+(v&&max?Math.max(2,Math.min(100,v/max*100)):0)+'%"></i></span>'}
+function niceMax(v){if(v<=0)return 1;var p=Math.pow(10,Math.floor(Math.log(v)/Math.LN10)),n=v/p;n=n<=1?1:n<=2?2:n<=4?4:n<=5?5:n<=8?8:10;return Math.max(n*p,2)}
+// 縦棒。items:[{label,tip,parts:[{v,cls}]}]。parts は下から順に積む
+function anColumns(items,o){
+  var max=o.max||niceMax(Math.max.apply(null,items.map(function(x){return x.parts.reduce(function(a,p){return a+p.v},0)}).concat([1]))),n=items.length,every=Math.max(1,Math.ceil(n/(isNarrow()?5:o.ticks||8))),unit=o.unit||'';
+  return'<div class="an-chart" role="img" aria-label="'+esc(o.alt)+'"><div class="an-y" aria-hidden="true"><span>'+num(max)+unit+'</span><span>'+num(max/2)+unit+'</span><span>0</span></div><div class="an-plot'+(o.short?' short':'')+'">'+items.map(function(x,i){
+    return'<div class="an-col" data-i="'+i+'" data-tip="'+x.tip+'"><span class="an-stack">'+x.parts.slice().reverse().filter(function(p){return p.v>0}).map(function(p){return'<i class="'+p.cls+'" style="height:'+(p.v/max*100)+'%"></i>'}).join('')+'</span>'+(i%every===0&&(i===0||n-i>every*.4||n<=8)?'<span class="an-x">'+esc(x.label)+'</span>':'')+'</div>';
+  }).join('')+'</div></div>';
 }
+// 掲載からの日数と、売れた割合。台数が残り3台を切ったら線を止める（数字が大きくぶれるため）
+function paceCurve(units){
+  var a=units.filter(function(u){return u.days!=null}).sort(function(x,y){return x.days-y.days}),s=1,left=a.length,pts=[[0,0]],end=0;
+  if(a.length<3)return null;
+  for(var i=0;i<a.length&&left>=3;){var t=a[i].days,k=0,n=0;while(i<a.length&&a[i].days===t){if(a[i].sold)k++;n++;i++}if(t>60){end=60;break}if(k){pts.push([t,(1-s)*100]);s*=1-k/left;pts.push([t,(1-s)*100])}left-=n;end=t}
+  pts.push([end,(1-s)*100]);return{n:a.length,pts:pts,end:end};
+}
+function paceAt(c,day){if(!c||day>Math.floor(c.end))return null;var v=0;c.pts.forEach(function(p){if(p[0]<=day)v=p[1]});return Math.round(v)}
+function anPace(pg,d){
+  var me=paceCurve(pg.list),ot=pg.id?paceCurve(otherUnits(pg,d)):null;
+  if(!me)return'<p class="an-empty">掲載日の記録がある車が3台以上になると表示されます。</p>';
+  var path=function(c){return c.pts.map(function(p,i){return(i?'L':'M')+(p[0]).toFixed(2)+' '+(100-p[1]).toFixed(2)}).join('')},last=function(c){return c.pts[c.pts.length-1]},at=Math.floor(Math.min(me.end,ot?ot.end:60,30));
+  var line=function(c,k){return c?'<path class="'+k+'" d="'+path(c)+'" vector-effect="non-scaling-stroke"/>':''},dot=function(c,k){return c?'<i class="an-dot '+k+'" style="left:'+last(c)[0]/60*100+'%;top:'+(100-last(c)[1])+'%"></i>':''};
+  return'<div class="an-legend"><span><i class="line me"></i>'+(pg.id?'このページ':'すべての車')+' <b>'+at+'日で'+per(paceAt(me,at))+'</b></span>'+(ot?'<span><i class="line ot"></i>ほかのページ <b>'+at+'日で'+per(paceAt(ot,at))+'</b></span>':'')+'</div>'
+    +'<div class="an-chart" role="img" aria-label="掲載からの日数と売れた割合の線グラフ"><div class="an-y" aria-hidden="true"><span>100%</span><span>50%</span><span>0</span></div><div class="an-plot an-pace" data-pace="'+esc(JSON.stringify({me:me,ot:ot,name:pg.id?'このページ':'すべての車'}))+'"><svg viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true">'+line(ot,'ot')+line(me,'me')+'</svg>'+dot(ot,'ot')+dot(me,'me')+'<i class="an-cross" hidden></i>'
+    +[0,15,30,45,60].map(function(x){return'<span class="an-xt" style="left:'+x/60*100+'%">'+(x?x+'日':'掲載')+'</span>'}).join('')+'</div></div>';
+}
+// 表。列の決まりから、画面の表・並べ替え・CSVを同じ中身で作る
+function anGrid(name,cols,rows,o){
+  o=o||{};var s=anSort,col=cols.filter(function(c){return c.key===s.key})[0];
+  if(col&&col.val)rows=rows.map(function(r,i){return[r,i]}).sort(function(a,b){var x=col.val(a[0]),y=col.val(b[0]);if(x==null||y==null)return(x==null)-(y==null)||a[1]-b[1];return(typeof x==='string'?x.localeCompare(y,'ja'):x-y)*s.dir||a[1]-b[1]}).map(function(x){return x[0]});
+  anTable={name:name,cols:cols,rows:rows};cols=cols.filter(function(c){return !c.only});
+  return'<div class="an-scroll"><table class="an-table"><thead><tr>'+cols.map(function(c){var on=c.key===s.key;return'<th class="'+(c.num?'num':'')+'"'+(on?' aria-sort="'+(s.dir>0?'ascending':'descending')+'"':'')+'>'+(c.val?'<button type="button" data-sort="'+c.key+'"'+(c.num?' data-num="1"':'')+'>'+esc(c.label)+'</button>':esc(c.label))+'</th>'}).join('')+'</tr></thead><tbody>'
+    +rows.map(function(r){return'<tr'+(o.cls?' class="'+o.cls(r)+'"':'')+'>'+cols.map(function(c){return'<td class="'+(c.num?'num':'')+(c.bar?' bar':'')+'">'+(c.html?c.html(r):esc(c.val(r)==null?'−':typeof c.val(r)==='number'?num(c.val(r)):c.val(r)))+'</td>'}).join('')+'</tr>'}).join('')+'</tbody>'+(o.foot||'')+'</table></div>';
+}
+function anTile(k,v,unit,subs){return'<div class="an-tile"><div class="k">'+k+'</div><div class="v">'+v+(unit?'<small>'+unit+'</small>':'')+'</div>'+subs.filter(Boolean).map(function(s){return'<div class="s">'+s+'</div>'}).join('')+'</div>'}
+function anFindHtml(list){return'<ul class="an-find">'+list.map(function(f){var act=f[2]?'<button type="button" class="an-go" data-car="'+esc(f[2])+'">この車を編集</button>':f[3]?'<button type="button" class="an-go" data-page="'+esc(f[3])+'">このページを見る</button>':'';return'<li class="'+({'見直し':'warn','良い点':'good'}[f[0]]||'')+'"><span class="tagk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+AN_ICON[f[0]]+'</svg>'+f[0]+'</span><p>'+esc(f[1])+act+'</p></li>'}).join('')+'</ul>'}
+
+/* ---- 1. ページの成績 ---- */
+function dayList(pg){var out=[];if(!pg.first)return out;for(var t=Date.parse(pg.first+'T00:00:00Z');t<=Date.parse(pg.last+'T00:00:00Z');t+=AN_DAY)out.push(new Date(t).toISOString().slice(0,10));return out}
+function weekOf(day){var t=Date.parse(day+'T00:00:00Z'),w=(new Date(t).getUTCDay()+6)%7;return new Date(t-w*AN_DAY).toISOString().slice(0,10)}
+function anSeries(pg,unit){
+  var today=jstDay(Date.now()),out=[],by={};
+  dayList(pg).forEach(function(day){var k=unit==='week'?weekOf(day):day,r=by[k];if(!r){r=by[k]={k:k,pv:0,reach:0,d:0,p:0,n:0};out.push(r)}var x=pg.byDay[day];r.n++;if(x)['pv','reach','d','p'].forEach(function(f){r[f]+=x[f]})});
+  out.forEach(function(r){r.label=md(r.k)+(unit==='week'?'〜':'');r.title=unit==='week'?md(r.k)+'からの1週間':md(r.k)+'（'+'日月火水木金土'[new Date(r.k+'T00:00:00Z').getUTCDay()]+'）'+(r.k===today?'　今日の途中まで':'')});
+  return out;
+}
+function anUnitOf(pg){var n=dayList(pg).length;return anUnit||(n>(isNarrow()?31:100)?'week':'day')}
+function anDaily(pg){
+  var unit=anUnitOf(pg),rows=anSeries(pg,unit),tipOf=function(r){return tip(r.title,[['ページ表示',num(r.pv)+'回'],['カードまで見た',num(r.reach)+'回（'+per(pct0(r.reach,r.pv))+'）'],['Gazooを開いた',num(r.d)+'件'],['電話',num(r.p)+'件']])};
+  if(!rows.length)return'<p class="an-empty">'+(clickData?'アクセスの記録がまだありません。':'アクセスの記録を読み込めていません。')+'</p>';
+  return'<div class="an-sync"><div class="an-legend"><span><i class="c-reach"></i>カードまで見た</span><span><i class="c-left"></i>カードの手前で離れた</span></div>'
+    +anColumns(rows.map(function(r){return{label:r.label,tip:tipOf(r),parts:[{v:r.reach,cls:'c-reach'},{v:r.pv-r.reach,cls:'c-left'}]}}),{alt:'ページ表示の推移'})
+    +'<h4>反応（Gazooを開いた＋電話）</h4>'+anColumns(rows.map(function(r){return{label:r.label,tip:tipOf(r),parts:[{v:r.d+r.p,cls:'c-act'}]}}),{alt:'反応の推移',short:true})+'</div>'
+    +'<details class="an-more"><summary>数字を表で見る</summary><div class="an-scroll"><table class="an-table"><thead><tr><th>'+(unit==='week'?'週':'日付')+'</th><th class="num">ページ表示</th><th class="num">カードまで見た</th><th class="num">割合</th><th class="num">Gazoo</th><th class="num">電話</th></tr></thead><tbody>'+rows.slice().reverse().map(function(r){return'<tr><td>'+esc(r.title)+'</td><td class="num">'+num(r.pv)+'</td><td class="num">'+num(r.reach)+'</td><td class="num">'+per(pct0(r.reach,r.pv))+'</td><td class="num">'+num(r.d)+'</td><td class="num">'+num(r.p)+'</td></tr>'}).join('')+'</tbody></table></div></details>';
+}
+// 何番目のカードまで見られているか。途中で入れ替えた車は、載せた日からのページ表示で割る
+function anDepth(pg){
+  var rows=pg.units.filter(function(u){return u.order[pg.id]&&pg.cars[u.uid]}).sort(function(a,b){return a.order[pg.id]-b.order[pg.id]}).map(function(u){
+    var c=pg.cars[u.uid],pv=0;Object.keys(pg.byDay).forEach(function(d){if(d>=c.first)pv+=pg.byDay[d].pv});var r=Math.min(100,pct0(c.i,pv)||0);
+    return{label:String(u.order[pg.id]),r:r,tip:tip(u.order[pg.id]+'番目　'+(u.name||'車名なし'),[['見た人',per(r)],['見られた回数',num(c.i)+'回']]),parts:[{v:r,cls:'c-reach'}]};
+  });
+  if(rows.length<2)return'';
+  var top=Math.max.apply(null,rows.map(function(r){return r.r}));
+  return'<section class="an-box"><h3>何番目のカードまで見られたか</h3><p class="an-lead">ページを開いた人のうち、1番目のカードは'+rows[0].r+'%、最後の'+rows[rows.length-1].label+'番目は'+rows[rows.length-1].r+'%が見ています</p>'+anColumns(rows,{alt:'カードの順番ごとの見られた割合',max:niceMax(Math.max(top,10)),unit:'%',short:true,ticks:12})+'</section>';
+}
+function carState(u){return u.car?u.sold?'売約':u.car.hidden===true?'非公開':'販売中':u.sold?'売約・外した':'外した'}
+function anCarRows(pg){var tot=carTotals(pg);return pg.units.filter(function(u){return pg.id||!u.dup||pg.cars[u.uid]}).map(function(u){var c=pg.cars[u.uid]||null;return{u:u,c:c,a:c?c.d+c.p:null,r:c&&c.live?pct1(c.d+c.p,c.live):null,s:pg.id&&c?standOut(c,tot):0}})}
+function anCars(pg){
+  var all=anCarRows(pg),fs=[['all','すべて',function(){return true}],['live','販売中',function(x){return x.u.car&&!x.u.sold}],['sold','売約済み',function(x){return x.u.sold}],['gone','ページから外した車',function(x){return !x.u.car}]].filter(function(f){return f[0]==='all'||all.some(f[2])});
+  if(!fs.some(function(f){return f[0]===anFilter}))anFilter='all';
+  var rows=all.filter(fs.filter(function(f){return f[0]===anFilter})[0][2]),max=Math.max.apply(null,all.map(function(x){return x.c&&x.c.live>=100?x.r||0:0}).concat([1]));
+  var known={};all.forEach(function(x){known[x.u.uid]=1});var lost=Object.keys(pg.cars).filter(function(u){return !known[u]}).reduce(function(o,u){var c=pg.cars[u];o.n++;o.i+=c.live;o.d+=c.d;o.p+=c.p;return o},{n:0,i:0,d:0,p:0});
+  var cols=[
+    {key:'name',label:'クルマ',val:function(x){return x.u.name||'車名なし'},html:function(x){var t='<b>'+esc(x.u.name||'車名なし')+'</b><small>'+esc((x.u.id||'番号なし')+'　'+(x.u.store||''))+'</small>';return x.u.car?'<button type="button" class="an-car" data-car="'+esc(x.u.uid)+'">'+t+'</button>':'<span class="an-car">'+t+'</span>'}},
+    {key:'id',label:'掲載番号',csv:function(x){return x.u.id},only:'csv'},{key:'store',label:'店舗',csv:function(x){return x.u.store},only:'csv'},
+    {key:'state',label:'状態',val:function(x){return carState(x.u)},html:function(x){var s=carState(x.u);return'<span class="tag '+(s==='販売中'?'live':/売約/.test(s)?'sold':'')+'">'+s+'</span>'}},
+    {key:'price',label:'総額（万円）',num:1,val:function(x){return x.u.price==null?null:Number(x.u.price)}},
+    {key:'days',label:'掲載日数',num:1,val:function(x){return x.u.days==null?null:Math.floor(x.u.days)},html:function(x){return x.u.days==null?'−':Math.floor(x.u.days)+'日'+(x.u.sold?'<small>で売約</small>':'')}},
+    {key:'live',label:'見られた回数',num:1,val:function(x){return x.c?x.c.live:null}},
+    {key:'gz',label:'Gazoo',num:1,val:function(x){return x.c?x.c.d:null}},
+    {key:'tel',label:'電話',num:1,val:function(x){return x.c?x.c.p:null}},
+    {key:'act',label:'反応率',num:1,bar:1,val:function(x){return x.r},csv:function(x){return x.r},html:function(x){return x.r==null?'−':(x.s?'<span class="an-mark '+(x.s>0?'up':'dn')+'">'+(x.s>0?'多い':'少ない')+'</span>':'')+mini(x.r,max,'c-act')+'<b>'+x.r.toFixed(1)+'%</b>'}}
+  ];
+  return'<section class="an-box wide"><div class="an-boxhead"><h3>クルマごとの反応</h3><div class="an-chips">'+fs.map(function(f){return'<button type="button" class="chip'+(f[0]===anFilter?' on':'')+'" data-cars="'+f[0]+'">'+f[1]+' <span>'+all.filter(f[2]).length+'</span></button>'}).join('')+'</div></div>'
+    +anGrid('クルマごとの反応',cols,rows)
+    +'<p class="an-note">見出しを押すと並べ替え、車名を押すとその車の編集に移ります。見られた回数と反応率は、売約になった日までで数えています。'+(lost.n?'記録の残っていない車が'+lost.n+'台分あります（見られた '+num(lost.i)+'回・反応 '+num(lost.d+lost.p)+'件）。':'')+'</p></section>';
+}
+function anNums(pg,d){
+  var ps=d.list.filter(function(p){return p.id!==pg.id&&p.pv>=300}),sv=survival(pg.list,30),age=Math.min(30,sv.max),o={reach:pct0(pg.reach,pg.pv),rate:pct1(pg.act,pg.pv),days:dayList(pg).length,sv:sv,age:age,at:sv.n>=3&&age>=7?survival(pg.list,age).at:null};
+  if(pg.id&&ps.length){o.oReach=Math.round(median(ps.map(function(p){return pct0(p.reach,p.pv)})));o.oRate=Math.round(median(ps.map(function(p){return pct1(p.act,p.pv)}))*10)/10}
+  if(pg.id&&o.at!=null)o.oAt=survival(otherUnits(pg,d),age).at;
+  return o;
+}
+function anPageView(d){
+  var pg=anScope(d),n=anNums(pg,d),range=pg.first?md(pg.first)+'〜'+md(pg.last):'';
+  return'<div class="an-tiles">'
+    +anTile('ページ表示',pg.pv?num(pg.pv):'−',pg.pv?'回':'',[pg.pv?range+'・1日平均'+num(Math.round(pg.pv/n.days))+'回':clickData?'記録なし':'読み込めていません'])
+    +anTile('カードまで見た人',n.reach==null?'−':n.reach,n.reach==null?'':'%',[n.oReach!=null?'ほかのページは'+n.oReach+'%前後':''])
+    +anTile('反応',pg.pv?num(pg.act):'−',pg.pv?'件':'',[pg.pv?'Gazoo '+num(pg.d)+'・電話 '+num(pg.p):'',n.rate!=null?'表示100回あたり'+n.rate+'件'+(n.oRate!=null?'（ほかは'+n.oRate+'件前後）':''):''])
+    +anTile('売約',num(pg.sold),'／'+pg.list.length+'台',[n.at!=null?'掲載から'+n.age+'日で'+n.at+'%'+(n.oAt!=null?'（ほかは'+n.oAt+'%）':''):''])
+    +'</div><section class="an-box wide"><h3>気づいたこと</h3>'+anFindHtml(anFindings(pg,d))+'</section>'
+    +'<div class="an-cols"><section class="an-box"><div class="an-boxhead"><h3>ページ表示</h3><div class="an-chips">'+[['day','日ごと'],['week','週ごと']].map(function(u){return'<button type="button" class="chip'+(anUnitOf(pg)===u[0]?' on':'')+'" data-unit="'+u[0]+'">'+u[1]+'</button>'}).join('')+'</div></div>'+anDaily(pg)+'</section>'
+    +'<div class="an-side"><section class="an-box"><h3>売れるペース</h3><p class="an-lead">掲載から何日で、何%の車が売れたか</p>'+anPace(pg,d)+'</section>'+(pg.id?anDepth(pg):'')+'</div></div>'
+    +anCars(pg);
+}
+
+/* ---- 2. ページを比べる ---- */
+function anCompare(d){
+  var rows=d.list.map(function(p){var sv=survival(p.units,30);return{p:p,sv:sv,reach:pct0(p.reach,p.pv),rate:pct1(p.act,p.pv)}}).reverse(),mr=Math.max.apply(null,rows.map(function(r){return r.rate||0}).concat([1]));
+  var none='<span class="an-none">記録なし</span>',yet=function(r){return r.sv.n?'<span class="an-none">'+r.sv.max+'日目で'+r.sv.now+'%</span>':none};
+  return'<section class="an-box wide"><h3>ページの成績を並べて見る</h3>'+anGrid('ページの比較',[
+    {key:'name',label:'ページ',val:function(r){return r.p.name},html:function(r){return'<button type="button" class="an-car" data-page="'+esc(r.p.id)+'"><b>'+esc(r.p.name)+'</b><small>'+(r.p.first?md(r.p.first)+'〜'+md(r.p.last)+'の記録':r.p.units.some(function(u){return u.car&&!u.sold})||!r.p.units.length?'アクセスの記録はまだありません':'計測を始める前のページ')+'</small></button>'}},
+    {key:'first',label:'計測開始',csv:function(r){return r.p.first},only:'csv'},{key:'last',label:'最後の記録',csv:function(r){return r.p.last},only:'csv'},
+    {key:'sold',label:'売約',num:1,val:function(r){return r.p.units.length?r.p.sold/r.p.units.length:null},csv:function(r){return r.p.sold+'/'+r.p.units.length+'台'},html:function(r){return r.p.sold+'<small>／'+r.p.units.length+'台</small>'}},
+    {key:'pv',label:'ページ表示',num:1,val:function(r){return r.p.pv||null}},
+    {key:'reach',label:'カードまで見た人',num:1,bar:1,val:function(r){return r.reach},html:function(r){return r.reach==null?none:mini(r.reach,100,'c-reach')+'<b>'+r.reach+'%</b>'}},
+    {key:'rate',label:'表示100回あたりの反応',num:1,bar:1,val:function(r){return r.rate},html:function(r){return r.rate==null?none:mini(r.rate,mr,'c-act')+'<b>'+r.rate.toFixed(1)+'件</b>'}},
+    {key:'tel',label:'電話',num:1,val:function(r){return r.p.pv?r.p.p:null}},
+    {key:'at',label:'30日で売れた割合',num:1,bar:1,val:function(r){return r.sv.at},html:function(r){return r.sv.at==null?yet(r):mini(r.sv.at,100,'c-sold')+'<b>'+r.sv.at+'%</b>'}},
+    {key:'half',label:'半分が売れるまで',num:1,val:function(r){return r.sv.half},html:function(r){return r.sv.half==null?'−':r.sv.half+'日'}}
+  ],rows)+'<p class="an-note">ページ名を押すと、そのページの成績を開きます。「30日で売れた割合」は、掲載から同じ日数で比べるための数字です。古いページほど売約が多く見えるのを防ぎます。</p></section>';
+}
+
+/* ---- 3. 売れる車の傾向 ---- */
+function anTrend(d){
+  var dim=AN_DIMS[anDim],g={},rate={},rows,cars=d.units.filter(function(u){return !u.dup});
+  d.list.forEach(function(p){var t=carTotals(p);rate[p.id]=t.live?t.act/t.live:0});
+  cars.forEach(function(u){var k=dim[1](u),r=g[k]=g[k]||{k:k,us:[],exp:0,act:0,live:0};r.us.push(u);d.list.forEach(function(p){var c=p.cars[u.uid];if(c){r.exp+=rate[p.id]*c.live;r.act+=c.d+c.p;r.live+=c.live}})});
+  rows=Object.keys(g).map(function(k){var r=g[k],ps=r.us.map(function(u){return u.price}).filter(function(v){return v!=null&&v!==''}).map(Number);r.sv=survival(r.us,30);r.few=r.sv.n<5;r.x=r.exp>=8?Math.round(r.act/r.exp*10)/10:null;r.price=ps.length?Math.round(ps.reduce(function(a,b){return a+b},0)/ps.length):null;return r});
+  if(['n','at','half','x','price','k'].indexOf(anSort.key)<0)anSort={key:'n',dir:-1};
+  var ok=rows.filter(function(r){return r.sv.n>=8&&r.sv.at!=null}).sort(function(a,b){return b.sv.at-a.sv.at}),a=ok[0],z=ok[ok.length-1],lead=ok.length>1&&a.sv.at-z.sv.at>=20?'30日以内に売れやすいのは「'+a.k+'」の'+a.sv.at+'%、時間がかかっているのは「'+z.k+'」の'+z.sv.at+'%です':dim[0]+'による売れやすさの差は、いまの台数でははっきりしていません';
+  // 掲載日を記録し始める前の売約日は、まとめて検知した日なので使わない
+  var from=Math.min.apply(null,cars.map(function(u){return u.from==null?Infinity:u.from})),sold=cars.filter(function(u){return u.soldAt!=null&&u.soldAt>=from}),weeks={},wk=[];sold.forEach(function(u){{var w=weekOf(jstDay(u.soldAt));weeks[w]=(weeks[w]||0)+1}});
+  var ks=Object.keys(weeks).sort();if(ks.length)for(var t=Date.parse(ks[0]);t<=Date.parse(weekOf(jstDay(Date.now())));t+=7*AN_DAY)wk.push(new Date(t).toISOString().slice(0,10));
+  return'<section class="an-box wide"><div class="an-boxhead"><h3>どんな車が早く売れるか</h3><div class="an-chips">'+Object.keys(AN_DIMS).map(function(k){return'<button type="button" class="chip'+(k===anDim?' on':'')+'" data-dim="'+k+'">'+AN_DIMS[k][0]+'</button>'}).join('')+'</div></div><p class="an-lead">'+esc(lead)+'</p>'
+    +anGrid(dim[0]+'別の売れ方',[
+      {key:'k',label:dim[0],val:function(r){return r.k},html:function(r){return'<b>'+esc(r.k)+'</b>'+(r.few?'<small>台数が少なく参考まで</small>':'')}},
+      {key:'n',label:'台数',num:1,val:function(r){return r.us.length}},
+      {key:'at',label:'30日で売れる割合',num:1,bar:1,val:function(r){return r.sv.at},html:function(r){return r.sv.at==null?'<span class="an-none">まだ分からない</span>':mini(r.sv.at,100,'c-sold')+'<b>'+r.sv.at+'%</b>'}},
+      {key:'half',label:'半分が売れるまで',num:1,val:function(r){return r.sv.half},html:function(r){return r.sv.half==null?'−':r.sv.half+'日'}},
+      {key:'x',label:'反応の多さ',num:1,val:function(r){return r.x},html:function(r){return r.x==null?'−':'平均の'+r.x.toFixed(1)+'倍'}},
+      {key:'price',label:'平均の総額（万円）',num:1,val:function(r){return r.price}}
+    ],rows,{cls:function(r){return r.few?'few':''}})
+    +'<p class="an-note">「30日で売れる割合」は掲載日の記録がある'+cars.filter(function(u){return u.days!=null}).length+'台から計算しています。「反応の多さ」は、同じページに載っていた車の平均と比べた数字です。</p></section>'
+    +(wk.length>1?'<section class="an-box wide"><h3>売約になった台数</h3><p class="an-lead">'+md(wk[0])+'の週から、これまでに'+num(sold.length)+'台</p>'+anColumns(wk.map(function(w){return{label:md(w)+'〜',tip:tip(md(w)+'からの1週間',[['売約',(weeks[w]||0)+'台']]),parts:[{v:weeks[w]||0,cls:'c-sold'}]}}),{alt:'週ごとの売約台数',short:true})+'</section>':'');
+}
+
 function renderAnalytics(){
-  var box=document.getElementById('anBody');
-  if(!box)return;
-  var fn={summary:anSummary,pages:anPages,speed:anSpeed,rest:anRest,model:anModel,price:anPrice,click:anClick,order:anOrder,time:anTime}[anTab]||anSummary;
-  try{box.innerHTML=fn()}catch(e){box.innerHTML='<div class="an-empty">集計できませんでした：'+esc(e.message)+'</div>'}
-  document.querySelectorAll('.an-tab').forEach(function(b){b.classList.toggle('on',b.dataset.an===anTab)});
+  var box=el('anBody');if(!box||currentView!=='analytics')return;
+  document.querySelectorAll('.an-tab').forEach(function(b){var on=b.dataset.an===anTab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  el('anPick').hidden=anTab!=='page';el('anReport').hidden=anTab!=='page';hideTip();
+  if(clickState==='idle'){loadClicks();return}
+  if(clickState==='loading'&&!clickData){box.innerHTML='<div class="an-empty">計測データを読み込んでいます…</div>';return}
+  var err=clickState.indexOf('error')===0?'<div class="an-err"><p>アクセスの記録を読み込めませんでした。'+(clickData?'前に読み込んだ数字を表示しています。':'売約の集計だけを表示しています。')+'<small>'+esc(clickState.slice(6))+'</small></p><button type="button" class="btn" id="anRetry">もう一度読み込む</button></div>':'';
+  // 並べ替えなどで作り直しても、表の横位置・開いた表・押したボタンの位置を保つ
+  var a=document.activeElement,ds=a&&box.contains(a)?Object.keys(a.dataset).filter(function(k){return/^(sort|cars|unit|dim)$/.test(k)})[0]:null,back=ds?'[data-'+ds+'="'+a.dataset[ds]+'"]':'',same=box.dataset.view===anTab+anPageId,left=same?[].map.call(box.querySelectorAll('.an-scroll'),function(x){return x.scrollLeft}):[],more=same&&box.querySelector('.an-more[open]');
+  try{
+    var d=anData();box.innerHTML=err+(anTab==='compare'?anCompare(d):anTab==='trend'?anTrend(d):anPageView(d));box.dataset.view=anTab+anPageId;
+    if(more&&box.querySelector('.an-more'))box.querySelector('.an-more').open=true;
+    box.querySelectorAll('.an-scroll').forEach(function(x,i){x.scrollLeft=left[i]||0});
+    var f=back&&box.querySelector(back);if(f)f.focus({preventScroll:true});
+  }
+  catch(e){box.innerHTML='<div class="an-empty">集計できませんでした：'+esc(e.message)+'</div>'}
+}
+// メールやチャットにそのまま貼れる文章
+function anReportText(){
+  var d=anData(),pg=anScope(d),n=anNums(pg,d),l=['■ '+pg.name+(pg.first?'（'+md(pg.first)+'〜'+md(pg.last)+'）':'')];
+  if(pg.pv)l.push('・ページ表示：'+num(pg.pv)+'回（1日平均'+num(Math.round(pg.pv/n.days))+'回）','・カードまで見た人：'+n.reach+'%'+(n.oReach!=null?'（ほかのページは'+n.oReach+'%前後）':''),'・反応：'+num(pg.act)+'件（Gazoo '+num(pg.d)+'件、電話 '+num(pg.p)+'件）、表示100回あたり'+n.rate+'件');
+  l.push('・売約：'+pg.sold+'台／'+pg.list.length+'台'+(n.at!=null?'（掲載から'+n.age+'日で'+n.at+'%'+(n.oAt!=null?'、ほかのページは'+n.oAt+'%':'')+'）':''),'','気づいたこと');
+  anFindings(pg,d).forEach(function(f){l.push('・'+f[1])});
+  var top=anCarRows(pg).filter(function(x){return x.c&&x.c.live>=200&&x.u.car&&!x.u.sold}).sort(function(a,b){return b.r-a.r}).slice(0,3);
+  if(top.length)l.push('','販売中で反応率が高い車');top.forEach(function(x,i){l.push((i+1)+'. '+shortCar(x.u)+'　'+x.r+'%（見られた'+num(x.c.live)+'回、反応'+x.a+'件）')});
+  return l.join('\n');
+}
+async function copyReport(){
+  var t=anReportText();
+  try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(t);else throw 0}
+  catch(e){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();var ok=document.execCommand('copy');a.remove();if(!ok){uiAlert('コピーできませんでした',t);return}}
+  showToast('報告用の文をコピーしました');
+}
+function anCsvText(){return[anTable.cols.map(function(c){return c.label})].concat(anTable.rows.map(function(r){return anTable.cols.map(function(c){var v=(c.csv||c.val)(r);return v==null?'':v})})).map(function(r){return r.map(function(v){v=String(v);if(/^[=+\-@]/.test(v)&&isNaN(v))v="'"+v;return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\r\n')}
+function saveCsv(){if(!anTable)return;var scope=anTab==='page'?'_'+anScope(anData()).name:'';saveBlob(new Blob(['\ufeff'+anCsvText()],{type:'text/csv'}),(anTable.name+scope+'_'+jstDay(Date.now())).replace(/[\\/:*?"<>|\s]+/g,'-')+'.csv')}
+/* グラフの上に出す小さな説明 */
+function hideTip(){var t=el('anTip');if(t)t.hidden=true;document.querySelectorAll('#anBody .hl').forEach(function(x){x.classList.remove('hl')});document.querySelectorAll('#anBody .an-cross').forEach(function(x){x.hidden=true})}
+function showTip(text,x,y){
+  var t=el('anTip'),l=text.split('\n');t.innerHTML='<b>'+esc(l[0])+'</b>'+l.slice(1).map(function(r){r=r.split('\t');return'<span>'+esc(r[0])+'<em>'+esc(r[1]||'')+'</em></span>'}).join('');
+  t.hidden=false;var w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(8,Math.min(window.innerWidth-w-8,x-w/2))+'px';t.style.top=(y-h-14<8?y+18:y-h-14)+'px';
+}
+function anHover(e){
+  var c=e.target.closest('.an-col'),p=e.target.closest('[data-pace]');hideTip();
+  if(c){var s=c.closest('.an-sync')||c.parentNode;s.querySelectorAll('[data-i="'+c.dataset.i+'"]').forEach(function(x){x.classList.add('hl')});showTip(c.dataset.tip,e.clientX,e.clientY)}
+  else if(p){
+    var b=p.getBoundingClientRect(),day=Math.max(0,Math.min(60,Math.round((e.clientX-b.left)/b.width*60))),m=JSON.parse(p.dataset.pace),k=p.querySelector('.an-cross'),row=function(c,n){var v=paceAt(c,day);return n+'\t'+(v==null?'まだ':v+'%')};
+    k.hidden=false;k.style.left=day/60*100+'%';showTip(['掲載から'+day+'日',row(m.me,m.name)].concat(m.ot?[row(m.ot,'ほかのページ')]:[]).join('\n'),e.clientX,e.clientY);
+  }
+}
+function anOpenCar(uidv){
+  var d=anData(),u=d.by[uidv];if(!u||!u.car)return;
+  var pid=u.pages.indexOf(anPageId)>=0?anPageId:u.pages[u.pages.length-1];
+  currentView='edit';goPage(pid);setView('edit');select(uidv);
+}
+function bindAnalytics(){
+  var set=function(f){f();renderAnalytics()};
+  document.querySelectorAll('.an-tab').forEach(function(b){b.onclick=function(){set(function(){anTab=b.dataset.an;anSort={key:'act',dir:-1}})}});
+  el('anPage').onchange=function(){var v=this.value;set(function(){anPageId=v;anFilter='all';anUnit=null})};
+  el('anReport').onclick=copyReport;el('anCsv').onclick=saveCsv;
+  var box=el('anBody');
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;var s=b.dataset;
+    if(b.id==='anRetry')loadClicks(true);
+    else if(s.car)anOpenCar(s.car);
+    else if(s.page){set(function(){anTab='page';anPageId=s.page;anFilter='all';anUnit=null;anSort={key:'act',dir:-1};el('anPage').value=s.page});window.scrollTo({top:0})}
+    else if(s.sort)set(function(){anSort={key:s.sort,dir:anSort.key===s.sort?-anSort.dir:s.num?-1:1}});
+    else if(s.cars)set(function(){anFilter=s.cars});
+    else if(s.unit)set(function(){anUnit=s.unit});
+    else if(s.dim)set(function(){anDim=s.dim});
+  });
+  box.addEventListener('pointermove',anHover);box.addEventListener('pointerdown',anHover);box.addEventListener('pointerleave',hideTip);
+  window.addEventListener('scroll',hideTip,{passive:true});
 }
 
 /* ===== クルマの追加（モードを選んでから、URLを貼るだけ） ===== */
@@ -1630,6 +1621,7 @@ async function removeCar(uidv){
   var others=state.pages.filter(function(p){return p.id!==currentPageId&&(p.carUids||[]).indexOf(uidv)>=0});
   if(others.length&&!(await uiConfirm({title:'「'+(c.name||'このクルマ')+'」を削除しますか',text:'ほかの掲載ページ（'+others.map(function(p){return p.name}).join('、')+'）からも消えます。',ok:'削除する',danger:true})))return;
   var vis=visibleCars().map(function(x){return x.uid}),at=vis.indexOf(uidv),next=vis[at+1]||vis[at-1]||null;
+  keepGone(c,state.pages.filter(function(p){return(p.carUids||[]).indexOf(uidv)>=0}).map(function(p){return p.id}));
   state.pages.forEach(function(p){p.carUids=(p.carUids||[]).filter(function(u){return u!==uidv})});
   state.cars=state.cars.filter(function(x){return x.uid!==uidv});
   if(selectedUid===uidv)selectedUid=next;
@@ -1658,7 +1650,7 @@ function setView(v){
     var isAn=el.classList.contains('analytics-panel');
     el.style.display=(v==='analytics')===isAn?'':'none';
   });
-  if(v==='analytics'){renderAnPageSelect();renderAnalytics()}
+  if(v==='analytics'){renderAnPageSelect();loadClicks();renderAnalytics()}
   try{localStorage.setItem('ucarView',v)}catch(e){}
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -1908,7 +1900,7 @@ function applySwap(){
     if(keepB&&old.bubble&&!c.bubble)c.bubble=clone(old.bubble);
     p.carUids[at]=c.uid;if(!first)first=c.uid;
     // 中古車は1台売り切り。どのページにも載らなくなった車はデータからも消す
-    if(!state.pages.some(function(x){return x.carUids.indexOf(old.uid)>=0}))state.cars=state.cars.filter(function(x){return x.uid!==old.uid});
+    if(!state.pages.some(function(x){return x.carUids.indexOf(old.uid)>=0})){keepGone(old,[p.id]);state.cars=state.cars.filter(function(x){return x.uid!==old.uid})}
   });
   listFilter='all';selectedUid=first;closeSwap();markDirty();histCommit();renderAll();
   showToast(rows.length+'台を入れ替えました'+(noStock?'。車台番号が空の車が'+noStock+'台あります':''),undoAction());
@@ -1966,7 +1958,7 @@ function bindEase(){
 /* ===== いま動いている版 =====
  * 9月〜11月に、直したはずの管理画面が2か月半古いままだったことがあるため、
  * メニューに版を出し、GitHubに未反映の変更があれば知らせる。 */
-var TOOL_VERSION='30',TOOL_DATE='2026-12-25T10:07:00Z';
+var TOOL_VERSION='31',TOOL_DATE='2026-12-25T10:25:00Z';
 function renderToolVer(extra){var d=new Date(TOOL_DATE);el('toolVer').innerHTML='管理画面 v'+TOOL_VERSION+'（'+(d.getMonth()+1)+'/'+d.getDate()+'）'+(extra?'<b>'+esc(extra)+'</b>':'')}
 async function checkToolVer(){
   renderToolVer('');
@@ -1981,7 +1973,7 @@ function bind(){bindInsta();bindEase();
   document.getElementById('btnPageAdd').onclick=async function(){var n=await uiPrompt({title:'新しいページを作る',input:{label:'ページ名',placeholder:'例：1月 初売りフェア'},ok:'作る'});if(!n)return;var id=nextPageId();state.pages.push({id:id,name:n,carUids:[]});markDirty();goPage(id);showToast('「'+n+'」を作りました。サイトに出すには、CMSに貼るコードが最初の1回だけ必要です',undoAction())};
   document.getElementById('btnPageDuplicate').onclick=async function(){var p=page();if(!p)return;var n=await uiPrompt({title:'このページを複製する',text:'載せている車・並び順・カードの色を引き継ぎます。',input:{label:'新しいページ名',value:p.name+' コピー'},ok:'複製する'});if(!n)return;var id=nextPageId();state.pages.push(Object.assign(clone(p),{id:id,name:n}));markDirty();goPage(id);showToast('「'+n+'」を作りました',undoAction())};
   document.getElementById('btnPageRename').onclick=async function(){var p=page();if(!p)return;var n=await uiPrompt({title:'ページの名前を変える',text:'管理画面の中だけの名前です。サイトには出ません。',input:{label:'ページ名',value:p.name},ok:'変更する'});if(!n)return;p.name=n;markDirty();renderPages()};
-  document.getElementById('btnPageDelete').onclick=async function(){if(state.pages.length<=1)return;var p=page(),only=p.carUids.filter(function(u){return !state.pages.some(function(x){return x.id!==p.id&&x.carUids.indexOf(u)>=0})});var r=await uiDialog({title:'「'+p.name+'」を削除しますか',text:'反映すると、CMSのこのページを貼った場所にカードが出なくなります。',ok:'ページを削除',danger:true,check:only.length?{label:'このページだけに載っている'+only.length+'台のデータも消す（登録は200台まで。いま'+state.cars.length+'台。消すと分析の集計からも外れます）'}:null});if(!r.ok)return;state.pages=state.pages.filter(function(x){return x.id!==p.id});if(r.checked)state.cars=state.cars.filter(function(c){return only.indexOf(c.uid)<0});markDirty();histCommit();goPage(defaultPageId());showToast('「'+p.name+'」を削除しました',undoAction())};
+  document.getElementById('btnPageDelete').onclick=async function(){if(state.pages.length<=1)return;var p=page(),only=p.carUids.filter(function(u){return !state.pages.some(function(x){return x.id!==p.id&&x.carUids.indexOf(u)>=0})});var r=await uiDialog({title:'「'+p.name+'」を削除しますか',text:'反映すると、CMSのこのページを貼った場所にカードが出なくなります。',ok:'ページを削除',danger:true,check:only.length?{label:'このページだけに載っている'+only.length+'台のデータも消す（登録は200台まで。いま'+state.cars.length+'台）'}:null});if(!r.ok)return;only.forEach(function(u){keepGone(byUid(u),[p.id])});state.pages=state.pages.filter(function(x){return x.id!==p.id});if(r.checked)state.cars=state.cars.filter(function(c){return only.indexOf(c.uid)<0});markDirty();histCommit();goPage(defaultPageId());showToast('「'+p.name+'」を削除しました',undoAction())};
   
   document.getElementById('btnAdd').onclick=openAddModal;
   document.getElementById('addChoiceAuto').onclick=function(){chooseAddMode('auto')};
@@ -1996,7 +1988,7 @@ function bind(){bindInsta();bindEase();
   document.getElementById('btnDelete').onclick=function(){var c=selected();if(c)removeCar(c.uid)};
   document.getElementById('btnUp').onclick=function(){moveSelected(-1)};document.getElementById('btnDown').onclick=function(){moveSelected(1)};
   document.getElementById('btnPhoto').onclick=function(){document.getElementById('filePhoto').click()};document.getElementById('filePhoto').addEventListener('change',uploadPhoto);document.getElementById('fileFace').addEventListener('change',uploadFace);document.getElementById('btnSyncPull').onclick=adoptPages;document.getElementById('btnPhotoDelete').onclick=function(){var c=selected();if(!c)return;c.image='';c.autoImageUpdate=false;markDirty();renderEditor();renderList();renderPagePreview()};
-  document.getElementById('btnExcel').onclick=function(){document.getElementById('fileExcel').click()};bindExcelDrop();renderHours();document.getElementById('btnSaveHours').onclick=saveHours;document.getElementById('viewEdit').onclick=function(){setView('edit')};document.getElementById('viewAnalytics').onclick=function(){setView('analytics')};document.querySelectorAll('.an-tab').forEach(function(b){b.onclick=function(){anTab=b.dataset.an;renderAnalytics()}});document.getElementById('fileExcel').addEventListener('change',chooseExcel);document.getElementById('excelCancel').onclick=closeExcel;document.getElementById('excelApply').onclick=applyExcel;
+  document.getElementById('btnExcel').onclick=function(){document.getElementById('fileExcel').click()};bindExcelDrop();renderHours();document.getElementById('btnSaveHours').onclick=saveHours;document.getElementById('viewEdit').onclick=function(){setView('edit')};document.getElementById('viewAnalytics').onclick=function(){setView('analytics')};bindAnalytics();document.getElementById('fileExcel').addEventListener('change',chooseExcel);document.getElementById('excelCancel').onclick=closeExcel;document.getElementById('excelApply').onclick=applyExcel;
   document.getElementById('previewPc').onclick=function(){setPreviewDevice('pc')};document.getElementById('previewSp').onclick=function(){setPreviewDevice('sp')};document.getElementById('btnCopyCms').onclick=copyCmsCode;
   document.getElementById('btnPublish').onclick=function(){publish(false)};document.getElementById('btnPull').onclick=function(){el('topMore').open=false;pullPublished()};document.getElementById('btnGazoo').onclick=function(){el('topMore').open=false;runGazoo(false)};
   document.getElementById('btnLogout').onclick=function(){el('topMore').open=false;localStorage.removeItem('ucarEditorKey');flushSave().catch(function(){}).then(function(){auth.key='';el('editorKey').value='';showLogin('')})};

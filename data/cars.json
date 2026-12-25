@@ -4532,5 +4532,109 @@
       "id": "8396050"
     }
   ],
-  "version": 2
+  "version": 2,
+  "gone": [
+    {
+      "uid": "car-mup14uod-bqnq",
+      "id": "8381583",
+      "name": "パッソ モーダ",
+      "store": "福岡西店",
+      "price": 113.1,
+      "fuel": "ガソリン",
+      "year": "2021年式",
+      "cert": "standard",
+      "listedAt": "2026-10-01T04:24:00.589Z",
+      "soldout": true,
+      "soldoutAt": "2026-10-27T04:37:54.224Z",
+      "goneAt": "2026-10-28T02:02:47.000Z",
+      "pages": [
+        "page-3"
+      ]
+    },
+    {
+      "uid": "car-mup14uod-3eg1",
+      "id": "8384825",
+      "name": "ルーミー X",
+      "store": "飯塚店",
+      "price": 127.4,
+      "fuel": "ガソリン",
+      "year": "2023年式",
+      "cert": "standard",
+      "listedAt": "2026-10-01T04:24:00.589Z",
+      "soldout": false,
+      "soldoutAt": "",
+      "goneAt": "2026-10-28T02:02:47.000Z",
+      "pages": [
+        "page-3"
+      ]
+    },
+    {
+      "uid": "car-mup14uod-fmda",
+      "id": "8380943",
+      "name": "シエンタ G セーフティエディション",
+      "store": "福岡西店",
+      "price": 154.6,
+      "fuel": "ガソリン",
+      "year": "2020年式",
+      "cert": "standard",
+      "listedAt": "2026-10-01T04:24:00.589Z",
+      "soldout": true,
+      "soldoutAt": "2026-10-16T15:08:19.760Z",
+      "goneAt": "2026-10-28T02:02:47.000Z",
+      "pages": [
+        "page-3"
+      ]
+    },
+    {
+      "uid": "car-mup14uod-avsx",
+      "id": "8378612",
+      "name": "ルーミー カスタムG-T",
+      "store": "八幡店",
+      "price": 160.9,
+      "fuel": "ガソリン",
+      "year": "2023年式",
+      "cert": "standard",
+      "listedAt": "2026-10-01T04:24:00.589Z",
+      "soldout": false,
+      "soldoutAt": "",
+      "goneAt": "2026-10-28T02:02:47.000Z",
+      "pages": [
+        "page-3"
+      ]
+    },
+    {
+      "uid": "car-mup14uod-3trz",
+      "id": "8382067",
+      "name": "アクア Z",
+      "store": "久留米インター店",
+      "price": 192.7,
+      "fuel": "ハイブリッド",
+      "year": "2023年式",
+      "cert": "standard",
+      "listedAt": "2026-10-01T04:24:00.589Z",
+      "soldout": true,
+      "soldoutAt": "2026-10-10T13:15:14.444Z",
+      "goneAt": "2026-10-28T02:02:47.000Z",
+      "pages": [
+        "page-3"
+      ]
+    },
+    {
+      "uid": "car-mup14uod-l5yk",
+      "id": "8383438",
+      "name": "カローラツーリングHEV WxB",
+      "store": "博多南店",
+      "price": 144.7,
+      "fuel": "ハイブリッド",
+      "year": "2019年式",
+      "cert": "standard",
+      "listedAt": "2026-10-01T04:24:00.589Z",
+      "soldout": false,
+      "soldoutAt": "",
+      "goneAt": "2026-10-28T02:02:47.000Z",
+      "pages": [
+        "page-3"
+      ]
+    }
+  ]
 }
