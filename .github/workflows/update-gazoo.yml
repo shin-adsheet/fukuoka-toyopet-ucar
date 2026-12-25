@@ -8,16 +8,26 @@ name: Gazoo自動更新
 on:
   schedule:
     - cron: "0 * * * *"   # 毎時。実際に動かす時刻は data/settings.json で決める
+  push:                    # 管理画面から「サイトに反映」した直後にも確認する（自動更新の保存では起動しない）
+    branches: [main]
+    paths: ["data/cars.json"]
   workflow_dispatch:       # 手動実行ボタン
 
 permissions:
   contents: write
+
+# 2つ同時に動いて保存がぶつからないように、1つずつ動かす
+concurrency:
+  group: update-gazoo
+  cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # 順番待ちのあいだに保存された最新の内容から始める
 
       - uses: actions/setup-node@v4
         with:

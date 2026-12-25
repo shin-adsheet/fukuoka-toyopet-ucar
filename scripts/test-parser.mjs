@@ -16,6 +16,8 @@ import {
   normalizeHours,
   lastScheduledTime,
   shouldRunNow,
+  nextCertOf,
+  restoreCerts,
 } from "./update-from-gazoo.mjs";
 
 let failed = 0;
@@ -134,6 +136,19 @@ check(
   "light"
 );
 check("アイコンがなければ判定しない", parseCert(certPage("")), "");
+// 認定マークがなくなった車から、認定ラベルを外す
+check("ページを読めていてマークがなければ、認定を外す", nextCertOf("standard", { cert: "", priceTotal: 110.8, specs: { year: "2016年式" } }), "");
+check("ページを読めていないときは、今の認定を残す", nextCertOf("standard", { cert: "", priceTotal: null, specs: {} }), "standard");
+check("認定からライトへ変わったら直す", nextCertOf("standard", { cert: "light", priceTotal: 100, specs: { year: "2020年式" } }), "light");
+check("もともと認定でない車はそのまま", nextCertOf(undefined, { cert: "", priceTotal: 100, specs: { year: "2020年式" } }), "");
+{
+  const mk = () => ({ a: {}, b: {}, c: {} });
+  const log = (cars, seen) => ({ seen, dropped: Object.values(cars).map((car) => ({ car, cert: "standard" })) });
+  const x = mk();
+  check("マークを1台も読めず3台の認定が消えたら、元に戻す", restoreCerts(log(x, 0)) + "/" + x.a.cert, "3/standard");
+  const y = mk();
+  check("ほかの車でマークを読めていれば、認定なしのまま", restoreCerts(log(y, 1)) + "/" + (y.a.cert || "なし"), "0/なし");
+}
 check("売約済みページなど見出しがなければ判定しない", parseCert("<html>" + EQUIP + "</html>"), "");
 // 「先進ライト」だけでライト判定にならないこと
 check(
@@ -224,6 +239,11 @@ check(
 check(
   "手動実行はいつでも動かす",
   shouldRunNow([6, 20], jst("2026-09-07T09:30:00"), jst("2026-09-07T09:00:00").toISOString(), "workflow_dispatch"),
+  true
+);
+check(
+  "管理画面から公開された直後（push）は、時刻に関係なく確認する",
+  shouldRunNow([6, 20], jst("2026-09-07T09:30:00"), jst("2026-09-07T09:00:00").toISOString(), "push"),
   true
 );
 // 以前の不具合の再現：6時ちょうどに起動しなくても取りこぼさない

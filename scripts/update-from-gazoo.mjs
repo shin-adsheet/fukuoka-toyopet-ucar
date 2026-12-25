@@ -204,6 +204,21 @@ export function parseGazoo(html) {
   };
 }
 
+// 今回読んだ内容から決める認定区分。価格も年式も読めていないページでは、マークの有無を信用せず今の値を残す
+export function nextCertOf(current, p) {
+  if (p.cert) return p.cert;
+  const readable = p.priceTotal != null && !!(p.specs && p.specs.year);
+  return readable ? "" : current || "";
+}
+
+// 認定マークを1台も読めなかったのに、3台以上の認定がなくなった回は、車ではなく
+// GAZOOの画面の作りが変わったとみて、認定を元に戻す（正しいラベルが一斉に消えるのを防ぐ）
+export function restoreCerts(log) {
+  if (log.seen > 0 || log.dropped.length < 3) return 0;
+  log.dropped.forEach(({ car, cert }) => { car.cert = cert; });
+  return log.dropped.length;
+}
+
 // Gazooがそのクルマを表示していない状態かどうか。
 // 販売開始前と売約済みは同じ「売約済み」画面になるため、ここでは区別しない。
 // どちらとして扱うかは、掲載待ち（gazooPending）かどうかで呼び出し側が決める。
@@ -271,7 +286,7 @@ export function shouldRecheckSoldout(car, now = Date.now()) {
 }
 
 // Gazooで読み取れた内容をクルマへ反映する。読めなかった項目は既存値を残す。
-async function applyGazooData(car, html) {
+async function applyGazooData(car, html, certLog) {
   const p = parseGazoo(html);
   let changed = false;
 
@@ -308,10 +323,18 @@ async function applyGazooData(car, html) {
     changed = true;
   }
 
-  // 認定区分（認定中古車／認定中古車ライト）。読み取れなかったときは今の値を残す。
-  if (p.cert && p.cert !== car.cert) {
-    console.log(`認定区分を更新: ${car.name} ${car.cert || "（未設定）"} → ${p.cert}`);
-    car.cert = p.cert;
+  // 認定区分（認定中古車／認定中古車ライト）。
+  // ページを読めていて認定マークがない車は「認定なし」にする。以前は、マークがないときに今の値を残していたため、
+  // いちど付いた認定が外れず、認定でない車に認定ラベルが出ていた。
+  const nextCert = nextCertOf(car.cert, p);
+  if (p.cert) certLog.seen++;
+  if (nextCert !== (car.cert || "")) {
+    console.log(`認定区分を更新: ${car.name} ${car.cert || "（なし）"} → ${nextCert || "（なし）"}`);
+    if (nextCert) car.cert = nextCert;
+    else {
+      certLog.dropped.push({ car, cert: car.cert });
+      delete car.cert; // 「なし」は項目ごと消す（管理画面と同じ持ち方）
+    }
     changed = true;
   }
 
@@ -377,8 +400,11 @@ export function lastScheduledTime(hours, now = new Date()) {
 // 以前は「いまが6時か20時ちょうどか」で判定していたため、ほぼ一度も条件に当たらず、
 // 売約済みの反映が動いていなかった。予定時刻を過ぎてまだ実行していなければ動かす
 // （遅れて起動しても取りこぼさない）方式に変更する。
+//
+// 管理画面から公開された直後（push）も必ず動かす。管理画面の下書きには、GAZOOで外れた認定などの
+// 古い内容が残っていることがあり、公開するとサイトに戻ってしまうため、その場でGAZOOに合わせ直す。
 export function shouldRunNow(hours, now, lastRunAt, eventName) {
-  if (eventName === "workflow_dispatch") return true;
+  if (eventName === "workflow_dispatch" || eventName === "push") return true;
   const slot = lastScheduledTime(hours, now);
   const last = Date.parse(String(lastRunAt || ""));
   return !Number.isFinite(last) || last < slot;
@@ -427,6 +453,7 @@ export async function main() {
   let changed = false;
   let checked = 0;  // 実際にGazooを見に行けた台数
   let failed = 0;
+  const certLog = { seen: 0, dropped: [] }; // 認定マークを読めた台数と、認定がなくなった車
 
   for (const car of data.cars || []) {
     if (!car.gazooUrl) continue;
@@ -456,7 +483,7 @@ export async function main() {
           car.gazooStatus = "ok";
           changed = true;
           console.log(`掲載が始まったので自動更新へ切り替え: ${car.name}（${car.store}）`);
-          if (await applyGazooData(car, html)) changed = true;
+          if (await applyGazooData(car, html, certLog)) changed = true;
         } else {
           console.log(`確認できませんでした（HTTP ${res.status}）: ${car.name}`);
         }
@@ -483,7 +510,7 @@ export async function main() {
           changed = true;
           console.log(`掲載が戻っていたので売約を解除: ${car.name}（${car.store}）`);
         }
-        if (await applyGazooData(car, html)) changed = true;
+        if (await applyGazooData(car, html, certLog)) changed = true;
       } else {
         console.log(`確認できませんでした（HTTP ${res.status}）: ${car.name}`);
       }
@@ -493,6 +520,9 @@ export async function main() {
     }
     await sleep(WAIT_MS);
   }
+
+  const restored = restoreCerts(certLog);
+  if (restored) console.log(`::warning::認定マークを1台も読み取れなかったため、認定の表示は変えませんでした（${restored}台）。GAZOOの画面が変わっていないか確認してください`);
 
   if (changed) {
     data.updatedAt = new Date().toISOString();
