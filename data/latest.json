@@ -2,20 +2,20 @@
  "version": 2,
  "dealer": "18101",
  "source": "GAZOO DealerU-Car",
- "updatedAt": "2026-12-25T06:42:05.598Z",
+ "updatedAt": "2026-12-25T07:01:08.331Z",
  "stats": {
-  "total": 479,
+  "total": 478,
   "cert": 279,
   "certLight": 43,
   "hybrid": 243,
-  "newArrivals": 93,
+  "newArrivals": 92,
   "newCert": 58,
   "newCertLight": 6,
   "genres": {
    "suv": 176,
    "small": 43,
    "business": 25,
-   "minivan": 115,
+   "minivan": 114,
    "sedan": 47,
    "compact": 76,
    "wagon": 7,
@@ -31,7 +31,7 @@
    "福岡インター店": 50,
    "福岡西店": 81,
    "八幡店": 63,
-   "U-Car総合センター": 40
+   "U-Car総合センター": 39
   },
   "newByShop": {
    "博多南店": 15,
@@ -41,10 +41,10 @@
    "福岡インター店": 12,
    "福岡西店": 16,
    "八幡店": 13,
-   "U-Car総合センター": 5
+   "U-Car総合センター": 4
   },
   "priceBands": {
-   "200-300": 136,
+   "200-300": 135,
    "100-200": 157,
    "300~": 126,
    "50-100": 40,
@@ -64,7 +64,7 @@
    [
     "アルファード",
     "アルファード",
-    34
+    33
    ],
    [
     "ハリアー",
@@ -218,13 +218,13 @@
    "8404443",
    "8404737",
    "8405229",
-   "9062627",
    "8405211",
    "9062481",
    "8403692",
    "8404770",
    "8403919",
-   "8405598"
+   "8405598",
+   "8404451"
   ],
   "suv": [
    "9062431",
@@ -345,12 +345,12 @@
    "8407221",
    "8405491",
    "8403285",
-   "9062627",
    "8405253",
    "8405580",
    "8405661",
    "8405849",
-   "8404770"
+   "8404770",
+   "8403919"
   ],
   "band-b5": [
    "8405474",
@@ -1137,6 +1137,40 @@
    "listedAt": "2026-12-24T14:48:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018404443&Sdlr=18101",
    "checkedAt": "2026-12-24T21:53:49.400Z"
+  },
+  "8404451": {
+   "id": "8404451",
+   "model": "シエンタ",
+   "modelRaw": "シエンタ",
+   "name": "シエンタ G",
+   "comment": "5人乗りコンパクトミニバン・シエンタ　広いトランクにたくさんの思い出を",
+   "shop": "飯塚店",
+   "tel": "0948-82-2594",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8404451/84044512026122215041401_L.jpg",
+   "priceTotal": 233,
+   "priceVehicle": 224.5,
+   "fee": 8.5,
+   "year": 2025,
+   "shaken": "2028年8月",
+   "km": "7,000km",
+   "score": "4",
+   "color": "青",
+   "warranty": [
+    "ロングラン保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": true,
+   "cert": "standard",
+   "hybrid": false,
+   "genres": [
+    "minivan"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-22T15:04:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018404451&Sdlr=18101",
+   "checkedAt": "2026-12-25T07:01:08.331Z"
   },
   "8404711": {
    "id": "8404711",
@@ -3281,38 +3315,6 @@
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062619&Sdlr=18101",
    "checkedAt": "2026-12-25T05:58:55.627Z"
   },
-  "9062627": {
-   "id": "9062627",
-   "model": "アルファード",
-   "modelRaw": "アルファード",
-   "name": "アルファード S",
-   "comment": "",
-   "shop": "U-Car総合センター",
-   "tel": "092-938-1411",
-   "image": "https://gazoo.com/U-Car/carImg/18101/9062627/90626272026122316530401_L.jpg",
-   "priceTotal": 260.1,
-   "priceVehicle": 251.5,
-   "fee": 8.6,
-   "year": 2018,
-   "shaken": "2027年9月",
-   "km": "44,000km",
-   "score": null,
-   "color": "パール",
-   "warranty": [],
-   "supportCar": true,
-   "view360": false,
-   "isNew": true,
-   "cert": "",
-   "hybrid": false,
-   "genres": [
-    "minivan"
-   ],
-   "maintenance": false,
-   "repair": "なし",
-   "listedAt": "2026-12-23T16:53:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062627&Sdlr=18101",
-   "checkedAt": "2026-12-25T02:03:50.564Z"
-  },
   "9062643": {
    "id": "9062643",
    "model": "ノア",
@@ -3346,10 +3348,10 @@
    "checkedAt": "2026-12-25T05:58:55.627Z"
   }
  },
- "validUntil": "2026-12-25T12:42:05.598Z",
+ "validUntil": "2026-12-25T13:01:08.331Z",
  "check": {
-  "at": "2026-12-25T06:42:05.598Z",
-  "pages": 2,
+  "at": "2026-12-25T07:01:08.331Z",
+  "pages": 1,
   "shown": 86,
   "pending": 0,
   "excluded": [],
