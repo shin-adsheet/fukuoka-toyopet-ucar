@@ -18,7 +18,9 @@ import {
   shouldRunNow,
   nextCertOf,
   restoreCerts,
+  alreadyDone,
 } from "./update-from-gazoo.mjs";
+import { eventDue } from "./event-due.mjs";
 
 let failed = 0;
 
@@ -241,6 +243,22 @@ check(
   shouldRunNow([6, 20], jst("2026-09-07T09:30:00"), jst("2026-09-07T09:00:00").toISOString(), "workflow_dispatch"),
   true
 );
+// 管理画面の「サイトへ反映」で2つ続けて起動したとき、確認は1回で済ませる
+check("頼まれたあとに始まった確認が済んでいれば、読み直さない", alreadyDone("2026-12-25T06:00:00Z", "2026-12-25T06:00:25.500Z"), true);
+check("頼まれる前に始まった確認しかなければ、確認する", alreadyDone("2026-12-25T06:00:30Z", "2026-12-25T06:00:25.500Z"), false);
+check("頼まれた時刻が分からなければ、確認する", alreadyDone("", "2026-12-25T06:00:25.500Z"), false);
+check("前回の記録がなければ、確認する", alreadyDone("2026-12-25T06:00:00Z", undefined), false);
+// フェアのページの更新時刻（朝6時・夜8時）を過ぎたら、次の30分ごとの起動で1回だけ動かす
+{
+  const s = { updateHours: [6, 20] };
+  const due = (now, last) => eventDue(s, { lastRunAt: jst(last).toISOString() }, jst(now));
+  check("夜7時50分はまだ動かさない", due("2026-12-25T19:50:00", "2026-12-25T15:16:00"), false);
+  check("夜8時12分に動かす", due("2026-12-25T20:12:00", "2026-12-25T15:16:00"), true);
+  check("夜8時42分は、もう済んでいるので動かさない", due("2026-12-25T20:42:00", "2026-12-25T20:14:00"), false);
+  check("夜中の2時は動かさない", due("2026-12-26T02:00:00", "2026-12-25T20:14:00"), false);
+  check("翌朝6時20分に動かす", due("2026-12-26T06:20:00", "2026-12-25T20:14:00"), true);
+  check("管理画面で時刻を増やしたら、その時刻にも動かす", eventDue({ updateHours: [6, 13, 20] }, { lastRunAt: jst("2026-12-25T06:20:00").toISOString() }, jst("2026-12-25T13:05:00")), true);
+}
 check(
   "管理画面から公開された直後（push）は、時刻に関係なく確認する",
   shouldRunNow([6, 20], jst("2026-09-07T09:30:00"), jst("2026-09-07T09:00:00").toISOString(), "push"),

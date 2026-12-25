@@ -1,4 +1,4 @@
-# 中古車トップの照合を、30分ごとに確実に起動する見張り役。
+# 中古車トップの照合を30分ごとに、フェアのページの更新を決めた時刻（管理画面で設定）に、確実に起動する見張り役。
 # GitHubの定期実行（schedule）は1日に数回しか動かないことがあるため、
 # 「30分待つ → 次の30分を予約 → 更新を起動」をくり返す。待っている間は計算機を使わない。
 # 30分の待ち時間は、GitHubの Settings → Environments → wait-30min の「Wait timer（待機タイマー）」で決めている。
@@ -12,6 +12,7 @@ on:
 
 permissions:
   actions: write
+  contents: read
 
 concurrency:
   group: ucar-top-timer    # 予備の起動が重なっても、くり返しは1本だけにする
@@ -51,12 +52,28 @@ jobs:
           echo "::error::次の30分を予約できませんでした（予備の起動でつなぎ直します）"
           exit 1
 
-      - name: 更新を起動（日本時間の8〜20時台だけ）
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          sparse-checkout: |
+            scripts
+            data
+
+      # フェアのページの更新時刻を過ぎていれば、先にそちらを動かす（終わると、中古車トップの更新も続けて動く）。
+      # それ以外の日本時間8〜20時台は、中古車トップだけを更新する
+      - name: 更新を起動
         run: |
+          start() { # ファイル名
+            for i in 1 2 3; do
+              if gh api -X POST "repos/$REPO/actions/workflows/$1/dispatches" -f ref=main -f "inputs[reason]=timer"; then echo "起動しました：$1"; return 0; fi
+              echo "起動できなかったため、やり直します（${i}回目）"; sleep 20
+            done
+            echo "::warning::起動できませんでした：$1（30分後にもう一度試します）"; return 1
+          }
+          if [ "$(node scripts/event-due.mjs)" = "yes" ]; then
+            echo "フェアのページの更新時刻を過ぎています"
+            if start update-gazoo.yml; then exit 0; fi
+          fi
           h=$(TZ=Asia/Tokyo date +%-H)
           if [ "$h" -lt 8 ] || [ "$h" -gt 20 ]; then echo "夜のあいだは更新しません（いま ${h}時台）"; exit 0; fi
-          for i in 1 2 3; do
-            if gh api -X POST "repos/$REPO/actions/workflows/update-ucar-top.yml/dispatches" -f ref=main -f "inputs[reason]=timer"; then echo "更新を起動しました"; exit 0; fi
-            echo "起動できなかったため、やり直します（${i}回目）"; sleep 20
-          done
-          echo "::warning::更新を起動できませんでした（30分後にもう一度試します）"
+          start update-ucar-top.yml || true

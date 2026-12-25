@@ -410,6 +410,15 @@ export function shouldRunNow(hours, now, lastRunAt, eventName) {
   return !Number.isFinite(last) || last < slot;
 }
 
+// 頼まれた確認が、もう済んでいるか。
+// 管理画面の「変更をサイトへ反映」では、保存（push）と「Gazooを今すぐ更新」の2つが続けて起動する。
+// 頼まれた時刻より後に始まった確認が終わっていれば、その確認は新しい内容を見ているので、読み直さない。
+export function alreadyDone(requestedAt, startedAt) {
+  const asked = Date.parse(String(requestedAt || ""));
+  const started = Date.parse(String(startedAt || ""));
+  return Number.isFinite(asked) && Number.isFinite(started) && started >= asked;
+}
+
 async function readUpdateHours() {
   try {
     const s = JSON.parse(await readFile(SETTINGS_FILE, "utf8"));
@@ -419,12 +428,12 @@ async function readUpdateHours() {
   }
 }
 
-// 最後に実行した時刻。これがあるおかげで、遅れて起動しても二重に動かない。
-async function readLastRunAt() {
+// 最後に実行した時刻（lastRunAt＝終わった時刻、startedAt＝始めた時刻）。これがあるおかげで、遅れて起動しても二重に動かない。
+async function readState() {
   try {
-    return JSON.parse(await readFile(STATE_FILE, "utf8")).lastRunAt || "";
+    return JSON.parse(await readFile(STATE_FILE, "utf8")) || {};
   } catch {
-    return "";
+    return {};
   }
 }
 
@@ -437,7 +446,11 @@ function jstText(ms) {
 export async function main() {
   const hours = await readUpdateHours();
   const now = new Date();
-  const lastRunAt = await readLastRunAt();
+  const { lastRunAt = "", startedAt = "" } = await readState();
+  if (alreadyDone(process.env.REQUESTED_AT, startedAt)) {
+    console.log(`同じ用件の確認が済んでいるので、読み直しません（頼まれた時刻：${jstText(Date.parse(process.env.REQUESTED_AT))} / 済んだ確認の開始：${jstText(Date.parse(startedAt))}）`);
+    return;
+  }
   if (!shouldRunNow(hours, now, lastRunAt, process.env.EVENT_NAME)) {
     console.log(
       `まだ次の更新時刻ではありません（日本時間 いま${jstText(now.getTime())} / ` +
@@ -536,7 +549,7 @@ export async function main() {
   // ただし一台もGazooを見に行けなかったとき（通信不良など）は記録しない。
   // 記録してしまうと、次の予定時刻まで丸ごと1回分を取りこぼすため。
   if (checked > 0 || failed === 0) {
-    await writeFile(STATE_FILE, JSON.stringify({ lastRunAt: new Date().toISOString() }, null, 2) + "\n");
+    await writeFile(STATE_FILE, JSON.stringify({ lastRunAt: new Date().toISOString(), startedAt: now.toISOString() }, null, 2) + "\n");
   } else {
     console.log(`::warning::Gazooに一度もつながらなかったため、次の起動でやり直します（失敗${failed}件）`);
   }
