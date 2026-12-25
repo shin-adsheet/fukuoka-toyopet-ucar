@@ -80,6 +80,20 @@ else if (embedVersion !== templateVersion) {
   console.log(`OK  埋め込み版数（EMBED_VERSION = ${embedVersion}）`);
 }
 
+// カード上の帯の「トヨタ認定中古車」は、認定中古車（cert が standard）の車にだけ付ける。
+// 認定でない車に付くと、認定車に見えてしまう
+const BAND = "<small>トヨタ認定中古車</small>";
+for (const [file, source, rule] of [
+  [ADMIN, admin, `c.cert==='standard'?'${BAND}':''`],
+  [LOADER, loader, `car.cert === "standard" ? "${BAND}" : ""`],
+]) {
+  if (source.split(BAND).length - 1 !== 1 || !source.includes(rule)) {
+    errors.push(`${file} の帯で、認定中古車でない車にも「トヨタ認定中古車」が付くおそれがあります`);
+  } else {
+    console.log(`OK  帯の「トヨタ認定中古車」は認定中古車だけ（${file}）`);
+  }
+}
+
 // 読み込み役（ucar-cards.js）が本体を正しく指しているか
 if (boot.indexOf('"ucar-cards.core.js?t="') < 0) {
   errors.push(`${BOOT} が ${LOADER} を読み込んでいません`);

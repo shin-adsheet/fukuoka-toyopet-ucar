@@ -196,7 +196,7 @@
     var phoneButton = phone ? '<a class="utc-btn utc-phone-btn" href="tel:' + esc(phone.replace(/[^0-9+]/g, "")) + '" aria-label="' + esc((car.store || "") + "へ電話で確認する") + '">' + PHONE_ICON + "確認する</a>" : "";
     var bb = bubbleOf(car), fit = bubbleFit(bb, car.store);
     return '<div class="utc-card' + (car.soldout ? " soldout" : "") + (bb ? " has-bubble" : "") + '" data-uid="' + esc(car.uid || "") + '"><div class="utc-card-main">'
-      + '<div class="utc-head"' + (bb ? ' style="padding-right:' + fit.shift + 'cqw"' : "") + '><span class="utc-store"><small>トヨタ認定中古車</small>' + esc(car.store || "") + '</span><span class="utc-id">' + esc(car.id || "") + "</span></div>"
+      + '<div class="utc-head"' + (bb ? ' style="padding-right:' + fit.shift + 'cqw"' : "") + '>' + storeTag(car) + '<span class="utc-id">' + esc(car.id || "") + "</span></div>"
       + '<div class="utc-inner"><div class="utc-body"><div class="utc-photo"><div class="ph">' + image + "</div>" + certTag(car) + (car.stock ? '<span class="utc-stock">' + esc(car.stock) + "</span>" : "") + "</div>"
       + '<div class="utc-info"><ul class="utc-badges">' + badges + "</ul>" + priceBlock + "</div></div>"
       + '<h3 class="utc-name">' + esc(car.name || "") + '</h3><p class="utc-specs">' + specText + '</p><div class="utc-btns">' + detailButton + phoneButton + "</div></div></div>" + sold + bubbleTag(bb, fit, base) + "</div>";
@@ -215,6 +215,12 @@
   // 管理画面で「非公開」にしたクルマはサイトに出さない
   function published(cars) {
     return cars.filter(function (car) { return car && car.hidden !== true; });
+  }
+
+  // 帯の左側。「トヨタ認定中古車 ○○店」は正式な店名だが、認定でない車に付けると認定車に見えてしまうため、
+  // 認定中古車にだけ付ける（認定中古車ライトは別の商品なので、店名だけにする）。管理画面 index.html と同じ
+  function storeTag(car) {
+    return '<span class="utc-store">' + (car.cert === "standard" ? "<small>トヨタ認定中古車</small>" : "") + esc(car.store || "") + "</span>";
   }
 
   var CERT_LABEL = { standard: "認定中古車", light: "認定中古車ライト" };
@@ -342,7 +348,7 @@
   }
 
   // どの版が動いているか確認できるようにする（ブラウザのコンソールで確認可能）
-  window.FukuokaToyopetUcarVersion = "20261130-3";
+  window.FukuokaToyopetUcarVersion = "20261225-1";
 
   window.FukuokaToyopetUcarRenderAll = function () {
     addStyle();
