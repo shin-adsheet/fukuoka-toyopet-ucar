@@ -259,7 +259,22 @@ function getBootstrap(auth) {
     updatedBy: draft.updatedBy,
     syncState: syncState,
     staffImages: listStaffImages_(),
+    published: published ? publishedView_(published) : null,
     data: draft.data,
+  };
+}
+
+// いまサイトに出ている内容。画面で「何が変わるか」を出すために渡す（記録用の項目は省く）
+function publishedView_(published) {
+  const skip = { gazooImageUrl: 1, lastGazooCheck: 1, gazooStatus: 1, syncPending: 1, syncPendingAt: 1, soldoutAt: 1, listedAt: 1 };
+  const m = normalizeModel_(published);
+  return {
+    pages: m.pages,
+    cars: m.cars.map(function (c) {
+      const out = {};
+      Object.keys(c).forEach(function (k) { if (!skip[k]) out[k] = c[k]; });
+      return out;
+    }),
   };
 }
 
@@ -318,10 +333,11 @@ function adoptPublishedPages(auth) {
   const editor = requireEditor_(auth);
   const draft = readDraft_();
   const published = normalizeModel_(readPublished_());
-  if (!draft) return writeDraft_(published, editor, null, true, pagesHash_(published));
+  const withPublished = function (r) { r.published = publishedView_(published); return r; };
+  if (!draft) return withPublished(writeDraft_(published, editor, null, true, pagesHash_(published)));
   const adopted = syncWithPublished_({ data: draft.data, baseHash: pagesHash_(draft.data) }, published);
   validateModel_(adopted.data);
-  return writeDraft_(adopted.data, editor, null, true, adopted.baseHash);
+  return withPublished(writeDraft_(adopted.data, editor, null, true, adopted.baseHash));
 }
 
 function pullPublished(auth) {

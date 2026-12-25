@@ -180,73 +180,187 @@
 .pending-note.show{display:block}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap">
+<style>
+/* ===== 使いやすさの調整（v30） ===== */
+[hidden]{display:none!important}
+.wrap{max-width:1480px}.sync-banner{max-width:1444px}
+.editrow{grid-template-columns:400px minmax(0,1fr)}
+button:focus-visible,summary:focus-visible,.car-row:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* 上の帯 */
+.title{font-weight:700;font-size:16px}
+.sync{border:0;font-weight:700;cursor:default}.sync.err{cursor:pointer}
+.view-tab,.seg,.shape-chip,.pill-btn{font-weight:700}
+.pub-count{display:inline-block;margin-left:8px;padding:0 8px;border-radius:6px;background:rgba(255,255,255,.22);font-size:12px;font-variant-numeric:tabular-nums}
+.top-actions .btn{display:inline-flex;align-items:center;gap:6px}
+.top-more-menu{width:272px;padding:6px;gap:0}
+.menu-item{border:0;background:none;text-align:left;padding:10px 12px;border-radius:8px;font-weight:600;color:var(--ink);min-height:40px}.menu-item:hover{background:#f4f6f8}
+.tool-ver{margin-top:4px;padding:8px 12px 4px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.tool-ver b{display:block;color:var(--orange);font-weight:700}
+/* 左：ページと一覧 */
+.pagebox{background:none;border-radius:0;padding:0;margin:0 0 16px}
+.pagebox>label{font-size:12px;font-weight:700}.pagebox select{font-weight:700;border-radius:8px}
+.page-settings{margin-top:8px;border:1px solid var(--line);border-radius:8px}
+.page-settings summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;font-size:12px;font-weight:700;color:#52575d;cursor:pointer;list-style:none}
+.page-settings summary::-webkit-details-marker,.auto-fields summary::-webkit-details-marker{display:none}
+.page-settings summary>span:first-child::before,.auto-fields summary .block-title::before{content:'';display:inline-block;width:6px;height:6px;margin-right:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-1px) rotate(-45deg);transition:transform .14s}
+.page-settings[open] summary>span:first-child::before,.auto-fields[open] summary .block-title::before{transform:translateY(-2px) rotate(45deg)}
+.settings-now{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--muted)}.dots{display:flex;gap:4px}.dots i{width:14px;height:14px;border-radius:4px;display:block}
+.settings-body{padding:4px 12px 12px;border-top:1px solid var(--line);display:grid;gap:8px;justify-items:start}
+.settings-body .theme-row,.settings-body .alt-row{margin:4px 0 0}.settings-body .page-actions{width:100%;margin-top:4px}
+#themeAltCustom{width:30px;height:26px;padding:0;border:1px solid var(--line);border-radius:6px;background:none}
+.list-head{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.list-head h2{margin:0;font-size:14px;color:var(--ink)}.list-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.list-tools{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin-bottom:8px}.list-tools .btn{padding:8px 4px;font-size:13px}
+.list-search{width:100%;min-height:36px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px;background:#fff}
+.list-filter{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;color:#52575d;min-height:30px}.chip span{color:var(--muted);font-variant-numeric:tabular-nums}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}.chip.on span{color:#d3d6da}
+.bulk-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;margin-bottom:8px;background:var(--bg);border-radius:8px;font-size:12px}.bulk-bar span{flex:1 1 130px}.bulk-bar .btn{min-height:32px;padding:4px 10px;font-size:12px}
+.car-row{display:grid;grid-template-columns:14px 56px minmax(0,1fr) auto 24px;gap:8px;padding:6px 8px;margin-bottom:4px}
+.car-row .thumb{width:56px;height:42px}
+.car-line{display:flex;align-items:center;gap:6px;min-width:0}.car-name{font-weight:700;min-width:0;line-height:1.4}
+.car-sub{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;line-height:1.4}.car-id{flex:none;font-variant-numeric:tabular-nums}.car-store{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-stock{margin-left:auto;flex:none}.row-stock input{width:46px}
+.row-switch{display:grid;gap:3px}.row-switch .pill-btn{border-radius:6px;min-width:46px;padding:1px 6px;font-size:11px}
+.row-del{width:24px;border-color:transparent;background:none}
+.tag{flex:none;font-size:11px;font-weight:700;line-height:1.5;padding:0 6px;border-radius:4px}.tag.sold{background:#fde9e9;color:var(--red)}.tag.warn{background:#fff0e0;color:var(--orange)}.tag.wait{background:var(--blue2);color:var(--blue)}
+.list-tip{margin-top:8px}
+/* 右：編集とカードを並べる */
+.editor-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}.editor-title{flex:1;min-width:0}
+.editor-title h2{margin:0;font-size:18px;line-height:1.4;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.editor-title p{margin:0;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.editor-nav{display:flex;gap:4px}.back-btn{display:none}
+.editor-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:24px;align-items:start}
+.editor-form{grid-column:1;grid-row:1;min-width:0;display:grid;gap:16px}
+.editor-preview{grid-column:2;grid-row:1;position:sticky;top:calc(var(--top-h,64px) + 12px)}
+.preview-title{margin:0 0 8px;font-weight:700}.preview-stage{padding:44px 20px 20px;border-radius:12px}
+.card-issues{margin-top:12px;font-size:13px}.card-issues:empty{display:none}.card-issues p{margin:0 0 4px;font-weight:700;color:var(--orange)}.card-issues ul{margin:0;padding-left:20px;color:#52575d}.card-issues .btn{margin-top:4px}
+.ed-block{padding:0 0 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.block-title{font-size:13px;font-weight:700;margin-bottom:8px}
+.ed-block.modebox{display:grid;gap:12px}.switch-label{font-weight:700;min-width:72px}
+.field label{font-size:12px;font-weight:700}.hint{font-size:12px}.gazoo-state:empty,.hint:empty{display:none}
+.bubble-more{margin-top:12px}.bubble-more .text-row{margin-top:0}.text-row select,.text-row input{min-height:40px;border:1px solid var(--line);border-radius:7px;padding:8px 9px;background:#fff;font-weight:600}.text-row select{min-width:200px}.text-row input:focus,.text-row select:focus{outline:2px solid #a8ccfa;border-color:var(--blue)}.face-row .face-del{display:none}.face-row.editing .face-del{display:flex;width:22px;height:22px}.face-row.editing .face-pick{opacity:.75}.face-row .btn{min-height:36px;padding:6px 10px;font-size:13px}
+.link-btn{border:0;background:none;color:var(--blue);font-weight:600;font-size:13px;padding:8px 0 0;text-align:left}.link-btn:hover{text-decoration:underline}
+.auto-fields summary{display:flex;align-items:baseline;gap:12px;cursor:pointer;list-style:none}.auto-fields summary .block-title{margin:0}.auto-fields-now{font-size:12px;color:var(--muted)}
+.auto-fields[open] summary{margin-bottom:12px}
+.auto-lock-note{background:var(--bg);color:#52575d;font-weight:500;font-size:12px;margin:0 0 12px;line-height:1.7}
+.photo-tools{display:grid;gap:8px;justify-items:start}.photo-btns{display:flex;gap:8px}
+.rowtools{margin-top:0;gap:8px}
+.page-preview-grid .utc-card{cursor:pointer}
+.cms-box{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.cms-box summary{cursor:pointer;font-size:13px;font-weight:700}.cms-box .cms-code-box{margin-top:12px;padding-top:0;border-top:0}.cms-code{min-height:88px}
+/* お知らせと確認 */
+.toast{display:flex;align-items:center;gap:16px;max-width:min(560px,calc(100vw - 24px));padding:10px 16px;line-height:1.6}.toast.show{pointer-events:auto}
+.toast-act{border:0;background:none;color:#9cc7ff;font-weight:700;padding:4px 0;flex:none}
+.ui-dialog{z-index:95}.ui-dialog .modal{width:min(520px,100%)}.modal h3{font-size:17px}
+.ui-body{font-size:14px;line-height:1.8}.ui-body p{font-size:14px;color:#3d4247;margin:0 0 8px}
+.ui-field{display:block;margin-top:8px;font-size:12px;font-weight:700}.ui-field input{display:block;width:100%;min-height:42px;margin-top:4px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:15px}
+.ui-check{border:0;padding:8px 0;border-radius:0;font-size:13px}
+.modal-actions{flex-wrap:wrap;gap:8px;margin-top:16px}.btn.danger-fill{background:var(--red);border-color:var(--red)}
+.diff{list-style:none;margin:8px 0;padding:0;border:1px solid var(--line);border-radius:8px;max-height:38vh;overflow:auto}.diff li{padding:8px 12px;border-bottom:1px solid var(--line)}.diff li:last-child{border-bottom:0}.diff b{display:block;font-size:13px}.diff span{display:block;font-size:13px;color:#52575d;line-height:1.7}
+.care{background:#fff7ec;border-radius:8px;padding:8px 12px;font-size:13px}.care ul{margin:4px 0 0;padding-left:20px;line-height:1.7}
+/* 入れ替え */
+.swap-modal{width:min(760px,100%)}.swap-text{width:100%;min-height:112px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;line-height:1.8;resize:vertical}
+.swap-rows{display:grid;gap:4px;margin:12px 0 0;max-height:38vh;overflow:auto}
+.swap-row{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1.9fr);gap:8px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:8px}
+.swap-row b,.swap-row small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.swap-row b{font-size:13px}.swap-row small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.swap-arrow{color:var(--muted);text-align:center}.swap-new{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:8px;align-items:center}.swap-new.msg{display:block;font-size:13px;color:#52575d;line-height:1.6}.swap-row.ng .swap-new.msg{color:var(--red)}.swap-row.todo .swap-new.msg{color:var(--orange)}
+.swap-keep{border:0;padding:12px 0 0;font-size:13px}
+/* インスタ画像 */
+.ig-pickrow{display:flex;gap:4px}.ig-pickrow select{flex:1;min-width:0}.ig-form.working{opacity:.55;pointer-events:none}
+@media(max-width:1180px){.editor-grid{grid-template-columns:minmax(0,1fr)}.editor-form,.editor-preview{grid-column:1;grid-row:auto}.editor-preview{position:static;max-width:420px}}
+@media(max-width:1100px) and (min-width:901px){.editrow{grid-template-columns:348px minmax(0,1fr)}}
+@media(max-width:900px){
+  .editor-preview{max-width:none}body{padding-bottom:72px}.editrow{grid-template-columns:minmax(0,1fr);gap:12px}.wrap{margin-top:10px}
+  .top{gap:8px;padding:8px 12px}.title small{display:none}.title{font-size:15px}.view-tabs{margin-left:auto;margin-right:0}.view-tab{padding:6px 12px}.sync{width:100%;text-align:left;border-radius:6px;padding:4px 8px}
+  .top-actions{position:fixed;left:0;right:0;bottom:0;z-index:31;width:auto;margin:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:44px 44px 1fr auto;gap:8px}
+  .top-actions .btn{min-height:44px;justify-content:center}.undo-btn span{display:none}.top-more-menu{top:auto;bottom:52px}.menu-item{min-height:44px}
+  .toast{bottom:84px}.back-btn{display:inline-flex;align-items:center;gap:4px}.editor-title h2{font-size:16px}.editor-nav .btn{padding:8px}
+  .row-stock input{height:30px;font-size:16px}.row-switch .pill-btn{min-height:26px}.row-del{height:44px}.drag{display:none}.car-row{grid-template-columns:56px minmax(0,1fr) auto 28px}
+  .list-tools .btn,.chip{min-height:40px}.field input,.field select,.list-search,.ui-field input,.swap-text{font-size:16px}.formgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.field.wide{grid-column:1/-1}
+  .list-tip{display:none}.swap-row{grid-template-columns:minmax(0,1fr)}.swap-arrow{display:none}.modal-bg{padding:12px}.modal{max-height:92vh}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 <header class="top">
-  <div class="title">中古車カード管理<small>入力は自動保存。最後に「変更をサイトへ反映」だけ押してください。</small></div>
+  <div class="title">中古車カード管理<small>入力は自動で保存されます</small></div>
   <nav class="view-tabs"><button class="view-tab on" id="viewEdit" type="button">編集</button><button class="view-tab" id="viewAnalytics" type="button">分析</button></nav>
-  <span class="sync busy" id="syncState">読み込み中…</span>
+  <button class="sync busy" id="syncState" type="button" role="status">読み込み中…</button>
   <div class="top-actions">
-    <button class="btn primary" id="btnPublish">変更をサイトへ反映</button>
-    <details class="top-more" id="topMore"><summary class="btn">その他 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></summary><div class="top-more-menu"><button class="btn" id="btnInsta">インスタ画像を作る</button><button class="btn" id="btnJumpAnalytics">分析を見る</button><button class="btn" id="btnPull">公開中の内容を読み直す</button><button class="btn" id="btnGazoo">Gazoo更新だけ実行</button><button class="btn" id="btnLogout">ログアウト</button></div></details>
+    <button class="btn undo-btn" id="btnUndo" type="button" title="元に戻す（Ctrl+Z）" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg><span>元に戻す</span></button>
+    <button class="btn redo-btn" id="btnRedo" type="button" title="やり直す（Ctrl+Y）" aria-label="やり直す" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.4 10.6C16.55 8.99 14.15 8 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16c1.05-3.19 4.05-5.5 7.6-5.5 1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z"/></svg></button>
+    <button class="btn primary" id="btnPublish" type="button"><span id="publishLabel">変更をサイトへ反映</span><span class="pub-count" id="pubCount" hidden></span></button>
+    <details class="top-more" id="topMore"><summary class="btn">その他 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></summary><div class="top-more-menu">
+      <button class="menu-item" id="btnInsta" type="button">インスタ画像を作る</button>
+      <button class="menu-item" id="btnGazoo" type="button">Gazooの情報を今すぐ更新</button>
+      <button class="menu-item" id="btnHours" type="button">自動更新の時刻を変える</button>
+      <button class="menu-item" id="btnPull" type="button">下書きを捨てて、サイトの内容に戻す</button>
+      <button class="menu-item" id="btnLogout" type="button">ログアウト</button>
+      <div class="tool-ver" id="toolVer"></div>
+    </div></details>
   </div>
 </header>
 
-<div class="sync-banner" id="syncBanner" hidden><b>サイト側の掲載ページが、ほかの場所で更新されています。</b><span>この下書きのまま反映すると、その変更が消えてしまうため反映できません。下のボタンでサイトの掲載ページを取り込んでください（クルマごとの編集内容は残ります）。</span><button class="btn primary" type="button" id="btnSyncPull">サイトの掲載ページを取り込む</button></div>
+<div class="sync-banner" id="syncBanner" hidden><b>サイト側の掲載ページが、ほかの場所で更新されています</b><span>この下書きのまま反映すると、その変更が消えてしまうため反映できません。下のボタンでサイトの掲載ページを取り込んでください（クルマごとの編集内容は残ります）。</span><button class="btn primary" type="button" id="btnSyncPull">サイトの掲載ページを取り込む</button></div>
 <main class="wrap">
   <div class="editrow">
-  <section class="panel">
+  <section class="panel list-panel" id="listPanel">
     <div class="pagebox">
-      <label for="pageSelect">いま編集する掲載ページ</label>
+      <label for="pageSelect">編集する掲載ページ</label>
       <select id="pageSelect"></select>
-      <div class="pageid">CMS用ページID：<code id="pageId">main</code></div>
-      <div class="theme-row">
-        <span class="theme-label">このページのカードの色</span>
-        <div class="swatches" id="themeSwatches"></div>
-        <input type="color" id="themeCustom" value="#e60012" title="好きな色を選ぶ">
-      </div>
-      <label class="check" style="margin:2px 0 4px"><input type="checkbox" id="themeAltOn">2色で交互にする</label>
-      <div class="alt-row" id="themeAltRow" hidden>
-        <span class="theme-label">2色目</span>
-        <div class="swatches" id="themeAltSwatches"></div>
-        <input type="color" id="themeAltCustom" value="#1462b4" title="好きな色を選ぶ">
-      </div>
-      <label class="check" style="margin:2px 0 4px"><input type="checkbox" id="photoBoostOn">写真を明るく自動補正</label>
-      <p class="tip" style="margin:0 0 6px">暗い写真だけを自動で明るくします（このページだけ）。明るい写真はそのままです。</p>
-      <div class="page-actions">
-        <button class="btn" id="btnPageAdd">＋ ページ追加</button>
-        <button class="btn" id="btnPageDuplicate">ページ複製</button>
-        <button class="btn" id="btnPageRename">名前変更</button>
-        <button class="btn danger" id="btnPageDelete">ページ削除</button>
-        
-      </div>
-      <p class="tip">車をドラッグすると、このページの並び順が変わります。</p>
+      <details class="page-settings" id="pageSettings">
+        <summary><span>このページの設定</span><span class="settings-now" id="pageSettingsNow"></span></summary>
+        <div class="settings-body">
+          <div class="theme-row">
+            <span class="theme-label">カードの色</span>
+            <div class="swatches" id="themeSwatches"></div>
+            <input type="color" id="themeCustom" value="#e60012" title="好きな色を選ぶ">
+          </div>
+          <label class="check"><input type="checkbox" id="themeAltOn">2色で交互にする</label>
+          <div class="alt-row" id="themeAltRow" hidden>
+            <span class="theme-label">2色目</span>
+            <div class="swatches" id="themeAltSwatches"></div>
+            <input type="color" id="themeAltCustom" value="#1462b4" title="好きな色を選ぶ">
+          </div>
+          <label class="check" title="暗い写真だけを自動で明るくします。明るい写真はそのままです"><input type="checkbox" id="photoBoostOn">暗い写真を自動で明るくする</label>
+          <div class="page-actions">
+            <button class="btn" id="btnPageRename" type="button">名前を変える</button>
+            <button class="btn" id="btnPageDuplicate" type="button">複製</button>
+            <button class="btn" id="btnPageAdd" type="button">新しいページ</button>
+            <button class="btn danger" id="btnPageDelete" type="button">ページを削除</button>
+          </div>
+          <div class="pageid">CMS用ページID <code id="pageId">main</code></div>
+        </div>
+      </details>
     </div>
-    <h2>このページのクルマ（<span id="carCount">0</span>台）</h2>
-    <div id="carList"></div>
-    <button class="btn full" id="btnAdd">＋ 新しいクルマを追加</button>
-    <div class="importbox">
-      <b>Excelからまとめて登録</b>
-      <p>支給されたExcelを選ぶだけで、URLと車台番号を読み取り、価格・写真などはGazooから自動で取り込みます。</p><p class="dropzone-hint">画面のどこにでもExcelをドラッグ＆ドロップできます。</p>
-      <button class="btn primary full" id="btnExcel">Excelファイルを選ぶ</button>
+    <div class="list-head"><h2>このページのクルマ</h2><span class="list-count"><span id="carCount">0</span>台</span></div>
+    <div class="list-tools">
+      <button class="btn" id="btnAdd" type="button">追加</button>
+      <button class="btn" id="btnSwap" type="button">入れ替え</button>
+      <button class="btn" id="btnExcel" type="button">Excelで登録</button>
       <input type="file" id="fileExcel" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
     </div>
-    <div class="importbox" style="margin-top:12px">
-      <b>Gazoo自動更新の時刻</b>
-      <p>選んだ時刻（日本時間）に、Gazooを見に行って価格・写真・売約を更新します。</p>
-      <div class="hours" id="hoursPick"></div>
-      <button class="btn full" id="btnSaveHours" style="margin-top:8px">この時刻に設定する</button>
-    </div>
+    <input class="list-search" id="listSearch" type="search" placeholder="車名・番号・店舗で探す" aria-label="車名・番号・店舗で探す" autocomplete="off" hidden>
+    <div class="list-filter" id="listFilter" hidden></div>
+    <div class="bulk-bar" id="bulkBar" hidden></div>
+    <div id="carList"></div>
+    <p class="tip list-tip">行をドラッグすると並び順が変わります。Excelは画面のどこに落としても読み込めます。</p>
   </section>
 
-  <section class="panel">
-    <div id="editorEmpty" class="empty">左の一覧からクルマを選んでください。</div>
+  <section class="panel edit-panel" id="editPanel">
+    <div id="editorEmpty" class="empty">左の一覧からクルマを選んでください</div>
     <div id="editor" style="display:none">
-      <h2>クルマの情報</h2>
-      <div class="formgrid">
-        <div class="field wide modebox">
-          <label>公開設定とGazoo更新</label>
-          <div class="switch-rows">
+      <div class="editor-head">
+        <button class="btn back-btn" id="btnBackList" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg> 一覧</button>
+        <div class="editor-title"><h2 id="editorName"></h2><p id="editorSub"></p></div>
+        <div class="editor-nav"><button class="btn" id="btnPrevCar" type="button">前の車</button><button class="btn" id="btnNextCar" type="button">次の車</button></div>
+      </div>
+      <div class="editor-grid">
+        <aside class="editor-preview">
+          <div class="preview-title">サイトでの見え方</div>
+          <div class="preview-stage"><div id="preview"></div></div>
+          <div class="card-issues" id="cardIssues"></div>
+        </aside>
+        <div class="editor-form">
+          <div class="ed-block modebox">
             <div class="switch-row">
               <span class="switch-label">サイト表示</span>
               <div class="segmented" id="segPublish">
@@ -261,41 +375,50 @@
                 <button class="seg" type="button" data-v="on">ON（自動）</button>
                 <button class="seg" type="button" data-v="off">OFF（手動）</button>
               </div>
-              <label class="check"><input type="checkbox" id="fAutoImage">画像もGazooから自動更新</label>
+              <span class="switch-hint" id="autoHint"></span>
             </div>
+            <div class="pending-note" id="pendingNote"><b>掲載開始待ちです</b> いまはExcelから取り込んだ内容を表示しています。Gazooの掲載が始まると、自動更新へ切り替わって価格・写真・装備が最新になります。</div>
           </div>
-          <div class="hint">公開：サイトのカードに表示します。非公開にすると、このページの一覧には残したままサイトからだけ消えます。<br>自動更新ON：URLを入れると情報を取得し、以後はGazooの価格・写真・売約を定期的に反映します。OFF：この画面で入力した内容をそのまま保ちます。</div>
-          <div class="auto-lock-note" id="autoLockNote"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm3 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg> 自動更新される項目は編集できません。変更する場合は自動更新をOFFにしてください。</div>
-          <div class="pending-note" id="pendingNote"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg> <b>掲載開始待ちです。</b>いまはExcelから取り込んだ内容を表示しています。Gazooの掲載が始まると、自動更新へ切り替わって価格・写真・装備が最新になります。</div>
-        </div>
-        <div class="field"><label for="fStore">店舗</label><select id="fStore"></select></div>
-        <div class="field"><label for="fName">車名・グレード</label><input id="fName" type="text"></div>
-        <div class="field wide"><label for="fGazoo">Gazoo詳細URL</label><input id="fGazoo" type="url" placeholder="https://gazoo.com/DealerU-Car/detail?Id=..."><div class="gazoo-state" id="gazooState">自動更新では、URLを貼ると車両情報を自動入力します。</div></div>
-        <div class="field"><label for="fId">掲載番号</label><input id="fId" type="text"></div>
-        <div class="field"><label for="fStock">車台番号（下3桁）</label><input id="fStock" type="text" inputmode="numeric" maxlength="12"><div class="hint">Gazooには載っていないため手入力です。左の一覧からも入力できます。</div></div><div class="field"><label for="fCert">認定区分</label><select id="fCert"><option value="">なし</option><option value="standard">認定中古車</option><option value="light">認定中古車ライト</option></select><div class="hint">写真の左上に出るラベルです。自動更新ONのときはGazooから自動で入ります。</div></div>
-        <div class="field"><label for="fTotal">支払総額（万円）</label><input id="fTotal" type="number" step="0.1"></div>
-        <div class="field"><label for="fVehicle">車両価格（万円）</label><input id="fVehicle" type="number" step="0.1"><div class="hint">諸費用：<b id="fee">−</b></div></div>
-        <div class="field wide"><label>写真</label><div class="photo-row"><div class="photo-preview" id="photoPreview">写真なし</div><button class="btn" id="btnPhoto">写真を選ぶ</button><button class="btn danger" id="btnPhotoDelete">写真を消す</button><input type="file" id="filePhoto" accept="image/*" hidden></div><div class="hint">手動写真を維持したい場合は「画像もGazooから自動更新」をオフにしてください。</div></div>
-        <div class="field wide"><label>オプション表示（位置は固定）</label><div class="checks" id="badges"></div></div>
-        <div class="field"><label for="fYear">年式</label><input id="fYear" type="text"></div>
-        <div class="field"><label for="fKm">走行距離</label><input id="fKm" type="text"></div>
-        <div class="field"><label for="fShaken">車検</label><input id="fShaken" type="text"></div>
-        <div class="field"><label for="fFuel">燃料・エンジン</label><input id="fFuel" type="text"></div>
-        <div class="field"><label for="fMission">ミッション</label><input id="fMission" type="text"></div>
-        <div class="field"><label for="fColor">色</label><input id="fColor" type="text"></div>
-        <div class="field wide"><label class="toggle"><input type="checkbox" id="fSold"><span><b>売約済みにする</b><br><small>オンにすると指定の「売約済」画像を重ね、ボタンを無効にします。</small></span></label></div>
-        <div class="field wide bubble-box"><label>吹き出し（カード右上）</label>
-          <div class="shape-row" id="bubbleShapes"></div>
-          <div class="text-row"><select id="bubblePreset"></select><input id="bubbleCustom" type="text" maxlength="12" placeholder="文言を自由に入力（12文字まで）"></div>
-          <div class="face-row" id="bubbleFaces"></div>
-          <div class="shape-row face-size-row" id="bubbleFaceSize"></div>
-          <input type="file" id="fileFace" accept="image/png,image/jpeg,image/webp" hidden>
-          <div class="hint">スタッフの似顔絵は一度登録すれば、ほかのクルマでも選べます。背景が透明なPNGがおすすめです。吹き出しを付けると、右上の掲載番号はその分だけ左へずれます。</div>
+          <div class="ed-block formgrid">
+            <div class="field"><label for="fStock">車台番号（下3桁）</label><input id="fStock" type="text" inputmode="numeric" maxlength="12" placeholder="未入力"><div class="hint">Gazooに載っていないため手で入れます</div></div>
+            <div class="field"><label for="fGazoo">GazooのURL</label><input id="fGazoo" type="url" placeholder="https://gazoo.com/DealerU-Car/detail?Id=…"><div class="gazoo-state" id="gazooState"></div></div>
+          </div>
+          <div class="ed-block bubble-box"><div class="block-title">吹き出し</div>
+            <div class="shape-row" id="bubbleShapes"></div>
+            <div class="bubble-more" id="bubbleMore">
+              <div class="text-row"><select id="bubblePreset" aria-label="吹き出しの文言"></select><input id="bubbleCustom" type="text" maxlength="12" placeholder="12文字まで" aria-label="自由に入力する文言"></div>
+              <div class="face-row" id="bubbleFaces"></div>
+              <div class="shape-row face-size-row" id="bubbleFaceSize"></div>
+              <button class="link-btn" id="btnBubbleAll" type="button">この形と文言を、このページの全部の車に付ける</button>
+            </div>
+            <input type="file" id="fileFace" accept="image/png,image/jpeg,image/webp" hidden>
+          </div>
+          <details class="ed-block auto-fields" id="autoFields">
+            <summary><span class="block-title" id="autoFieldsTitle">Gazooから自動で入る項目</span><span class="auto-fields-now" id="autoFieldsNow"></span></summary>
+            <p class="auto-lock-note" id="autoLockNote">ここはGazooの内容で自動的に上書きされるため、変更できません。自分で直したいときは、上の「自動更新」をOFFにしてください。</p>
+            <div class="formgrid">
+              <div class="field"><label for="fStore">店舗</label><select id="fStore"></select></div>
+              <div class="field"><label for="fName">車名・グレード</label><input id="fName" type="text"></div>
+              <div class="field"><label for="fTotal">支払総額（万円）</label><input id="fTotal" type="number" step="0.1"></div>
+              <div class="field"><label for="fVehicle">車両価格（万円）</label><input id="fVehicle" type="number" step="0.1"><div class="hint">諸費用 <b id="fee">−</b></div></div>
+              <div class="field"><label for="fId">掲載番号</label><input id="fId" type="text"></div>
+              <div class="field"><label for="fCert">認定区分</label><select id="fCert"><option value="">なし</option><option value="standard">認定中古車</option><option value="light">認定中古車ライト</option></select></div>
+              <div class="field"><label for="fYear">年式</label><input id="fYear" type="text"></div>
+              <div class="field"><label for="fKm">走行距離</label><input id="fKm" type="text"></div>
+              <div class="field"><label for="fShaken">車検</label><input id="fShaken" type="text"></div>
+              <div class="field"><label for="fFuel">燃料・エンジン</label><input id="fFuel" type="text"></div>
+              <div class="field"><label for="fMission">ミッション</label><input id="fMission" type="text"></div>
+              <div class="field"><label for="fColor">色</label><input id="fColor" type="text"></div>
+              <div class="field wide"><label>オプション表示</label><div class="checks" id="badges"></div></div>
+              <div class="field wide"><label class="toggle"><input type="checkbox" id="fSold"><span>売約済みにする<br><small>「売約済」の印を重ねて、ボタンを押せなくします</small></span></label></div>
+            </div>
+          </details>
+          <div class="ed-block"><div class="block-title">写真</div>
+            <div class="photo-row"><div class="photo-preview" id="photoPreview">写真なし</div><div class="photo-tools"><label class="check"><input type="checkbox" id="fAutoImage">写真もGazooから自動で更新</label><div class="photo-btns"><button class="btn" id="btnPhoto" type="button">写真を選ぶ</button><button class="btn danger" id="btnPhotoDelete" type="button">写真を消す</button></div><input type="file" id="filePhoto" accept="image/*" hidden><div class="hint" id="photoHint"></div></div></div>
+          </div>
+          <div class="rowtools"><button class="btn" id="btnSwapCar" type="button">別の車に入れ替える</button><button class="btn" id="btnInstaCar" type="button">インスタ画像</button><button class="btn" id="btnUp" type="button">1つ上へ</button><button class="btn" id="btnDown" type="button">1つ下へ</button><button class="btn" id="btnDuplicate" type="button">複製</button><button class="btn danger" id="btnDelete" type="button">削除</button></div>
         </div>
       </div>
-      <div class="rowtools"><button class="btn" id="btnUp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg> 1つ上へ</button><button class="btn" id="btnDown"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8 8-8z"/></svg> 1つ下へ</button><button class="btn" id="btnInstaCar">インスタ画像</button><button class="btn" id="btnDuplicate">このクルマを複製</button><button class="btn danger" id="btnDelete">このクルマを削除</button></div>
-      <div class="preview-title">カードプレビュー（縦横比 780 : 714 固定）</div>
-      <div class="preview-stage"><div id="preview"></div></div>
     </div>
   </section>
   </div>
@@ -322,26 +445,42 @@
   </section>
 
   <section class="panel full-preview-panel">
-    <div class="full-preview-head"><div><h2>この掲載ページの完成プレビュー</h2><p>現在選んでいるページの全カードを、実際の並び順で確認できます。</p></div><div class="device-tabs"><button class="device-tab active" id="previewPc" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg> PC</button><button class="device-tab" id="previewSp" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 1.01 7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg> スマホ</button></div></div>
+    <div class="full-preview-head"><div><h2>このページの完成プレビュー</h2><p>実際の並び順で表示しています。カードを押すと、その車の編集に移ります。</p></div><div class="device-tabs"><button class="device-tab active" id="previewPc" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg> PC</button><button class="device-tab" id="previewSp" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 1.01 7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg> スマホ</button></div></div>
     <div class="page-preview-shell pc" id="pagePreviewShell"><div class="page-preview-frame"><div class="page-preview-grid" id="pagePreview"></div></div></div>
     <p class="page-preview-note" id="pagePreviewNote"></p>
-    <div class="cms-code-box"><div class="cms-code-head"><div><h2>このページをCMSへ貼るコード</h2><p>下のコードをコピーして、現在の画像カード部分と置き換えてください。2回目以降は貼り直し不要です。</p></div><button class="btn primary" id="btnCopyCms" type="button">コードをコピー</button></div><textarea class="cms-code" id="cmsCode" readonly spellcheck="false"></textarea></div>
+    <details class="cms-box"><summary>このページをCMSに貼るコード（最初の1回だけ必要です）</summary><div class="cms-code-box"><div class="cms-code-head"><div><p>コピーして、CMSの画像カードがある場所と置き換えてください。貼ったあとは、ここから反映するだけで中身が入れ替わります。</p></div><button class="btn primary" id="btnCopyCms" type="button">コードをコピー</button></div><textarea class="cms-code" id="cmsCode" readonly spellcheck="false"></textarea></div></details>
   </section>
 </main>
 
+<div class="modal-bg" id="swapModal"><div class="modal swap-modal" role="dialog" aria-modal="true" aria-labelledby="swapTitle"><h3 id="swapTitle">クルマを入れ替える</h3><p>入れ替えの連絡文をそのまま貼り付けてください。1行ごとに「いまの掲載番号 → 新しい掲載番号」と読み取り、並び順はそのままで差し替えます。新しいほうはGazooのURLでも読み取れます。</p>
+<textarea id="swapText" class="swap-text" spellcheck="false" placeholder="8381583 パッソ → 8383713 ヤリスG&#10;8384825 ルーミー → 8379601 ライズ"></textarea>
+<div class="gazoo-state" id="swapState"></div>
+<div class="swap-rows" id="swapRows"></div>
+<label class="check swap-keep"><input type="checkbox" id="swapKeepBubble" checked>吹き出し（文言・似顔絵）を新しい車に引き継ぐ</label>
+<div class="modal-actions"><button class="btn" id="swapCancel" type="button">キャンセル</button><button class="btn primary" id="swapApply" type="button" disabled>入れ替える</button></div></div></div>
+
+<div class="modal-bg" id="hoursModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="hoursTitle"><h3 id="hoursTitle">自動更新の時刻</h3><p>選んだ時刻に、Gazooを見に行って価格・写真・売約を更新します。</p>
+<div class="hours" id="hoursPick"></div>
+<div class="modal-actions"><button class="btn" id="hoursClose" type="button">閉じる</button><button class="btn primary" id="btnSaveHours" type="button">この時刻に設定する</button></div></div></div>
+
+<div class="modal-bg ui-dialog" id="uiDialog"><div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="uiTitle"><h3 id="uiTitle"></h3><div class="ui-body" id="uiBody"></div>
+<label class="ui-field" id="uiField" hidden><span id="uiFieldLabel"></span><input id="uiInput" type="text"></label>
+<label class="check ui-check" id="uiCheckRow" hidden><input type="checkbox" id="uiCheck"><span id="uiCheckLabel"></span></label>
+<div class="modal-actions"><button class="btn" id="uiCancel" type="button"></button><button class="btn" id="uiAlt" type="button" hidden></button><button class="btn primary" id="uiOk" type="button"></button></div></div></div>
+
 <div class="modal-bg" id="igModal"><div class="modal ig-modal"><h3>インスタ用の画像を作る</h3><p>1080×1350（インスタの縦長投稿）の画像を作ります。保存した画像をそのまま投稿できます。</p>
-<div class="ig-grid"><div class="ig-form">
-<label class="title-label" for="igCar">このページのクルマから選ぶ</label><select id="igCar" class="ig-input"></select>
+<div class="ig-grid"><div class="ig-form" id="igForm">
+<label class="title-label" for="igCar">このページのクルマから選ぶ</label><div class="ig-pickrow"><select id="igCar" class="ig-input"></select><button class="btn" id="igPrev" type="button">前の車</button><button class="btn" id="igNext" type="button">次の車</button></div>
 <label class="title-label" for="igUrl">またはGazooのURLから作る</label><div class="ig-url"><input id="igUrl" class="ig-input" type="url" placeholder="https://gazoo.com/U-Car/detail?Id=…"><button class="btn" id="igLoad">読み込む</button></div>
 <div class="ig-two"><div><label class="title-label" for="igNo">特選車の番号</label><input id="igNo" class="ig-input" type="number" min="1" max="99" placeholder="例：31"></div><div><label class="title-label" for="igStock">車台番号下3桁</label><input id="igStock" class="ig-input" type="text" maxlength="12" placeholder="例：410"></div></div>
 <label class="title-label" for="igHead">見出し（販売開始日など）</label><input id="igHead" class="ig-input" type="text" maxlength="30" placeholder="例：12/20（土）AM10:00販売開始">
 <label class="title-label">色</label><div class="ig-colors" id="igColors"></div>
 <label class="title-label">デザイン</label><div class="shape-row" id="igTpls"></div>
 <p class="tip" id="igState"></p>
-<div class="modal-actions"><button class="btn" id="igClose">閉じる</button><button class="btn primary" id="igSave">画像を保存</button></div>
+<div class="modal-actions"><button class="btn" id="igClose" type="button">閉じる</button><button class="btn" id="igSaveAll" type="button">まとめて保存</button><button class="btn primary" id="igSave" type="button">この画像を保存</button></div>
 <img id="igOut" class="ig-out" alt="作った画像（長押しで保存）" hidden>
 </div><div class="ig-preview"><canvas id="igCanvas" width="1080" height="1350"></canvas></div></div></div></div>
-<div class="modal-bg" id="excelModal"><div class="modal excel-modal"><h3>Excelの取込内容を確認</h3><p id="excelSummary">確認中です。</p><p class="tip">掲載中の車は、その場でGazooから価格・写真・装備を取り込み、自動更新にします。販売開始前の車（Gazooが「売約済み」画面）は、Excelの内容で「掲載待ち」として登録し、掲載が始まった時点で自動更新へ切り替わります。</p><div class="excel-result" id="excelResult"></div><label class="title-label" for="excelPageName">掲載ページ名</label><input class="excel-name" id="excelPageName" type="text"><label class="radio-card"><input type="radio" name="excelMode" value="replace" checked><span><b>今のページを入れ替える（おすすめ）</b><br><small>今開いているページの掲載車を、Excelの並び順に置き換えます。</small></span></label><label class="radio-card"><input type="radio" name="excelMode" value="new"><span><b>新しいページとして追加する</b><br><small>今のページを残したまま、新しい掲載ページを作ります。</small></span></label><div class="excel-list" id="excelCars"></div><div class="excel-warnings" id="excelWarnings"></div><div class="modal-actions"><button class="btn" id="excelCancel">キャンセル</button><button class="btn primary" id="excelApply">取り込んでサイトへ反映</button></div></div></div>
+<div class="modal-bg" id="excelModal"><div class="modal excel-modal"><h3>Excelの取込内容を確認</h3><p id="excelSummary">確認中です。</p><p class="tip">掲載中の車は、その場でGazooから価格・写真・装備を取り込み、自動更新にします。販売開始前の車（Gazooが「売約済み」画面）は、Excelの内容で「掲載待ち」として登録し、掲載が始まった時点で自動更新へ切り替わります。</p><div class="excel-result" id="excelResult"></div><label class="title-label" for="excelPageName">掲載ページ名</label><input class="excel-name" id="excelPageName" type="text"><label class="radio-card"><input type="radio" name="excelMode" value="replace" checked><span><b id="excelReplaceTitle">今のページを入れ替える</b><br><small id="excelReplaceNote"></small></span></label><label class="radio-card"><input type="radio" name="excelMode" value="new"><span><b>新しいページとして追加する</b><br><small>今のページはそのまま残ります。サイトに出すには、CMSにコードを貼る作業が最初の1回だけ必要です。</small></span></label><div class="excel-list" id="excelCars"></div><div class="excel-warnings" id="excelWarnings"></div><div class="modal-actions"><button class="btn" id="excelCancel">キャンセル</button><button class="btn primary" id="excelApply">取り込んでサイトへ反映</button></div></div></div>
 <div id="excelDrop"><div class="drop-card"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg> ここにExcelを落としてください</b><small>支給された特選車Excel（.xlsx）の内容を読み取って確認画面を出します</small></div></div>
 
 <div class="modal-bg" id="addModal"><div class="modal add-modal"><h3>クルマを追加</h3><p>追加のしかたを選んでください。</p>
@@ -358,7 +497,7 @@
 <div class="modal-actions"><button class="btn" id="addCancel">キャンセル</button><button class="btn primary" id="addConfirm" disabled>このクルマを追加</button></div></div></div>
 
 <div class="blocker" id="blocker"><div class="blockcard"><h2>中古車カード管理</h2><p id="blockMsg">管理パスワードを入力してください。</p><div class="loginform" id="loginBox"><label for="editorKey">管理パスワード</label><input id="editorKey" type="password" autocomplete="current-password" autofocus><label class="remember"><input id="rememberKey" type="checkbox" checked>この端末にパスワードを保存する</label><button class="btn primary" id="loginBtn">管理画面を開く</button><p class="loginhint">共有PCでは「この端末に保存する」をオフにしてください。</p></div><div class="error" id="blockErr"></div></div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 'use strict';
@@ -375,9 +514,337 @@ var F={};
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function clone(v){return JSON.parse(JSON.stringify(v))}
 function gas(name,args){return new Promise(function(resolve,reject){var r=google.script.run.withSuccessHandler(resolve).withFailureHandler(function(e){reject(new Error((e&&e.message)||String(e)))}),a=args||[];if(name==='getBootstrap')r.getBootstrap(auth);else if(name==='saveDraft')r.saveDraft(auth,a[0],a[1]);else if(name==='publishCurrent')r.publishCurrent(auth,a[0]);else if(name==='pullPublished')r.pullPublished(auth);else if(name==='uploadCarImage')r.uploadCarImage(auth,a[0],a[1]);else if(name==='uploadStaffImage')r.uploadStaffImage(auth,a[0]);else if(name==='deleteStaffImage')r.deleteStaffImage(auth,a[0]);else if(name==='fetchImageData')r.fetchImageData(auth,a[0]);else if(name==='adoptPublishedPages')r.adoptPublishedPages(auth);else if(name==='runGazooNow')r.runGazooNow(auth);else if(name==='getPublishedStatus')r.getPublishedStatus(auth);else if(name==='importGazooCar')r.importGazooCar(auth,a[0]);else if(name==='previewExcelImport')r.previewExcelImport(auth,a[0],a[1]);else if(name==='getClickStats')r.getClickStats(auth);else if(name==='saveSettings')r.saveSettings(auth,a[0]);else reject(new Error('未対応の操作です。'))})}
-function showToast(s){var t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(function(){t.classList.remove('show')},2600)}
 function syncStatus(text,kind){var s=document.getElementById('syncState');s.textContent=text;s.className='sync '+(kind||'')}
 function page(){return state.pages.filter(function(p){return p.id===currentPageId})[0]||state.pages[0]}
+/* ===== お知らせと確認 =====
+ * ブラウザの警告窓（alert / confirm / prompt）は使わない。
+ * 出ている間は画面全体が止まり、スクロールもクリックもできなくなるため。 */
+function el(id){return document.getElementById(id)}
+function showToast(s,act){
+  var t=el('toast');t.innerHTML='<span>'+esc(s)+'</span>'+(act?'<button type="button" class="toast-act">'+esc(act.label)+'</button>':'');
+  if(act)t.querySelector('.toast-act').onclick=function(){t.classList.remove('show');act.run()};
+  t.classList.add('show');clearTimeout(showToast.t);
+  showToast.t=setTimeout(function(){t.classList.remove('show')},act?8000:Math.max(2600,String(s).length*110));
+}
+var uiDlg={done:null,back:null};
+// o: {title,text|html,ok,cancel(null で出さない),alt,danger,input:{label,value,placeholder},check:{label,on}}
+function uiDialog(o){
+  if(uiDlg.done)uiDlg.done({ok:false});
+  return new Promise(function(resolve){
+    uiDlg.back=document.activeElement;
+    el('uiTitle').textContent=o.title||'';
+    el('uiBody').innerHTML=o.html||String(o.text||'').split('\n').filter(Boolean).map(function(x){return'<p>'+esc(x)+'</p>'}).join('');
+    el('uiField').hidden=!o.input;if(o.input){el('uiFieldLabel').textContent=o.input.label||'';el('uiInput').value=o.input.value||'';el('uiInput').placeholder=o.input.placeholder||''}
+    el('uiCheckRow').hidden=!o.check;if(o.check){el('uiCheckLabel').textContent=o.check.label;el('uiCheck').checked=!!o.check.on}
+    var ok=el('uiOk'),ca=el('uiCancel'),al=el('uiAlt');
+    ok.textContent=o.ok||'OK';ok.className='btn primary'+(o.danger?' danger-fill':'');
+    ca.hidden=o.cancel===null;ca.textContent=o.cancel||'キャンセル';al.hidden=!o.alt;al.textContent=o.alt||'';
+    uiDlg.done=function(r){
+      uiDlg.done=null;el('uiDialog').classList.remove('show');
+      r.value=o.input?el('uiInput').value.trim():null;r.checked=o.check?el('uiCheck').checked:false;
+      if(uiDlg.back&&document.contains(uiDlg.back)&&uiDlg.back.focus)uiDlg.back.focus({preventScroll:true});
+      resolve(r);
+    };
+    ok.onclick=function(){if(o.input&&!el('uiInput').value.trim()){el('uiInput').focus();return}uiDlg.done({ok:true})};
+    ca.onclick=function(){uiDlg.done({ok:false})};al.onclick=function(){uiDlg.done({ok:false,alt:true})};
+    el('uiDialog').classList.add('show');
+    if(o.input){el('uiInput').focus();el('uiInput').select()}else ok.focus();
+  });
+}
+function uiConfirm(o){return uiDialog(o).then(function(r){return r.ok})}
+function uiPrompt(o){return uiDialog(o).then(function(r){return r.ok?r.value:null})}
+function uiAlert(title,text){return uiDialog({title:title,text:text,ok:'閉じる',cancel:null})}
+function anyModalOpen(){return !!document.querySelector('.modal-bg.show')||!el('blocker').classList.contains('hide')}
+function isNarrow(){return window.matchMedia('(max-width:900px)').matches}
+
+/* ===== 元に戻す・やり直す ===== */
+var HIST={stack:[],at:-1,timer:null,max:40};
+function histSnap(){return JSON.stringify({cars:state.cars,pages:state.pages})}
+function histReset(){clearTimeout(HIST.timer);HIST.timer=null;HIST.stack=[histSnap()];HIST.at=0;histButtons()}
+// 文字を打っている間は1回分にまとめ、クリックやドラッグは1操作ずつ記録する
+function histTouch(){var a=document.activeElement,typing=a&&/^(INPUT|TEXTAREA)$/.test(a.tagName);clearTimeout(HIST.timer);HIST.timer=setTimeout(histCommit,typing?600:0);histButtons()}
+function histCommit(){
+  clearTimeout(HIST.timer);HIST.timer=null;
+  if(HIST.at<0)return;
+  var s=histSnap();
+  if(s!==HIST.stack[HIST.at]){
+    HIST.stack=HIST.stack.slice(0,HIST.at+1);HIST.stack.push(s);
+    if(HIST.stack.length>HIST.max)HIST.stack.shift();
+    HIST.at=HIST.stack.length-1;
+  }
+  histButtons();
+}
+function histButtons(){el('btnUndo').disabled=!(HIST.at>0||HIST.timer);el('btnRedo').disabled=!(HIST.at<HIST.stack.length-1)||!!HIST.timer}
+function histGo(d){
+  histCommit();
+  var to=HIST.at+d;if(to<0||to>=HIST.stack.length)return;
+  HIST.at=to;
+  var m=JSON.parse(HIST.stack[to]);state.cars=m.cars;state.pages=m.pages;
+  if(!byUid(selectedUid)||page().carUids.indexOf(selectedUid)<0)selectedUid=(pageCars()[0]||{}).uid||null;
+  bubbleCustomUid=null;markDirty(true);renderAll();histButtons();
+  showToast(d<0?'1つ前に戻しました':'やり直しました');
+}
+function undoAction(){return{label:'元に戻す',run:function(){histGo(-1)}}}
+
+/* ===== サイトに出ている内容との違い ===== */
+var pubBase=null,syncNow='same',pubTimer=null;
+function setPubBase(m){
+  if(!m){pubBase=null;return}
+  var by={};(m.cars||[]).forEach(function(c){by[c.uid]=c});
+  pubBase=clone({pages:m.pages||[],cars:by});
+}
+function norm(v){
+  if(v==null||v===''||v===false)return null;
+  if(Array.isArray(v))return v.length?v.map(norm):null;
+  if(typeof v==='object'){var o={},n=0;Object.keys(v).sort().forEach(function(k){var x=norm(v[k]);if(x!==null){o[k]=x;n++}});return n?o:null}
+  return v;
+}
+function same(a,b){return JSON.stringify(norm(a))===JSON.stringify(norm(b))}
+function yen(v){return v==null||v===''?'なし':v+'万円'}
+function carNotes(c,o){
+  var n=[];
+  if((c.hidden===true)!==(o.hidden===true))n.push(c.hidden===true?'非公開にする':'公開にする');
+  if(!!c.soldout!==!!o.soldout)n.push(c.soldout?'売約済みにする':'売約済みを外す');
+  if(!same(c.stock,o.stock))n.push('車台番号 '+(o.stock||'なし')+' → '+(c.stock||'なし'));
+  if(!same(c.priceTotal,o.priceTotal))n.push('支払総額 '+yen(o.priceTotal)+' → '+yen(c.priceTotal));
+  if(!same(c.priceVehicle,o.priceVehicle))n.push('車両価格 '+yen(o.priceVehicle)+' → '+yen(c.priceVehicle));
+  if(!same(c.bubble,o.bubble))n.push(!norm(o.bubble)?'吹き出しを付ける':!norm(c.bubble)?'吹き出しを外す':'吹き出しを変更');
+  if((c.autoUpdate===false)!==(o.autoUpdate===false))n.push('自動更新を'+(c.autoUpdate===false?'OFF':'ON')+'にする');
+  [['name','車名'],['store','店舗'],['id','掲載番号'],['image','写真'],['cert','認定区分'],['badges','オプション'],['specs','年式・走行距離など'],['gazooUrl','GazooのURL']].forEach(function(f){if(!same(c[f[0]],o[f[0]]))n.push(f[1]+'を変更')});
+  return n;
+}
+function nameList(cars){var a=cars.map(function(c){return c?(c.name||'車名なし'):'不明な車'});return a.length>3?a.slice(0,3).join('、')+' ほか'+(a.length-3)+'台':a.join('、')}
+function publishDiff(){
+  if(!pubBase)return null;
+  var out={pages:[],cars:[],count:0},was={},on={};
+  pubBase.pages.forEach(function(p){was[p.id]=p});
+  state.pages.forEach(function(p){
+    var o=was[p.id],n=[];p.carUids.forEach(function(u){on[u]=1});
+    if(!o){out.pages.push({id:p.id,name:p.name,notes:['新しいページ（'+p.carUids.length+'台）']});return}
+    delete was[p.id];
+    if(o.name!==p.name)n.push('ページ名を「'+p.name+'」に変更');
+    var add=p.carUids.filter(function(u){return o.carUids.indexOf(u)<0}),del=o.carUids.filter(function(u){return p.carUids.indexOf(u)<0});
+    if(add.length)n.push('追加 '+add.length+'台：'+nameList(add.map(byUid)));
+    if(del.length)n.push('外す '+del.length+'台：'+nameList(del.map(function(u){return pubBase.cars[u]})));
+    var ks=p.carUids.filter(function(u){return add.indexOf(u)<0}),ko=o.carUids.filter(function(u){return del.indexOf(u)<0});
+    if(ks.join()!==ko.join())n.push('並び順を変更');
+    if(!same(p.theme||'red',o.theme||'red')||!same(p.themeAlt,o.themeAlt))n.push('カードの色を変更');
+    if(!!p.photoBoost!==!!o.photoBoost)n.push('写真の明るさ補正を'+(p.photoBoost?'ON':'OFF')+'にする');
+    if(n.length)out.pages.push({id:p.id,name:p.name,notes:n});
+  });
+  Object.keys(was).forEach(function(k){out.pages.push({id:k,name:was[k].name,notes:['ページを削除']})});
+  state.cars.forEach(function(c){
+    var o=pubBase.cars[c.uid];if(!o||!on[c.uid])return;
+    var n=carNotes(c,o);if(n.length)out.cars.push({uid:c.uid,name:(c.name||'車名なし')+'　'+(c.id||''),notes:n});
+  });
+  out.count=out.pages.length+out.cars.length;
+  return out;
+}
+function setPublishLabel(text,busy){el('publishLabel').textContent=text||'変更をサイトへ反映';el('btnPublish').disabled=!!busy}
+function refreshPublishState(){
+  clearTimeout(pubTimer);pubTimer=null;
+  var d=publishDiff(),chip=el('pubCount'),b=el('btnPublish');
+  chip.hidden=!(d&&d.count);chip.textContent=d&&d.count?d.count+'件':'';
+  b.classList.toggle('primary',!d||d.count>0);
+  if(!dirty&&!savePromise&&!saveHold)syncStatus(savedText(d),'ok');
+}
+function touchPublishState(){clearTimeout(pubTimer);pubTimer=setTimeout(refreshPublishState,350)}
+function savedText(d){return d?(d.count?'保存済み（サイトにはまだ出ていません）':'サイトと同じ内容です'):'保存済み'}
+
+/* 直したほうがよい所。一覧の「要確認」と、反映前の確認で使う */
+function issuesOf(c){
+  var n=[];if(!c)return n;
+  if(!c.stock)n.push('車台番号が空');
+  if(needsInput(c)&&!isPending(c))n.push('車名か価格が空');
+  if(priceLooksWrong(c))n.push('支払総額が車両価格より安い');
+  if(!c.image)n.push('写真がない');
+  if(isPending(c))n.push('Gazooの掲載待ち');
+  return n;
+}
+function needsCheck(c){return !c.soldout&&isPublished(c)&&issuesOf(c).length>0}
+
+async function confirmPublish(){
+  histCommit();
+  if(syncNow==='conflict'){
+    if(await uiConfirm({title:'サイト側の掲載ページが先に変わっています',text:'このまま反映すると、ほかの場所で行った入れ替えなどが消えてしまいます。\n先にサイトの掲載ページを取り込んでください。クルマごとの編集内容は残ります。',ok:'取り込む'}))await adoptPages();
+    return false;
+  }
+  var d=publishDiff();
+  if(!d)return uiConfirm({title:'サイトへ反映しますか',text:'いまの内容をサイトに出します。',ok:'反映する'});
+  if(!d.count){
+    if(await uiConfirm({title:'サイトとの違いはありません',text:'反映する変更はありません。Gazooの価格・写真・売約だけ、いま取り直すこともできます。',ok:'Gazooの情報を更新',cancel:'閉じる'}))await runGazoo(true);
+    return false;
+  }
+  var ids={};d.pages.forEach(function(p){ids[p.id]=1});ids[currentPageId]=1;
+  var seen={},care=[];
+  state.pages.forEach(function(p){if(!ids[p.id])return;p.carUids.forEach(function(u){var c=byUid(u);if(!c||seen[u]||!needsCheck(c))return;seen[u]=1;care.push(c)})});
+  var row=function(x){return'<li><b>'+esc(x.name)+'</b><span>'+x.notes.map(esc).join('<br>')+'</span></li>'};
+  var html='<ul class="diff">'+d.pages.map(row).join('')+d.cars.map(row).join('')+'</ul>'+
+    (care.length?'<div class="care"><b>確認しておきたい車が'+care.length+'台あります</b><ul>'+care.map(function(c){return'<li>'+esc(c.name||'車名なし')+' '+esc(c.id||'')+'：'+esc(issuesOf(c).join('、'))+'</li>'}).join('')+'</ul></div>':'');
+  return uiConfirm({title:'この内容をサイトへ反映しますか',html:html,ok:'反映する',cancel:'編集に戻る'});
+}
+
+/* ===== 保存がぶつかったとき =====
+ * 以前は自動でくり返し保存しようとして、そのたびに警告窓が出続けていた。
+ * ぶつかったら保存を止め、どうするかを1回だけ聞く。 */
+var saveHold=false,saveFails=0,conflictOpen=false;
+async function showConflict(){
+  if(conflictOpen)return;conflictOpen=true;
+  try{
+    var r=await uiDialog({title:'ほかの画面で先に保存されています',text:'別の担当者か、別のタブで編集されました。この画面で直前に変えた分は、まだ保存されていません。\nどちらの内容を使うか選んでください。選ばなかったほうの変更は消えます。',ok:'ほかの画面の内容を読み込む',alt:'この画面の内容で保存する',cancel:'あとで決める'});
+    if(r.ok){syncStatus('読み込み中…','busy');var b=await gas('getBootstrap',[]);saveHold=false;dirty=false;takeBootstrap(b);showToast('最新の内容を読み込みました')}
+    else if(r.alt){syncStatus('保存中…','busy');var b2=await gas('getBootstrap',[]);revision=b2.revision;saveHold=false;dirty=true;await saveNow()}
+    else syncStatus('保存していません（押して選ぶ）','err');
+  }catch(e){syncStatus('保存していません（押して選ぶ）','err');showToast(e.message)}
+  finally{conflictOpen=false}
+}
+// 編集中の車とページを保ったまま、サーバーの内容に置きかえる
+function takeBootstrap(r){
+  var pid=currentPageId,sel=selectedUid;
+  boot=r;state=r.data;revision=r.revision;setPubBase(r.published);showSyncState(r.syncState);
+  if(state.pages.some(function(p){return p.id===pid}))currentPageId=pid;else currentPageId=defaultPageId();
+  selectedUid=byUid(sel)&&page().carUids.indexOf(sel)>=0?sel:(pageCars()[0]||{}).uid||null;
+  histCommit();renderAll();refreshPublishState();
+}
+/* しばらく離れていた画面に戻ったとき、最新の内容を静かに読み直す。
+ * Gazooの自動更新や、別の担当者の変更が入ったまま古い画面で編集するのを防ぐ。 */
+var lastSeen=Date.now(),refreshing=false;
+async function softRefresh(){
+  var a=document.activeElement,typing=a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+  if(refreshing||!boot||!auth.key||dirty||savePromise||saveHold||HIST.timer||publishing||typing||anyModalOpen())return;
+  refreshing=true;
+  try{
+    var before=revision,r=await gas('getBootstrap',[]);
+    if(dirty||savePromise||anyModalOpen()||revision!==before)return;
+    var changed=JSON.stringify([state.cars,state.pages])!==JSON.stringify([r.data.cars,r.data.pages]);
+    if(changed||r.syncState!==syncNow){takeBootstrap(r);if(changed)showToast('最新の情報を読み込みました')}else{revision=r.revision;setPubBase(r.published);refreshPublishState()}
+  }catch(e){/* 次に戻ったときにまた試す */}
+  finally{refreshing=false}
+}
+function bindRefresh(){
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){lastSeen=Date.now();return}
+    if(Date.now()-lastSeen>3*60*1000)softRefresh();
+    lastSeen=Date.now();
+  });
+}
+
+/* ===== 掲載ページの選択 ===== */
+function pageLive(p){var cs=p.carUids.map(byUid).filter(Boolean);return !cs.length||cs.some(function(c){return !c.soldout})}
+function pageLabel(p){var cs=p.carUids.map(byUid).filter(Boolean),s=cs.filter(function(c){return c.soldout}).length;return p.name+'（'+cs.length+'台'+(s&&s<cs.length?'・売約'+s:'')+'）'}
+function defaultPageId(){var live=state.pages.filter(function(p){return p.carUids.length&&pageLive(p)});var p=live.length?live[live.length-1]:state.pages[state.pages.length-1];return p?p.id:'main'}
+function renderPages(){
+  var s=el('pageSelect'),opt=function(p){return'<option value="'+esc(p.id)+'">'+esc(pageLabel(p))+'</option>'},rev=state.pages.slice().reverse(),live=rev.filter(pageLive),done=rev.filter(function(p){return !pageLive(p)});
+  s.innerHTML=done.length&&live.length?'<optgroup label="販売中の車があるページ">'+live.map(opt).join('')+'</optgroup><optgroup label="すべて売約済みのページ">'+done.map(opt).join('')+'</optgroup>':rev.map(opt).join('');
+  if(!state.pages.some(function(p){return p.id===currentPageId}))currentPageId=defaultPageId();
+  s.value=currentPageId;el('pageId').textContent=page()?page().id:'';el('btnPageDelete').disabled=state.pages.length<=1;
+}
+function renderSettingsNow(){
+  var p=page()||{},dot=function(v){return'<i style="background:'+themeOf(v).accent+'"></i>'};
+  el('pageSettingsNow').innerHTML='<span class="dots">'+dot(p.theme)+(p.themeAlt?dot(p.themeAlt):'')+'</span>'+(p.photoBoost?'写真補正ON':'');
+}
+function goPage(id){currentPageId=id;try{localStorage.setItem('ucarWebPage',id)}catch(e){}listFilter='all';el('listSearch').value='';selectedUid=isNarrow()?null:(pageCars()[0]||{}).uid||null;renderAll()}
+
+/* ===== クルマの一覧 ===== */
+var listFilter='all';
+var FILTERS=[['all','すべて',function(){return true}],['sold','売約済み',function(c){return !!c.soldout}],['check','要確認',needsCheck],['hidden','非公開',function(c){return !isPublished(c)}]];
+function visibleCars(){
+  var f=FILTERS.filter(function(x){return x[0]===listFilter})[0]||FILTERS[0],q=String(el('listSearch').value||'').normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean);
+  return pageCars().filter(function(c){if(!f[2](c))return false;var t=[c.name,c.store,c.id,c.stock].join(' ').normalize('NFKC').toLowerCase();return q.every(function(w){return t.indexOf(w)>=0})});
+}
+function renderListFilter(){
+  var cars=pageCars(),box=el('listFilter'),n=FILTERS.map(function(f){return cars.filter(f[2]).length});
+  if(listFilter!=='all'&&!n[FILTERS.map(function(f){return f[0]}).indexOf(listFilter)])listFilter='all';
+  box.hidden=!(n[1]||n[2]||n[3]);
+  box.innerHTML=FILTERS.map(function(f,i){return i&&!n[i]?'':'<button type="button" class="chip'+(listFilter===f[0]?' on':'')+'" data-filter="'+f[0]+'" aria-pressed="'+(listFilter===f[0])+'">'+f[1]+' <span>'+n[i]+'</span></button>'}).join('');
+  el('listSearch').hidden=cars.length<12&&!el('listSearch').value;
+  var bar=el('bulkBar'),sold=cars.filter(function(c){return c.soldout});
+  bar.hidden=listFilter!=='sold';
+  if(!bar.hidden)bar.innerHTML='<span>売約済みの'+sold.length+'台をまとめて</span><button type="button" class="btn" data-bulk="swap">入れ替える</button><button type="button" class="btn" data-bulk="hide">非公開にする</button>';
+}
+function carTags(c){
+  var t='';if(c.soldout)t+='<span class="tag sold">売約</span>';
+  if(priceLooksWrong(c))t+='<span class="tag warn">価格要確認</span>';else if(isPending(c))t+='<span class="tag wait">掲載待ち</span>';else if(needsInput(c))t+='<span class="tag warn">要入力</span>';
+  return t;
+}
+var DRAG_ICON='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>';
+function rowHtml(c){
+  var im=imgSrc(c.image),u=esc(c.uid),auto=c.autoUpdate!==false,pub=isPublished(c);
+  return'<div class="car-row'+(c.uid===selectedUid?' active':'')+(pub?'':' is-hidden')+'" draggable="true" tabindex="0" data-uid="'+u+'">'+
+    '<span class="drag">'+DRAG_ICON+'</span><span class="thumb">'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy">':'写真')+'</span>'+
+    '<span class="car-meta"><span class="car-line"><span class="car-name" title="'+esc(c.name||'')+'">'+esc(c.name||'車名未入力')+'</span>'+carTags(c)+'</span>'+
+    '<span class="car-sub"><span class="car-id">'+esc(c.id||'番号なし')+'</span><span class="car-store">'+esc(c.store||'')+'</span><label class="row-stock" title="車台番号（下3桁）">車台<input type="text" inputmode="numeric" maxlength="12" draggable="false" data-stock="'+u+'" value="'+esc(c.stock||'')+'" class="'+(c.stock?'':'is-empty')+'" placeholder="未入力"></label></span></span>'+
+    '<span class="row-switch"><button class="pill-btn '+(auto?'auto-on':'auto-off')+'" type="button" data-auto="'+u+'" title="自動更新のON・OFFを切り替える">'+(auto?'自動':'手動')+'</button><button class="pill-btn '+(pub?'pub-on':'pub-off')+'" type="button" data-pub="'+u+'" title="公開・非公開を切り替える">'+(pub?'公開':'非公開')+'</button></span>'+
+    '<button class="row-del" type="button" data-del="'+u+'" title="このクルマを削除" aria-label="このクルマを削除">'+DELETE_ICON+'</button></div>';
+}
+function renderList(){
+  var list=el('carList'),all=pageCars();renderListFilter();
+  var cars=visibleCars(),off=all.filter(function(c){return !isPublished(c)}).length;
+  el('carCount').textContent=all.length;
+  if(!all.length)list.innerHTML='<div class="empty">このページにはまだクルマがありません<br><button class="btn primary" type="button" data-add>最初のクルマを追加</button></div>';
+  else if(!cars.length)list.innerHTML='<div class="empty">あてはまるクルマがありません</div>';
+  else list.innerHTML=cars.map(rowHtml).join('');
+  if(!list.dataset.bound){list.dataset.bound='1';bindListDrop(list,function(){return listDragUid},function(v){listDragUid=v});bindListEvents(list)}
+}
+// 行の操作は一覧に1回だけ付ける（描き直すたびに付け直さない）
+function bindListEvents(list){
+  var rowOf=function(e){return e.target.closest('.car-row')};
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('button');
+    if(b){if(b.dataset.del)removeCar(b.dataset.del);else if(b.dataset.pub)toggleCarPublished(b.dataset.pub);else if(b.dataset.auto)toggleCarAuto(b.dataset.auto);else if('add' in b.dataset)openAddModal();return}
+    if(e.target.closest('.row-stock'))return;
+    var r=rowOf(e);if(r)select(r.dataset.uid,true);
+  });
+  list.addEventListener('keydown',function(e){
+    if(e.target.dataset.stock){if(e.key==='Enter'){e.preventDefault();nextStockInput(list,e.target)}return}
+    if(e.key==='Enter'&&e.target.classList.contains('car-row'))select(e.target.dataset.uid,true);
+  });
+  list.addEventListener('input',function(e){var t=e.target;if(!t.dataset.stock)return;setCarStock(t.dataset.stock,t.value,false);t.classList.toggle('is-empty',!t.value.trim())});
+  list.addEventListener('change',function(e){var t=e.target;if(!t.dataset.stock)return;t.value=setCarStock(t.dataset.stock,t.value,true);renderListFilter()});
+  list.addEventListener('dragstart',function(e){var r=rowOf(e);if(!r)return;if(e.target.dataset&&e.target.dataset.stock){e.preventDefault();return}listDragUid=r.dataset.uid;r.classList.add('dragging');e.dataTransfer.effectAllowed='move'});
+  list.addEventListener('dragend',function(){listDragUid=null;list.querySelectorAll('.car-row').forEach(function(r){r.classList.remove('dragging','drop-before','drop-after')})});
+}
+// 車台番号は続けて打てるよう、Enterで次の車へ
+function nextStockInput(list,cur){var a=[].slice.call(list.querySelectorAll('[data-stock]')),n=a[a.indexOf(cur)+1];if(n){n.focus();n.select()}else cur.blur()}
+function select(uidv,jump){
+  selectedUid=uidv;renderList();renderEditor();
+  var r=el('carList').querySelector('.car-row.active');if(r&&!isNarrow())r.scrollIntoView({block:'nearest'});
+  if(jump&&isNarrow())scrollToEl(el('editPanel'));
+}
+function scrollToEl(node){var top=node.getBoundingClientRect().top+window.pageYOffset-(document.querySelector('.top').offsetHeight+8);window.scrollTo({top:Math.max(0,top),behavior:'smooth'})}
+function stepCar(d){var a=visibleCars();if(!a.length)return;var i=a.map(function(c){return c.uid}).indexOf(selectedUid),n=a[Math.max(0,Math.min(a.length-1,i<0?0:i+d))];if(n)select(n.uid)}
+function hideSold(){
+  var cs=pageCars().filter(function(c){return c.soldout&&isPublished(c)});
+  if(!cs.length){showToast('売約済みの車は、すべて非公開になっています');return}
+  cs.forEach(function(c){c.hidden=true});markDirty();histCommit();renderAll();showToast(cs.length+'台を非公開にしました',undoAction());
+}
+
+/* ===== 編集欄の見出しと、直したほうがよい所 ===== */
+var autoFieldsKey='';
+function renderEditorHead(c){
+  el('editorName').textContent=c.name||'車名未入力';
+  el('editorSub').textContent=[c.store,c.id,c.priceTotal!=null?c.priceTotal+'万円':''].filter(Boolean).join('　');
+  var a=visibleCars().map(function(x){return x.uid}),i=a.indexOf(c.uid);
+  el('btnPrevCar').disabled=i<=0;el('btnNextCar').disabled=i<0||i>=a.length-1;
+  var auto=c.autoUpdate!==false,key=c.uid+(auto?'a':'m');
+  // 自動更新の車は、変更できない項目をたたんでおく。手動に切り替えたら開く
+  if(autoFieldsKey!==key){autoFieldsKey=key;el('autoFields').open=!auto}
+  el('autoFieldsTitle').textContent=auto?'Gazooから自動で入る項目':'クルマの情報';
+  el('autoFieldsNow').textContent=auto?'店舗・価格・年式など':'';
+  var iss=issuesOf(c),h=iss.map(function(x){return'<li>'+esc(x)+'</li>'}).join('');
+  el('cardIssues').innerHTML=c.soldout?'<p>この車は売約済みです</p><button class="btn" type="button" data-swap>別の車に入れ替える</button>':h?'<p>確認してください</p><ul>'+h+'</ul>':'';
+}
+var faceEditing=false;
+function bubbleToAll(){
+  var c=selected();if(!c||!c.bubble)return;var n=0;
+  pageCars().forEach(function(x){
+    if(x.uid===c.uid)return;var b=x.bubble||{},nb={shape:c.bubble.shape,text:c.bubble.text||''};
+    if(b.face)nb.face=b.face;if(c.bubble.faceSize)nb.faceSize=c.bubble.faceSize;
+    if(!same(b,nb)){x.bubble=nb;n++}
+  });
+  if(!n){showToast('ほかの車にも、同じ形と文言が付いています');return}
+  markDirty();histCommit();renderList();renderPagePreview();showToast('ほかの'+n+'台にも付けました（似顔絵は車ごとのまま）',undoAction());
+}
 function byUid(uid){return state.cars.filter(function(c){return c.uid===uid})[0]||null}
 function selected(){return byUid(selectedUid)}
 function pageCars(){var p=page();return p?p.carUids.map(byUid).filter(Boolean):[]}
@@ -387,23 +854,37 @@ function soldSrc(){return rawBase()+'assets/soldout.png'}
 function uid(){return'car-'+Date.now().toString(36)+'-'+Math.floor(Math.random()*1e6).toString(36)}
 function nextPageId(){var used={};state.pages.forEach(function(p){used[p.id]=1});var n=2;while(used['page-'+n])n++;return'page-'+n}
 
-function markDirty(){dirty=true;syncStatus('下書き保存待ち（サイト未反映）','busy');clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,1200)}
+// 変更があったら少し待って下書きに保存する。fromHist=true は「元に戻す」から
+function markDirty(fromHist){
+  dirty=true;if(!fromHist)histTouch();touchPublishState();
+  if(saveHold){syncStatus('保存していません（押して選ぶ）','err');return}
+  if(publishing)return;
+  syncStatus('保存待ち…','busy');clearTimeout(saveTimer);saveTimer=setTimeout(autoSave,1200);
+}
+function autoSave(){saveNow().catch(function(){})}
 function saveNow(){
   clearTimeout(saveTimer);
+  if(saveHold){showConflict();return Promise.reject(new Error('この画面の変更は、まだ保存されていません。'))}
   if(savePromise){saveAgain=true;return savePromise}
   if(!dirty)return Promise.resolve(revision);
-  dirty=false;syncStatus('下書き保存中…','busy');
+  dirty=false;syncStatus('保存中…','busy');
   var snapshot=clone(state),base=revision;
-  savePromise=gas('saveDraft',[snapshot,base]).then(function(r){revision=r.revision;syncStatus('下書き保存済み（サイト未反映）','ok');return revision}).catch(function(e){dirty=true;syncStatus('保存エラー','err');if(/CONFLICT/.test(e.message)){alert('別の担当者が先に更新しました。\n画面を再読み込みして、共有下書きの最新版を開いてください。')}else showToast(e.message);throw e}).finally(function(){savePromise=null;if(saveAgain||dirty){saveAgain=false;clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,700)}});
+  savePromise=gas('saveDraft',[snapshot,base]).then(function(r){revision=r.revision;saveFails=0;return revision}).catch(function(e){
+    dirty=true;
+    if(/CONFLICT/.test(e.message)){saveHold=true;syncStatus('保存していません（押して選ぶ）','err');showConflict()}
+    else{saveFails++;syncStatus('保存できませんでした。自動でやり直します','err');if(saveFails===1)showToast(e.message)}
+    throw e;
+  }).finally(function(){
+    savePromise=null;if(saveHold)return;
+    // 失敗が続くときは、間隔をあけてやり直す（2秒→4秒→…最大30秒）
+    if(saveAgain||dirty){saveAgain=false;clearTimeout(saveTimer);if(!publishing)saveTimer=setTimeout(autoSave,saveFails?Math.min(30000,1000*Math.pow(2,saveFails)):700)}
+    else refreshPublishState();
+  });
   return savePromise;
 }
 async function flushSave(){clearTimeout(saveTimer);if(dirty)await saveNow();if(savePromise)await savePromise;if(dirty)await saveNow();return revision}
 
 function renderAll(){renderPages();renderThemePicker();applyTheme();renderList();renderEditor();renderPagePreview();renderCmsCode();renderAnalytics()}
-function renderPages(){var s=document.getElementById('pageSelect');s.innerHTML=state.pages.map(function(p){return'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>'}).join('');if(!state.pages.some(function(p){return p.id===currentPageId}))currentPageId=state.pages[0]?state.pages[0].id:'main';s.value=currentPageId;document.getElementById('pageId').textContent=page()?page().id:'';document.getElementById('btnPageDelete').disabled=state.pages.length<=1}
-function renderList(){var list=document.getElementById('carList'),cars=pageCars();var offCount=cars.filter(function(c){return !isPublished(c)}).length;document.getElementById('carCount').textContent=offCount?(cars.length+'（非公開'+offCount+'）'):cars.length;if(!cars.length){list.innerHTML='<div class="empty">このページにはまだクルマがありません。<br><button class="btn primary" id="btnAddEmpty" style="margin-top:10px">＋ 最初のクルマを追加</button></div>';document.getElementById('btnAddEmpty').onclick=openAddModal;return}list.innerHTML=cars.map(function(c){var im=imgSrc(c.image);return'<div class="car-row'+(c.uid===selectedUid?' active':'')+(isPublished(c)?'':' is-hidden')+'" draggable="true" data-uid="'+esc(c.uid)+'"><span class="drag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></span><span class="thumb">'+(im?'<img src="'+esc(im)+'" alt="">':'写真')+'</span><span class="car-meta"><span class="car-name">'+esc(c.name||'（車名未入力）')+'</span><span class="car-sub">'+esc(c.store||'')+' '+esc(c.id||'')+'<label class="row-stock" title="車台番号（下3桁）。GazooのURLからは取れないので、ここかExcelで入れます">車台<input type="text" inputmode="numeric" maxlength="12" draggable="false" data-stock="'+esc(c.uid)+'" value="'+esc(c.stock||'')+'" class="'+(c.stock?'':'is-empty')+'" placeholder="未入力"></label></span></span><button class="pill-btn '+(c.autoUpdate===false?'auto-off':'auto-on')+'" type="button" data-auto="'+esc(c.uid)+'" title="自動更新を切り替える">'+(c.autoUpdate===false?'手動':'自動')+'</button><button class="pill-btn '+(isPublished(c)?'pub-on':'pub-off')+'" type="button" data-pub="'+esc(c.uid)+'" title="公開／非公開を切り替える">'+(isPublished(c)?'公開':'非公開')+'</button>'+(priceLooksWrong(c)?'<span class="warn-pill">価格要確認</span>':isPending(c)?'<span class="wait-pill">掲載待ち</span>':needsInput(c)?'<span class="todo-pill">要入力</span>':'')+(c.soldout?'<span class="sold-pill">売約</span>':'')+'<button class="row-del" type="button" data-del="'+esc(c.uid)+'" title="このクルマを削除" aria-label="このクルマを削除">'+DELETE_ICON+'</button></div>'}).join('');if(!list.dataset.dropBound){list.dataset.dropBound='1';bindListDrop(list,function(){return listDragUid},function(v){listDragUid=v})}list.querySelectorAll('.row-del').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();removeCar(b.dataset.del)})});list.querySelectorAll('[data-pub]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();toggleCarPublished(b.dataset.pub)})});list.querySelectorAll('[data-auto]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();toggleCarAuto(b.dataset.auto)})});list.querySelectorAll('[data-stock]').forEach(function(inp){['click','mousedown','dblclick'].forEach(function(t){inp.addEventListener(t,function(e){e.stopPropagation()})});inp.addEventListener('dragstart',function(e){e.preventDefault();e.stopPropagation()});inp.addEventListener('input',function(){setCarStock(inp.dataset.stock,inp.value,false);inp.classList.toggle('is-empty',!inp.value.trim())});inp.addEventListener('change',function(){inp.value=setCarStock(inp.dataset.stock,inp.value,true)});inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();inp.blur()}})});
-  list.querySelectorAll('.car-row').forEach(function(row){row.addEventListener('click',function(){select(row.dataset.uid)});row.addEventListener('dragstart',function(e){listDragUid=row.dataset.uid;row.classList.add('dragging');e.dataTransfer.effectAllowed='move'});row.addEventListener('dragend',function(){listDragUid=null;row.classList.remove('dragging');list.querySelectorAll('.car-row').forEach(function(r){r.classList.remove('drop-before','drop-after')})})})}
-function select(uidv){selectedUid=uidv;renderList();renderEditor()}
 // 並び替えは行の上だけでなく一覧のどこでも受け止める。
 // カーソルに一番近い行を探して、その手前か後ろかを決めるので判定が緩い。
 function clearDropMarks(list){list.querySelectorAll('.car-row').forEach(function(r){r.classList.remove('drop-before','drop-after')})}
@@ -442,7 +923,7 @@ function bindListDrop(list,getDrag,setDrag){
   });
 }
 
-function renderEditor(){var c=selected();document.getElementById('editorEmpty').style.display=c?'none':'';document.getElementById('editor').style.display=c?'':'none';if(!c)return;renderSwitches(c);F.fAutoImage.checked=c.autoImageUpdate!==false;F.fStore.value=STORES.indexOf(c.store)>=0?c.store:STORES[0];F.fName.value=c.name||'';F.fGazoo.value=c.gazooUrl||'';F.fId.value=c.id||'';F.fStock.value=c.stock||'';F.fCert.value=c.cert||'';F.fTotal.value=c.priceTotal==null?'':c.priceTotal;F.fVehicle.value=c.priceVehicle==null?'':c.priceVehicle;var s=c.specs||{};F.fYear.value=s.year||'';F.fKm.value=s.km||'';F.fShaken.value=s.shaken||'';F.fFuel.value=s.fuel||'';F.fMission.value=s.mission||'';F.fColor.value=s.color||'';F.fSold.checked=!!c.soldout;document.querySelectorAll('#badges input').forEach(function(cb){cb.checked=(c.badges||[]).indexOf(cb.value)>=0});var photo=imgSrc(c.image);document.getElementById('photoPreview').innerHTML=photo?'<img src="'+esc(photo)+'" alt="写真">':'写真なし';setAutoLocks(c);renderBubbleEditor();if(c.gazooStatus==='ok'&&c.lastGazooCheck)setGazooState('Gazoo取得済み','ok');else setGazooState('自動更新では、URLを貼ると車両情報を自動入力します。','');renderFee();renderPreview()}
+function renderEditor(){var c=selected();document.getElementById('editorEmpty').style.display=c?'none':'';document.getElementById('editor').style.display=c?'':'none';if(!c)return;renderSwitches(c);F.fAutoImage.checked=c.autoImageUpdate!==false;F.fStore.value=STORES.indexOf(c.store)>=0?c.store:STORES[0];F.fName.value=c.name||'';F.fGazoo.value=c.gazooUrl||'';F.fId.value=c.id||'';F.fStock.value=c.stock||'';F.fCert.value=c.cert||'';F.fTotal.value=c.priceTotal==null?'':c.priceTotal;F.fVehicle.value=c.priceVehicle==null?'':c.priceVehicle;var s=c.specs||{};F.fYear.value=s.year||'';F.fKm.value=s.km||'';F.fShaken.value=s.shaken||'';F.fFuel.value=s.fuel||'';F.fMission.value=s.mission||'';F.fColor.value=s.color||'';F.fSold.checked=!!c.soldout;document.querySelectorAll('#badges input').forEach(function(cb){cb.checked=(c.badges||[]).indexOf(cb.value)>=0});var photo=imgSrc(c.image);document.getElementById('photoPreview').innerHTML=photo?'<img src="'+esc(photo)+'" alt="写真">':'写真なし';setAutoLocks(c);renderEditorHead(c);renderBubbleEditor();if(c.autoUpdate===false)setGazooState('','');else if(c.gazooStatus==='ok'&&c.lastGazooCheck)setGazooState('Gazooから取得済み','ok');else setGazooState('URLを貼ると、車の情報を読み込みます','');renderFee();renderPreview()}
 // 公開/非公開・自動更新のボタン。中古車は売り切りなので、非公開にしても
 // どこかへ退避はせず、このページの一覧に残したままサイトからだけ消す。
 function isPublished(c){return !!c&&c.hidden!==true}
@@ -451,15 +932,15 @@ var CERT_LABEL={standard:'認定中古車',light:'認定中古車ライト'};
 function certTag(c){var l=CERT_LABEL[c&&c.cert];return l?'<span class="utc-cert'+(c.cert==='light'?' light':'')+'"><span>'+esc(l)+'</span></span>':''}
 function setSeg(id,on){var g=document.getElementById(id);if(!g)return;g.querySelectorAll('.seg').forEach(function(b){var pick=(b.dataset.v==='on')===!!on;b.classList.toggle('on',pick);b.classList.toggle('off-state',pick&&b.dataset.v==='off')})}
 function bindSeg(id,fn){var g=document.getElementById(id);if(!g)return;g.addEventListener('click',function(e){var b=e.target.closest('.seg');if(b)fn(b.dataset.v==='on')})}
-function renderSwitches(c){setSeg('segPublish',isPublished(c));setSeg('segAuto',c.autoUpdate!==false);var h=document.getElementById('publishHint');if(h)h.textContent=isPublished(c)?'サイトに表示されています。':'サイトには表示されません。'}
-function setCarPublished(on){var c=selected();if(!c)return;if(on)delete c.hidden;else c.hidden=true;markDirty();renderEditor();renderList();renderPagePreview();showToast(on?'公開にしました':'非公開にしました（サイトから消えます）')}
+function renderSwitches(c){setSeg('segPublish',isPublished(c));setSeg('segAuto',c.autoUpdate!==false);var h=document.getElementById('publishHint');if(h)h.textContent=isPublished(c)?'サイトに出ます':'一覧には残り、サイトからだけ消えます';el('autoHint').textContent=c.autoUpdate!==false?'価格・写真・売約をGazooに合わせます':'この画面で入れた内容をそのまま使います'}
+function setCarPublished(on){var c=selected();if(!c)return;if(on)delete c.hidden;else c.hidden=true;markDirty();renderEditor();renderList();renderPagePreview()}
 function setCarAuto(on){var c=selected();if(!c)return;if(c.autoUpdate===!!on)return;c.autoUpdate=!!on;if(on)delete c.gazooPending;markDirty();renderEditor();renderList();renderPagePreview();if(on)scheduleGazooImport(true)}
 function toggleCarPublished(uidv){var c=byUid(uidv);if(!c)return;if(c.hidden===true)delete c.hidden;else c.hidden=true;markDirty();renderList();renderEditor();renderPagePreview()}
 function toggleCarAuto(uidv){var c=byUid(uidv);if(!c)return;c.autoUpdate=c.autoUpdate===false;if(c.autoUpdate)delete c.gazooPending;markDirty();renderList();renderEditor();renderPagePreview()}
 // 車台番号（下3桁）。数字だけなら3桁にそろえる（Excelの「079」と同じ表記）。確定時だけそろえる。
-function setCarStock(uidv,value,finalize){var c=byUid(uidv);if(!c)return value;var v=String(value||'').trim();if(finalize&&/^\d{1,2}$/.test(v))v=('000'+v).slice(-3);c.stock=v;markDirty();if(selectedUid===uidv&&F.fStock&&document.activeElement!==F.fStock)F.fStock.value=v;renderPreview();renderPagePreview();return v}
-function setAutoLocks(c){var auto=!!c&&c.autoUpdate!==false,photoAuto=auto&&c.autoImageUpdate!==false;['fStore','fName','fId','fCert','fTotal','fVehicle','fYear','fKm','fShaken','fFuel','fMission','fColor','fSold'].forEach(function(id){if(F[id])F[id].disabled=auto});document.querySelectorAll('#badges input').forEach(function(cb){cb.disabled=auto});F.fAutoImage.disabled=!auto;document.getElementById('btnPhoto').disabled=photoAuto;document.getElementById('btnPhotoDelete').disabled=photoAuto;document.getElementById('autoLockNote').classList.toggle('show',auto);document.getElementById('pendingNote').classList.toggle('show',isPending(c))}
-function applyForm(){var c=selected();if(!c)return;c.autoImageUpdate=!!F.fAutoImage.checked;c.store=F.fStore.value;c.name=F.fName.value;c.gazooUrl=F.fGazoo.value;c.id=F.fId.value;c.stock=F.fStock.value;c.cert=F.fCert.value;c.priceTotal=F.fTotal.value===''?null:Number(F.fTotal.value);c.priceVehicle=F.fVehicle.value===''?null:Number(F.fVehicle.value);c.specs={year:F.fYear.value,km:F.fKm.value,shaken:F.fShaken.value,fuel:F.fFuel.value,mission:F.fMission.value,color:F.fColor.value};c.soldout=F.fSold.checked;c.badges=[];document.querySelectorAll('#badges input:checked').forEach(function(cb){c.badges.push(cb.value)});setAutoLocks(c);markDirty();renderFee();renderPreview();renderList();renderPagePreview()}
+function setCarStock(uidv,value,finalize){var c=byUid(uidv);if(!c)return value;var v=String(value||'').trim();if(finalize&&/^\d{1,2}$/.test(v))v=('000'+v).slice(-3);c.stock=v;markDirty();if(selectedUid===uidv&&F.fStock&&document.activeElement!==F.fStock)F.fStock.value=v;if(selectedUid===uidv)renderEditorHead(c);renderPreview();renderPagePreview();return v}
+function setAutoLocks(c){var auto=!!c&&c.autoUpdate!==false,photoAuto=auto&&c.autoImageUpdate!==false;['fStore','fName','fId','fCert','fTotal','fVehicle','fYear','fKm','fShaken','fFuel','fMission','fColor','fSold'].forEach(function(id){if(F[id])F[id].disabled=auto});document.querySelectorAll('#badges input').forEach(function(cb){cb.disabled=auto});F.fAutoImage.disabled=!auto;document.getElementById('btnPhoto').disabled=photoAuto;document.getElementById('btnPhotoDelete').disabled=photoAuto;document.getElementById('autoLockNote').classList.toggle('show',auto);el('photoHint').textContent=photoAuto?'別の写真を使うときは、チェックを外してください':'';document.getElementById('pendingNote').classList.toggle('show',isPending(c))}
+function applyForm(){var c=selected();if(!c)return;c.autoImageUpdate=!!F.fAutoImage.checked;c.store=F.fStore.value;c.name=F.fName.value;c.gazooUrl=F.fGazoo.value;c.id=F.fId.value;c.stock=F.fStock.value;c.cert=F.fCert.value;c.priceTotal=F.fTotal.value===''?null:Number(F.fTotal.value);c.priceVehicle=F.fVehicle.value===''?null:Number(F.fVehicle.value);c.specs={year:F.fYear.value,km:F.fKm.value,shaken:F.fShaken.value,fuel:F.fFuel.value,mission:F.fMission.value,color:F.fColor.value};c.soldout=F.fSold.checked;c.badges=[];document.querySelectorAll('#badges input:checked').forEach(function(cb){c.badges.push(cb.value)});setAutoLocks(c);markDirty();renderFee();renderPreview();renderList();renderEditorHead(c);renderPagePreview()}
 function setGazooState(text,kind){var el=document.getElementById('gazooState');el.textContent=text;el.className='gazoo-state '+(kind||'')}
 function validGazooUrl(url){return /^https:\/\/(?:www\.)?gazoo\.com\/(?:DealerU-Car|U-Car)\/detail(?:[/?]|$)/i.test(String(url||'').trim())}
 function scheduleGazooImport(now){clearTimeout(gazooTimer);var c=selected(),url=F.fGazoo.value.trim();if(!c||c.autoUpdate===false)return;if(!url){setGazooState('Gazoo詳細URLを貼り付けてください。','');return}if(!validGazooUrl(url)){setGazooState('Gazooの車両詳細URLを入力してください。','err');return}setGazooState('入力を確認中…','busy');gazooTimer=setTimeout(importGazooFromUrl,now?0:700)}
@@ -482,7 +963,7 @@ function renderPagePreview(){var box=document.getElementById('pagePreview');if(!
 function cmsEmbedCode(){var p=page(),owner=boot&&boot.owner?boot.owner:'shin-adsheet',repo=boot&&boot.repo?boot.repo:'fukuoka-toyopet-ucar',branch=boot&&boot.branch?boot.branch:'main',base='https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+branch+'/',cdn='https://cdn.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/assets/ucar-cards.js?v='+EMBED_VERSION;var log=boot&&boot.logUrl?' data-ucar-log="'+esc(boot.logUrl)+'"':'';
 return'<div class="event-ucar-cards" data-ucar-page="'+(p?p.id:'main')+'" data-ucar-base="'+base+'"'+log+'>読み込み中…</div>\n<script src="'+cdn+'"><\/script>'}
 function renderCmsCode(){var el=document.getElementById('cmsCode');if(el)el.value=cmsEmbedCode()}
-async function copyCmsCode(){var el=document.getElementById('cmsCode'),btn=document.getElementById('btnCopyCms');try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(el.value);else{el.focus();el.select();if(!document.execCommand('copy'))throw new Error('copy failed')}btn.textContent='コピーしました';btn.classList.add('copy-ok');showToast('CMSコードをコピーしました');setTimeout(function(){btn.textContent='コードをコピー';btn.classList.remove('copy-ok')},1800)}catch(e){el.focus();el.select();alert('自動コピーできませんでした。選択されたコードを Ctrl+C でコピーしてください。')}}
+async function copyCmsCode(){var el=document.getElementById('cmsCode'),btn=document.getElementById('btnCopyCms');try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(el.value);else{el.focus();el.select();if(!document.execCommand('copy'))throw new Error('copy failed')}btn.textContent='コピーしました';btn.classList.add('copy-ok');showToast('CMSコードをコピーしました');setTimeout(function(){btn.textContent='コードをコピー';btn.classList.remove('copy-ok')},1800)}catch(e){el.focus();el.select();showToast('自動でコピーできませんでした。選ばれた文字を Ctrl+C でコピーしてください')}}
 
 function initForm(){F.fStore=document.getElementById('fStore');F.fStore.innerHTML=STORES.map(function(s){return'<option>'+esc(s)+'</option>'}).join('');['fAutoImage','fName','fGazoo','fId','fStock','fCert','fTotal','fVehicle','fYear','fKm','fShaken','fFuel','fMission','fColor','fSold'].forEach(function(id){F[id]=document.getElementById(id)});document.getElementById('badges').innerHTML=BADGES.map(function(b){return'<label class="check"><input type="checkbox" value="'+esc(b)+'">'+esc(b)+'</label>'}).join('');Object.keys(F).forEach(function(k){F[k].addEventListener('input',applyForm);F[k].addEventListener('change',applyForm)});document.querySelectorAll('#badges input').forEach(function(cb){cb.addEventListener('change',applyForm)});F.fGazoo.addEventListener('input',function(){scheduleGazooImport(false)});F.fGazoo.addEventListener('change',function(){scheduleGazooImport(true)});F.fGazoo.addEventListener('paste',function(){setTimeout(function(){applyForm();scheduleGazooImport(true)},0)});bindSeg('segPublish',setCarPublished);bindSeg('segAuto',setCarAuto);F.fAutoImage.addEventListener('change',function(){setAutoLocks(selected())})}
 
@@ -937,6 +1418,7 @@ function applyTheme(){
     el.style.setProperty('--utc-accent2',a.accent);el.style.setProperty('--utc-phone2',a.phone);
   });
   var g=document.getElementById('pagePreview');if(g)g.classList.toggle('alternate',!!p.themeAlt);
+  renderSettingsNow();
 }
 function renderThemePicker(){
   renderAltPicker();var pb=document.getElementById('photoBoostOn');if(pb){pb.checked=!!(page()||{}).photoBoost;pb.onchange=function(){setPhotoBoost(pb.checked)}}
@@ -990,19 +1472,19 @@ function renderBubbleEditor(){
   sh.innerHTML='<button type="button" class="shape-chip'+(shape?'':' on')+'" data-shape="">なし</button>'+BUBBLE_SHAPES.map(function(x){return'<button type="button" class="shape-chip'+(shape===x[0]?' on':'')+'" data-shape="'+x[0]+'">'+esc(x[1])+'</button>'}).join('');
   sh.querySelectorAll('.shape-chip').forEach(function(btn){btn.onclick=function(){setBubble({shape:btn.dataset.shape})}});
   var text=String(b.text||''),preset=document.getElementById('bubblePreset'),custom=document.getElementById('bubbleCustom'),isPreset=BUBBLE_PRESETS.indexOf(text)>=0;
-  preset.innerHTML='<option value="">文言なし（似顔絵だけ）</option>'+BUBBLE_PRESETS.map(function(t){return'<option'+(t===text?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'<option value="__custom">カスタム…</option>';
+  preset.innerHTML='<option value="">文言なし（似顔絵だけ）</option>'+BUBBLE_PRESETS.map(function(t){return'<option'+(t===text?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'<option value="__custom">自由に入力…</option>';
   var customMode=(text&&!isPreset)||bubbleCustomUid===c.uid;
   preset.value=customMode?'__custom':(isPreset?text:'');custom.hidden=!customMode;if(!custom.hidden&&document.activeElement!==custom)custom.value=text;
   preset.onchange=function(){if(preset.value==='__custom'){bubbleCustomUid=c.uid;custom.value='';setBubble({text:''});custom.focus()}else{bubbleCustomUid=null;setBubble({text:preset.value})}};
   custom.oninput=function(){setBubble({text:custom.value},true)};
   var fr=document.getElementById('bubbleFaces'),face=String(b.face||'');
-  fr.innerHTML='<button type="button" class="face-none'+(face?'':' on')+'" data-face="">なし</button>'+knownFaces().map(function(f){return'<span class="face-item"><button type="button" class="face-pick'+(f===face?' on':'')+'" data-face="'+esc(f)+'" title="この似顔絵を使う"><img src="'+esc(faceSrc(f))+'" alt=""></button><button type="button" class="face-del" data-del-face="'+esc(f)+'" title="この似顔絵を削除" aria-label="この似顔絵を削除">×</button></span>'}).join('')+'<button type="button" class="btn" id="btnFaceAdd">＋ 似顔絵を登録</button>';
+  fr.innerHTML='<button type="button" class="face-none'+(face?'':' on')+'" data-face="">なし</button>'+knownFaces().map(function(f){return'<span class="face-item"><button type="button" class="face-pick'+(f===face?' on':'')+'" data-face="'+esc(f)+'" title="この似顔絵を使う"><img src="'+esc(faceSrc(f))+'" alt=""></button><button type="button" class="face-del" data-del-face="'+esc(f)+'" title="この似顔絵を削除" aria-label="この似顔絵を削除">×</button></span>'}).join('')+'<button type="button" class="btn" id="btnFaceAdd">似顔絵を登録</button>'+(knownFaces().length?'<button type="button" class="btn" id="btnFaceEdit">'+(faceEditing?'消すのを終わる':'似顔絵を消す')+'</button>':'');fr.classList.toggle('editing',faceEditing);if(el('btnFaceEdit'))el('btnFaceEdit').onclick=function(){faceEditing=!faceEditing;renderBubbleEditor()};
   fr.querySelectorAll('[data-face]').forEach(function(btn){btn.onclick=function(){setBubble({face:btn.dataset.face})}});fr.querySelectorAll('[data-del-face]').forEach(function(btn){btn.onclick=function(e){e.stopPropagation();deleteFace(btn.dataset.delFace)}});
   document.getElementById('btnFaceAdd').onclick=function(){document.getElementById('fileFace').click()};
   var fz=document.getElementById('bubbleFaceSize'),curSize=b.faceSize||(b.text&&b.face?'xl':'m');
   fz.innerHTML='<span class="theme-label">似顔絵の大きさ</span>'+FACE_SIZE_LABELS.map(function(x){return'<button type="button" class="shape-chip'+(curSize===x[0]?' on':'')+'" data-size="'+x[0]+'">'+x[1]+'</button>'}).join('');
   fz.querySelectorAll('[data-size]').forEach(function(btn){btn.disabled=!shape||!face;btn.onclick=function(){setBubble({faceSize:btn.dataset.size})}});
-  var off=!shape;[preset,custom].forEach(function(el){el.disabled=off});fr.querySelectorAll('button').forEach(function(el){el.disabled=off&&el.id!=='btnFaceAdd'&&!el.dataset.delFace});
+  el('bubbleMore').hidden=!shape;
 }
 // keepEditor=true は入力中（カスタム文言）。入力欄を作り直すと文字が打てなくなるので描き直さない。
 function setBubble(patch,keepEditor){var c=selected();if(!c)return;
@@ -1013,19 +1495,19 @@ async function uploadFace(e){var f=e.target.files&&e.target.files[0],target=sele
   try{syncStatus('似顔絵を準備中…','busy');var keepPng=/png|webp/i.test(f.type),data=await resizeImage(f,560,.9,keepPng?'image/png':'image/jpeg');syncStatus('似顔絵を保存中…','busy');
     var r=await gas('uploadStaffImage',[data]);faceCache[r.path]=data;if(boot){boot.staffImages=(boot.staffImages||[]).concat([r.path])}
     // アップロード中に別のクルマを選んでいても、押したときのクルマに付ける
-    var car=byUid(uidv);if(car){var b=car.bubble||{shape:'round',text:'おすすめ！'};car.bubble={shape:b.shape||'round',text:String(b.text||''),face:r.path};markDirty();if(selectedUid===uidv)renderBubbleEditor();renderPreview();renderPagePreview();renderList()}syncStatus('下書き保存待ち','busy');showToast('似顔絵を登録しました')}
+    var car=byUid(uidv);if(car){var b=car.bubble||{shape:'round',text:'おすすめ！'};car.bubble={shape:b.shape||'round',text:String(b.text||''),face:r.path};markDirty();if(selectedUid===uidv)renderBubbleEditor();renderPreview();renderPagePreview();renderList()}showToast('似顔絵を登録しました')}
   catch(err){syncStatus('似顔絵エラー','err');showToast(err.message)}}
 // 登録した似顔絵を消す。使っているクルマの吹き出しからも外す（吹き出しの形と文言は残す）
 async function deleteFace(f){if(!f)return;var users=(state.cars||[]).filter(function(c){return c.bubble&&c.bubble.face===f});
-  if(!confirm('この似顔絵を削除しますか？'+(users.length?'\n使っている'+users.length+'台の吹き出しから外れます（文言と形は残ります）。':'')))return;
+  if(!(await uiConfirm({title:'この似顔絵を削除しますか',text:(users.length?'使っている'+users.length+'台の吹き出しから外れます（文言と形は残ります）。\n':'')+'削除した似顔絵は元に戻せません。もう一度使うときは、登録し直してください。',ok:'削除する',danger:true})))return;
   try{if(/^images\/staff\//.test(f)){syncStatus('似顔絵を削除中…','busy');await gas('deleteStaffImage',[f])}
     if(boot&&boot.staffImages)boot.staffImages=boot.staffImages.filter(function(x){return x!==f});delete faceCache[f];
-    users.forEach(function(c){delete c.bubble.face});if(users.length)markDirty();else syncStatus('似顔絵を削除しました','ok');
+    users.forEach(function(c){delete c.bubble.face});if(users.length)markDirty();histReset();refreshPublishState();
     renderBubbleEditor();renderPreview();renderPagePreview();renderList();showToast(users.length?'削除しました。サイトへ反映すると吹き出しからも消えます':'似顔絵を削除しました')}
   catch(err){syncStatus('似顔絵エラー','err');showToast(err.message)}}
-async function adoptPages(){try{syncStatus('取り込み中…','busy');await flushSave();var r=await gas('adoptPublishedPages',[]);revision=r.revision;state=r.data;dirty=false;if(!state.pages.some(function(p){return p.id===currentPageId}))currentPageId=state.pages[0].id;selectedUid=(pageCars()[0]||{}).uid||null;showSyncState('same');syncStatus('サイトの掲載ページを取り込みました','ok');renderAll()}catch(e){syncStatus('取り込みエラー','err');showToast(e.message)}}
+async function adoptPages(){try{syncStatus('取り込み中…','busy');await flushSave();var r=await gas('adoptPublishedPages',[]);revision=r.revision;state=r.data;dirty=false;setPubBase(r.published);if(!state.pages.some(function(p){return p.id===currentPageId}))currentPageId=state.pages[0].id;selectedUid=(pageCars()[0]||{}).uid||null;showSyncState('same');histCommit();renderAll();refreshPublishState();showToast('サイトの掲載ページを取り込みました')}catch(e){syncStatus('取り込みエラー','err');showToast(e.message)}}
 // サイト側の掲載ページがほかで変わっていたときの案内
-function showSyncState(st){var bn=document.getElementById('syncBanner');if(bn)bn.hidden=st!=='conflict';if(st==='adopted')setTimeout(function(){showToast('サイト側で更新された掲載ページを取り込みました')},300)}
+function showSyncState(st){syncNow=st||'same';var bn=document.getElementById('syncBanner');if(bn)bn.hidden=st!=='conflict';if(st==='adopted')setTimeout(function(){showToast('サイト側で更新された掲載ページを取り込みました')},300)}
 // 支払総額が車両価格を下回るのは読み取り違いの可能性が高い
 function priceLooksWrong(c){return c.priceTotal!=null&&c.priceVehicle!=null&&Number(c.priceTotal)<Number(c.priceVehicle)}
 function setAddState(text,kind){var el=document.getElementById('addState');el.textContent=text;el.className='gazoo-state '+(kind||'')}
@@ -1110,47 +1592,49 @@ function updateAddConfirm(){
   btn.disabled=addBusy||!ok;
   btn.textContent=ok>1?('この'+ok+'台を追加'):'このクルマを追加';
 }
+// Gazooから読み込んだ内容で、新しいクルマを作る（追加と入れ替えで共通）
+function carFromImport(src,url){
+  src=src||{};var now=new Date().toISOString(),c=newCar({gazooUrl:url});
+  if(src.name)c.name=src.name;
+  if(src.id)c.id=src.id;
+  if(src.store&&STORES.indexOf(src.store)>=0)c.store=src.store;
+  if(src.priceTotal!=null)c.priceTotal=src.priceTotal;
+  if(src.priceVehicle!=null)c.priceVehicle=src.priceVehicle;
+  if(src.image){c.image=src.image;c.gazooImageUrl=src.gazooImageUrl||src.image}
+  Object.keys(src.specs||{}).forEach(function(k){if(src.specs[k])c.specs[k]=src.specs[k]});
+  if(Array.isArray(src.badges)&&src.badges.length)c.badges=src.badges.slice();
+  if(src.cert)c.cert=src.cert;
+  c.soldout=!!src.soldout;
+  c.lastGazooCheck=src.lastGazooCheck||now;
+  c.gazooStatus='ok';
+  c.syncPending=true;c.syncPendingAt=now;
+  return c;
+}
 function confirmAdd(){
   var rows=addRows.filter(function(r){return r.state==='ok'});
   if(!rows.length)return;
-  var now=new Date().toISOString(),first=null,p=page();
+  var first=null,p=page();
   rows.forEach(function(r){
-    var src=r.car||{},c=newCar({gazooUrl:r.url});
-    if(src.name)c.name=src.name;
-    if(src.id)c.id=src.id;
-    if(src.store&&STORES.indexOf(src.store)>=0)c.store=src.store;
-    if(src.priceTotal!=null)c.priceTotal=src.priceTotal;
-    if(src.priceVehicle!=null)c.priceVehicle=src.priceVehicle;
-    if(src.image){c.image=src.image;c.gazooImageUrl=src.gazooImageUrl||src.image}
-    Object.keys(src.specs||{}).forEach(function(k){if(src.specs[k])c.specs[k]=src.specs[k]});
-    if(Array.isArray(src.badges)&&src.badges.length)c.badges=src.badges.slice();
-    c.soldout=!!src.soldout;
-    c.lastGazooCheck=src.lastGazooCheck||now;
-    c.gazooStatus='ok';
-    c.syncPending=true;c.syncPendingAt=now;
+    var c=carFromImport(r.car,r.url);
     state.cars.push(c);p.carUids.push(c.uid);
     if(!first)first=c.uid;
   });
   selectedUid=first;
   closeAddModal();markDirty();renderAll();
-  showToast(rows.length+'台を追加しました。');
+  histCommit();showToast(rows.length+'台を追加しました。車台番号は一覧で入力できます',undoAction());
 }
 
 // 中古車は1台売り切りなので、ページから外すと同時にデータからも消す
-function removeCar(uidv){
+async function removeCar(uidv){
   var c=byUid(uidv);if(!c)return;
   var others=state.pages.filter(function(p){return p.id!==currentPageId&&(p.carUids||[]).indexOf(uidv)>=0});
-  var msg='「'+(c.name||'このクルマ')+'」を削除します。よろしいですか？';
-  if(others.length)msg+='\n他の掲載ページ（'+others.map(function(p){return p.name}).join('、')+'）からも削除されます。';
-  if(!confirm(msg))return;
-  state.pages.forEach(function(p){
-    var at=(p.carUids||[]).indexOf(uidv);
-    if(at>=0)p.carUids.splice(at,1);
-  });
+  if(others.length&&!(await uiConfirm({title:'「'+(c.name||'このクルマ')+'」を削除しますか',text:'ほかの掲載ページ（'+others.map(function(p){return p.name}).join('、')+'）からも消えます。',ok:'削除する',danger:true})))return;
+  var vis=visibleCars().map(function(x){return x.uid}),at=vis.indexOf(uidv),next=vis[at+1]||vis[at-1]||null;
+  state.pages.forEach(function(p){p.carUids=(p.carUids||[]).filter(function(u){return u!==uidv})});
   state.cars=state.cars.filter(function(x){return x.uid!==uidv});
-  if(selectedUid===uidv)selectedUid=null;
-  markDirty();renderAll();
-  showToast('「'+(c.name||'クルマ')+'」を削除しました');
+  if(selectedUid===uidv)selectedUid=next;
+  markDirty();histCommit();renderAll();
+  showToast('「'+(c.name||'クルマ')+'」を削除しました',undoAction());
 }
 
 function duplicateSelected(){
@@ -1203,9 +1687,9 @@ async function saveHours(){
   btn.disabled=true;btn.textContent='保存中…';
   try{
     var r=await gas('saveSettings',[{updateHours:updateHours}]);
-    updateHours=r.updateHours||updateHours;renderHours();
-    showToast('自動更新の時刻を保存しました（'+updateHours.join('時, ')+'時）');
-  }catch(e){alert(e.message)}
+    updateHours=r.updateHours||updateHours;renderHours();el('hoursModal').classList.remove('show');
+    showToast('自動更新を '+updateHours.join('時・')+'時 に設定しました');
+  }catch(e){uiAlert('時刻を保存できませんでした',e.message)}
   finally{btn.disabled=false;btn.textContent='この時刻に設定する'}
 }
 
@@ -1295,21 +1779,209 @@ async function igDraw(){var seq=++IG.drawSeq,cv=document.getElementById('igCanva
 function igSetCar(c){IG.car=c?clone(c):null;IG.img=null;IG.imgKey='';IG.imgP=null;document.getElementById('igStock').value=(c&&c.stock)||'';igDraw()}
 var IG_COLORS=[['#e60012','赤'],['#1462b4','青'],['#16244a','ネイビー'],['#222629','ブラック'],['#e2650f','オレンジ'],['#127a45','緑'],['#0f9aa0','ターコイズ'],['#e4457a','ピンク'],['#b8860b','ゴールド']];
 function igRenderColors(keepPick){var box=document.getElementById('igColors'),cur=String(IG.color||'').toLowerCase(),pt=themeOf((page()||{}).theme).accent.toLowerCase(),list=IG_COLORS.slice();if(!list.some(function(x){return x[0].toLowerCase()===pt}))list.unshift([pt,'このページの色']);var pick=document.getElementById('igColorPick');if(keepPick&&pick){box.querySelectorAll('[data-color]').forEach(function(b){b.classList.toggle('on',b.dataset.color.toLowerCase()===cur)});return}box.innerHTML=list.map(function(x){return'<button type="button" class="swatch'+(x[0].toLowerCase()===cur?' on':'')+'" data-color="'+x[0]+'" title="'+esc(x[1])+'" aria-label="'+esc(x[1])+'" style="background:'+x[0]+'"></button>'}).join('')+'<label class="ig-pick" title="好きな色を選ぶ"><input type="color" id="igColorPick" value="'+(/^#[0-9a-f]{6}$/i.test(cur)?cur:'#e60012')+'">好きな色</label>'}
-function openInsta(){var m=document.getElementById('igModal'),sel=document.getElementById('igCar'),cars=pageCars();sel.innerHTML='<option value="">（選んでください）</option>'+cars.map(function(c){return'<option value="'+esc(c.uid)+'">'+esc((c.name||'（車名なし）')+'　'+(c.store||'')+' '+(c.id||''))+'</option>'}).join('');var cur=selected();sel.value=cur?cur.uid:'';IG.color=themeOf((page()||{}).theme).accent;igRenderColors();document.getElementById('igTpls').innerHTML=IG_TPLS.map(function(t){return'<button type="button" class="shape-chip'+(IG.tpl===t[0]?' on':'')+'" data-tpl="'+t[0]+'">'+t[1]+'</button>'}).join('');m.classList.add('show');igSetCar(cur||null)}
+function openInsta(){var m=document.getElementById('igModal'),sel=document.getElementById('igCar'),cars=pageCars();igRecall();sel.innerHTML='<option value="">（選んでください）</option>'+cars.map(function(c){return'<option value="'+esc(c.uid)+'">'+esc((c.name||'（車名なし）')+'　'+(c.store||'')+' '+(c.id||''))+'</option>'}).join('');var cur=selected();sel.value=cur?cur.uid:'';IG.color=themeOf((page()||{}).theme).accent;igRenderColors();document.getElementById('igTpls').innerHTML=IG_TPLS.map(function(t){return'<button type="button" class="shape-chip'+(IG.tpl===t[0]?' on':'')+'" data-tpl="'+t[0]+'">'+t[1]+'</button>'}).join('');m.classList.add('show');igSetCar(cur||null);igNav()}
 function igSave(){var cv=document.getElementById('igCanvas');if(!IG.car)return;var url=cv.toDataURL('image/jpeg',0.93),c=IG.car,name='insta_'+(c.id||'car')+'_'+IG.tpl+'.jpg',a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();var out=document.getElementById('igOut');out.src=url;out.hidden=false;document.getElementById('igState').textContent='保存しました。スマホの場合は下の画像を長押しして保存してください。'}
+/* ===== インスタ画像：続けて作る・まとめて保存 ===== */
+function igRemember(){try{localStorage.setItem('ucarInsta',JSON.stringify({head:el('igHead').value,tpl:IG.tpl}))}catch(e){}}
+function igRecall(){try{var m=JSON.parse(localStorage.getItem('ucarInsta')||'{}');if(m.tpl>=1&&m.tpl<=4)IG.tpl=m.tpl;if(m.head&&!el('igHead').value)el('igHead').value=m.head}catch(e){}}
+function igNav(){var s=el('igCar'),busy=IG.busy;el('igPrev').disabled=busy||s.selectedIndex<=1;el('igNext').disabled=busy||s.selectedIndex>=s.options.length-1;var n=igTargets().length;el('igSaveAll').disabled=busy||!n;el('igSaveAll').textContent='このページの'+n+'台をまとめて保存'}
+function igTargets(){return pageCars().filter(function(c){return isPublished(c)&&!c.soldout})}
+function igStep(d){
+  var s=el('igCar'),i=s.selectedIndex+d;if(i<1||i>=s.options.length)return;
+  s.selectedIndex=i;var no=el('igNo'),v=Number(no.value);if(no.value&&v+d>0)no.value=v+d;
+  igSetCar(byUid(s.value));igNav();
+}
+// 圧縮なしのZIP（JPEGはこれ以上小さくならないので、まとめるだけ）
+var CRC=(function(){var t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zipStore(files){
+  var parts=[],dir=[],off=0,enc=new TextEncoder();
+  var head=function(sig,f,extra){var b=new DataView(new ArrayBuffer(sig===0x04034b50?30:46)),o=sig===0x04034b50?4:6;b.setUint32(0,sig,true);if(o===6)b.setUint16(4,20,true);b.setUint16(o,20,true);b.setUint16(o+2,0x0800,true);b.setUint16(o+4,0,true);b.setUint16(o+6,0,true);b.setUint16(o+8,0x5821,true);b.setUint32(o+10,f.crc,true);b.setUint32(o+14,f.data.length,true);b.setUint32(o+18,f.data.length,true);b.setUint16(o+22,f.nm.length,true);if(extra!=null)b.setUint32(42,extra,true);return new Uint8Array(b.buffer)};
+  files.forEach(function(f){f.nm=enc.encode(f.name);f.crc=crc32(f.data);var h=head(0x04034b50,f);parts.push(h,f.nm,f.data);dir.push(head(0x02014b50,f,off),f.nm);off+=h.length+f.nm.length+f.data.length});
+  var size=dir.reduce(function(n,x){return n+x.length},0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,off,true);
+  return new Blob(parts.concat(dir,[new Uint8Array(e.buffer)]),{type:'application/zip'});
+}
+function saveBlob(blob,name){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}
+async function igSaveAll(){
+  var cars=igTargets(),no0=el('igNo').value.trim(),keep={i:el('igCar').value,no:no0,stock:el('igStock').value,car:IG.car};if(!cars.length||IG.busy)return;
+  IG.busy=true;el('igForm').classList.add('working');igNav();
+  var files=[],noPhoto=[];
+  try{
+    for(var i=0;i<cars.length;i++){
+      el('igState').textContent='画像を作っています（'+(i+1)+'/'+cars.length+'）';
+      IG.car=clone(cars[i]);IG.img=null;IG.imgKey='';IG.imgP=null;el('igStock').value=cars[i].stock||'';if(no0)el('igNo').value=Number(no0)+i;
+      await igDraw();if(!IG.img)noPhoto.push(cars[i].name||cars[i].id);
+      var blob=await new Promise(function(r){el('igCanvas').toBlob(r,'image/jpeg',.93)});
+      files.push({name:('0'+(i+1)).slice(-2)+'_'+(cars[i].id||'car')+'.jpg',data:new Uint8Array(await blob.arrayBuffer())});
+    }
+    saveBlob(zipStore(files),'insta_'+currentPageId+'.zip');
+    var msg=files.length+'台分の画像を1つのZIPファイルにまとめて保存しました'+(noPhoto.length?'（写真を読み込めなかった車：'+noPhoto.join('、')+'）':'');
+  }catch(e){msg='まとめて保存できませんでした：'+e.message}
+  finally{
+    IG.busy=false;el('igForm').classList.remove('working');el('igNo').value=keep.no;el('igCar').value=keep.i;
+    IG.car=keep.car;IG.img=null;IG.imgKey='';IG.imgP=null;el('igStock').value=keep.stock;await igDraw();igNav();el('igState').textContent=msg;
+  }
+}
 function bindInsta(){document.getElementById('btnInsta').onclick=function(){document.getElementById('topMore').open=false;openInsta()};document.getElementById('btnInstaCar').onclick=openInsta;document.getElementById('igClose').onclick=function(){document.getElementById('igModal').classList.remove('show')};
-  document.getElementById('igCar').onchange=function(){igSetCar(byUid(this.value))};
+  document.getElementById('igCar').onchange=function(){igSetCar(byUid(this.value));igNav()};el('igPrev').onclick=function(){igStep(-1)};el('igNext').onclick=function(){igStep(1)};el('igSaveAll').onclick=igSaveAll;el('igHead').addEventListener('change',igRemember);
   document.getElementById('igLoad').onclick=async function(){var u=document.getElementById('igUrl').value.trim(),b=this;if(!u)return;b.disabled=true;document.getElementById('igState').textContent='Gazooから読み込み中…';try{var r=await gas('importGazooCar',[u]);r.car.gazooUrl=u;document.getElementById('igCar').value='';var known=state.cars.filter(function(x){return x.id&&x.id===r.car.id})[0];if(known&&known.stock&&!r.car.stock)r.car.stock=known.stock;igSetCar(r.car)}catch(e){document.getElementById('igState').textContent=e.message}finally{b.disabled=false}};
   ['igNo','igHead','igStock'].forEach(function(id){document.getElementById(id).addEventListener('input',igDraw)});document.getElementById('igColors').addEventListener('click',function(e){var b=e.target.closest('[data-color]');if(!b)return;IG.color=b.dataset.color;igRenderColors();igDraw()});document.getElementById('igColors').addEventListener('input',function(e){if(e.target.id==='igColorPick'){IG.color=e.target.value;igRenderColors(true);igDraw()}});
-  document.getElementById('igTpls').addEventListener('click',function(e){var b=e.target.closest('[data-tpl]');if(!b)return;IG.tpl=Number(b.dataset.tpl);this.querySelectorAll('[data-tpl]').forEach(function(x){x.classList.toggle('on',x===b)});igDraw()});
+  document.getElementById('igTpls').addEventListener('click',function(e){var b=e.target.closest('[data-tpl]');if(!b)return;IG.tpl=Number(b.dataset.tpl);igRemember();this.querySelectorAll('[data-tpl]').forEach(function(x){x.classList.toggle('on',x===b)});igDraw()});
   document.getElementById('igSave').onclick=igSave}
 
-function bind(){bindInsta();
-  document.getElementById('pageSelect').addEventListener('change',function(){currentPageId=this.value;localStorage.setItem('ucarWebPage',currentPageId);selectedUid=null;renderAll()});
-  document.getElementById('btnPageAdd').onclick=function(){var n=prompt('新しい掲載ページ名\n例：ミニバン／イベント在庫／ハリアー中古車');if(!n||!n.trim())return;var id=nextPageId();state.pages.push({id:id,name:n.trim(),carUids:[]});currentPageId=id;selectedUid=null;markDirty();renderAll()};
-  document.getElementById('btnPageDuplicate').onclick=function(){var p=page();if(!p)return;var n=prompt('複製後のページ名',p.name+' コピー');if(!n||!n.trim())return;var id=nextPageId();state.pages.push({id:id,name:n.trim(),carUids:p.carUids.slice()});currentPageId=id;selectedUid=null;markDirty();renderAll()};
-  document.getElementById('btnPageRename').onclick=function(){var p=page();if(!p)return;var n=prompt('ページ名',p.name);if(!n||!n.trim())return;p.name=n.trim();markDirty();renderPages()};
-  document.getElementById('btnPageDelete').onclick=function(){if(state.pages.length<=1)return;var p=page();if(!confirm('「'+p.name+'」を削除します。\nクルマ自体は削除されません。'))return;state.pages=state.pages.filter(function(x){return x.id!==p.id});currentPageId=state.pages[0].id;selectedUid=null;markDirty();renderAll()};
+/* ===== クルマの入れ替え（連絡文を貼るだけ） ===== */
+var SWAP={rows:[],seq:0,busy:false,timer:null,cache:{}};
+function gazooUrlFor(id){return'https://gazoo.com/DealerU-Car/detail?Id=18101'+id+'&Sdlr=18101'}
+// 1行の中の掲載番号（7桁）を順に取り出す。GazooのURL（店コード5桁＋7桁）からも読む
+function carNumbers(line){var out=[],re=/(^|\D)(?:\d{5})?(\d{7})(?!\d)/g,m;while((m=re.exec(line)))out.push(m[2]);return out}
+function parseSwap(text){
+  var rows=[],used={};
+  String(text||'').normalize('NFKC').split(/\r?\n/).forEach(function(line){
+    var n=carNumbers(line);if(!n.length)return;
+    var old=n[0],to=n.length>1?n[n.length-1]:'';
+    var row={old:old,to:to,state:'wait',error:'',stock:''},cur=pageCars().filter(function(c){return String(c.id)===old})[0];
+    if(!cur){
+      var other=state.pages.filter(function(p){return p.carUids.some(function(u){var c=byUid(u);return c&&String(c.id)===old})})[0];
+      row.state='ng';row.bad='old';row.error=other?'いまの番号（'+old+'）は、このページではなく「'+other.name+'」に載っています':'いまの番号（'+old+'）が、このページに見つかりません';
+    }else{
+      row.uid=cur.uid;row.car=cur;
+      if(!to||to===old){row.state='todo';row.error='新しい掲載番号かGazooのURLを、矢印のあとに入れてください'}
+      else if(pageCars().some(function(c){return String(c.id)===to})){row.state='ng';row.error='新しいほうの車は、もうこのページに載っています'}
+      else if(used[old]||used[to]){row.state='ng';row.error='同じ番号が2回出てきます'}
+    }
+    used[old]=1;if(to)used[to]=1;rows.push(row);
+  });
+  return rows;
+}
+function openSwap(text){
+  SWAP.rows=[];SWAP.seq++;el('swapText').value=text||'';el('swapKeepBubble').checked=true;el('swapModal').classList.add('show');
+  runSwap();var t=el('swapText');t.focus();
+  var first=t.value.indexOf('\n');t.selectionStart=t.selectionEnd=first<0?t.value.length:first;
+}
+function closeSwap(){SWAP.seq++;clearTimeout(SWAP.timer);el('swapModal').classList.remove('show')}
+function swapLine(c){return(c.id||'')+' '+(c.name||'')+' → '}
+function openSwapFor(cars){
+  var no=cars.filter(function(c){return !/^\d{7}$/.test(String(c.id||''))});
+  if(no.length){uiAlert('この車は入れ替えできません','掲載番号（7桁）が入っていないため、入れ替えの対象にできません。\n削除してから、新しい車を追加してください。');return}
+  openSwap(cars.map(swapLine).join('\n'));
+}
+function setSwapState(t,k){el('swapState').textContent=t;el('swapState').className='gazoo-state '+(k||'')}
+async function runSwap(){
+  var seq=++SWAP.seq,keep={};SWAP.rows.forEach(function(r){if(r.stock)keep[r.to]=r.stock});
+  SWAP.rows=parseSwap(el('swapText').value);
+  SWAP.rows.forEach(function(r){if(keep[r.to])r.stock=keep[r.to];if(r.state==='wait'&&SWAP.cache[r.to]){r.next=SWAP.cache[r.to];r.state='ok'}});
+  SWAP.busy=SWAP.rows.some(function(r){return r.state==='wait'});renderSwap();
+  if(!SWAP.rows.length){setSwapState('','');return}
+  for(var i=0;i<SWAP.rows.length;i++){
+    var r=SWAP.rows[i];if(r.state!=='wait')continue;
+    r.state='busy';renderSwap();setSwapState('Gazooから読み込み中（'+(i+1)+'/'+SWAP.rows.length+'）','busy');
+    try{var res=await gas('importGazooCar',[gazooUrlFor(r.to)]);SWAP.cache[r.to]=res.car||{};if(seq!==SWAP.seq)return;r.next=SWAP.cache[r.to];r.state='ok'}
+    catch(e){if(seq!==SWAP.seq)return;r.state='ng';r.error=e.message}
+    renderSwap();
+  }
+  SWAP.busy=false;renderSwap();
+  var ok=SWAP.rows.filter(function(r){return r.state==='ok'}).length,ng=SWAP.rows.length-ok;
+  setSwapState(ok?ok+'台を入れ替えられます'+(ng?'。残り'+ng+'件は理由を確認してください':''):'入れ替えられる車がまだありません',ok?'ok':'');
+}
+function renderSwap(){
+  var a=document.activeElement,fi=a&&a.dataset?a.dataset.swapStock:null;
+  el('swapRows').innerHTML=SWAP.rows.map(function(r,i){
+    var n=r.next,o=r.car,im=n?imgSrc(n.image):'';
+    return'<div class="swap-row '+r.state+'"><div class="swap-old"><b>'+esc(o?o.name:r.old)+'</b><small>'+esc(o?(o.store||'')+' '+r.old:'')+'</small></div><span class="swap-arrow">→</span>'+
+      (n?'<div class="swap-new"><span class="thumb">'+(im?'<img src="'+esc(im)+'" alt="">':'写真')+'</span><div><b>'+esc(n.name||'車名なし')+'</b><small>'+esc((n.store||'')+' '+r.to+(n.priceTotal!=null?'　'+n.priceTotal+'万円':''))+'</small></div><label class="row-stock">車台<input type="text" inputmode="numeric" maxlength="12" data-swap-stock="'+i+'" value="'+esc(r.stock||'')+'" placeholder="下3桁"></label></div>'
+        :'<div class="swap-new msg">'+esc(r.state==='busy'||r.state==='wait'?'読み込み中（'+r.to+'）':(r.to&&r.state==='ng'&&r.bad!=='old'?r.to+'：':'')+r.error)+'</div>')+'</div>';
+  }).join('');
+  if(fi!=null){var f=el('swapRows').querySelector('[data-swap-stock="'+fi+'"]');if(f){f.focus();f.selectionStart=f.selectionEnd=f.value.length}}
+  var ok=SWAP.rows.filter(function(r){return r.state==='ok'}).length,b=el('swapApply');
+  b.disabled=SWAP.busy||!ok;b.textContent=ok?ok+'台を入れ替える':'入れ替える';
+}
+function applySwap(){
+  var p=page(),keepB=el('swapKeepBubble').checked,rows=SWAP.rows.filter(function(r){return r.state==='ok'}),noStock=0,first=null;
+  if(!rows.length)return;
+  rows.forEach(function(r){
+    var old=byUid(r.uid),at=p.carUids.indexOf(r.uid);if(!old||at<0)return;
+    // ほかのページに同じ車があれば、二重に登録せずその車を使う
+    var c=state.cars.filter(function(x){return String(x.id)===r.to})[0];
+    if(!c){c=carFromImport(r.next,gazooUrlFor(r.to));c.id=c.id||r.to;state.cars.push(c)}
+    var st=String(r.stock||'').trim();if(st)c.stock=/^\d{1,2}$/.test(st)?('000'+st).slice(-3):st;if(!c.stock)noStock++;
+    if(keepB&&old.bubble&&!c.bubble)c.bubble=clone(old.bubble);
+    p.carUids[at]=c.uid;if(!first)first=c.uid;
+    // 中古車は1台売り切り。どのページにも載らなくなった車はデータからも消す
+    if(!state.pages.some(function(x){return x.carUids.indexOf(old.uid)>=0}))state.cars=state.cars.filter(function(x){return x.uid!==old.uid});
+  });
+  listFilter='all';selectedUid=first;closeSwap();markDirty();histCommit();renderAll();
+  showToast(rows.length+'台を入れ替えました'+(noStock?'。車台番号が空の車が'+noStock+'台あります':''),undoAction());
+}
+function bindSwap(){
+  el('btnSwap').onclick=function(){openSwap('')};el('btnSwapCar').onclick=function(){var c=selected();if(c)openSwapFor([c])};
+  el('cardIssues').addEventListener('click',function(e){if(e.target.closest('[data-swap]'))openSwapFor([selected()])});
+  el('swapCancel').onclick=closeSwap;el('swapApply').onclick=applySwap;
+  el('swapText').addEventListener('input',function(){clearTimeout(SWAP.timer);SWAP.busy=true;el('swapApply').disabled=true;SWAP.timer=setTimeout(runSwap,600)});
+  el('swapText').addEventListener('paste',function(){setTimeout(function(){clearTimeout(SWAP.timer);runSwap()},0)});
+  el('swapRows').addEventListener('input',function(e){var i=e.target.dataset.swapStock;if(i!=null&&SWAP.rows[i])SWAP.rows[i].stock=e.target.value});
+}
+
+/* ===== 画面全体の操作 ===== */
+function closeTopModal(){
+  if(uiDlg.done){uiDlg.done({ok:false});return true}
+  var m=[['swapModal',closeSwap],['hoursModal',null],['addModal',closeAddModal],['excelModal',closeExcel],['igModal',null]].filter(function(x){return el(x[0]).classList.contains('show')})[0];
+  if(m){if(m[1])m[1]();else el(m[0]).classList.remove('show');return true}
+  if(el('topMore').open){el('topMore').open=false;return true}
+  return false;
+}
+function bindEase(){
+  el('btnUndo').onclick=function(){histGo(-1)};el('btnRedo').onclick=function(){histGo(1)};
+  el('syncState').onclick=function(){if(saveHold)showConflict()};
+  el('listFilter').addEventListener('click',function(e){var b=e.target.closest('[data-filter]');if(!b)return;listFilter=b.dataset.filter;var v=visibleCars();if(!isNarrow()&&v.length&&v.map(function(x){return x.uid}).indexOf(selectedUid)<0)selectedUid=v[0].uid;renderList();renderEditor()});
+  el('listSearch').addEventListener('input',renderList);
+  el('bulkBar').addEventListener('click',function(e){var b=e.target.closest('[data-bulk]');if(!b)return;if(b.dataset.bulk==='hide')hideSold();else openSwapFor(pageCars().filter(function(c){return c.soldout}))});
+  el('btnPrevCar').onclick=function(){stepCar(-1)};el('btnNextCar').onclick=function(){stepCar(1)};
+  el('btnBackList').onclick=function(){scrollToEl(el('listPanel'))};
+  el('btnBubbleAll').onclick=bubbleToAll;
+  el('btnHours').onclick=function(){el('topMore').open=false;renderHours();el('hoursModal').classList.add('show')};el('hoursClose').onclick=function(){el('hoursModal').classList.remove('show')};
+  // 完成プレビューのカードを押したら、その車の編集へ
+  el('pagePreview').addEventListener('click',function(e){
+    if(e.target.closest('a'))return;var card=e.target.closest('.utc-card');if(!card)return;
+    var c=pageCars().filter(isPublished)[[].indexOf.call(el('pagePreview').children,card)];
+    if(c){listFilter='all';el('listSearch').value='';select(c.uid);scrollToEl(isNarrow()?el('editPanel'):document.querySelector('.editrow'))}
+  });
+  try{el('pageSettings').open=localStorage.getItem('ucarPageSettings')==='1'}catch(e){}
+  el('pageSettings').addEventListener('toggle',function(){try{localStorage.setItem('ucarPageSettings',this.open?'1':'0')}catch(e){}});
+  document.addEventListener('click',function(e){if(el('topMore').open&&!e.target.closest('#topMore'))el('topMore').open=false});
+  ['swapModal','hoursModal','uiDialog'].forEach(function(id){el(id).addEventListener('mousedown',function(e){if(e.target===this&&id!=='swapModal')closeTopModal()})});
+  el('uiInput').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();el('uiOk').click()}});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!e.isComposing){if(closeTopModal())e.preventDefault();return}
+    // 確認窓の中でTabがうしろの画面へ抜けないようにする
+    if(e.key==='Tab'&&uiDlg.done){var f=[].slice.call(el('uiDialog').querySelectorAll('input,button')).filter(function(x){return x.offsetParent}),i=f.indexOf(document.activeElement);if(i<0||(e.shiftKey?i===0:i===f.length-1)){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}return}
+    var t=e.target,typing=t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    if(!(e.ctrlKey||e.metaKey)||typing||anyModalOpen())return;
+    var k=e.key.toLowerCase();
+    if(k==='z'&&!e.shiftKey){e.preventDefault();histGo(-1)}else if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();histGo(1)}
+  });
+  bindSwap();bindRefresh();
+}
+
+/* ===== いま動いている版 =====
+ * 9月〜11月に、直したはずの管理画面が2か月半古いままだったことがあるため、
+ * メニューに版を出し、GitHubに未反映の変更があれば知らせる。 */
+var TOOL_VERSION='30',TOOL_DATE='2026-12-25T10:07:00Z';
+function renderToolVer(extra){var d=new Date(TOOL_DATE);el('toolVer').innerHTML='管理画面 v'+TOOL_VERSION+'（'+(d.getMonth()+1)+'/'+d.getDate()+'）'+(extra?'<b>'+esc(extra)+'</b>':'')}
+async function checkToolVer(){
+  renderToolVer('');
+  try{
+    var r=await fetch('https://api.github.com/repos/'+boot.owner+'/'+boot.repo+'/commits?per_page=1&path=gas-webapp/index.html&sha='+encodeURIComponent(boot.branch));
+    if(!r.ok)return;var j=await r.json(),at=j[0]&&j[0].commit&&j[0].commit.author&&j[0].commit.author.date;
+    if(at&&Date.parse(at)-Date.parse(TOOL_DATE)>2*3600*1000)renderToolVer('GitHubに、まだ反映していない新しい版があります');
+  }catch(e){/* 確認できなくても編集には影響しない */}
+}
+function bind(){bindInsta();bindEase();
+  document.getElementById('pageSelect').addEventListener('change',function(){goPage(this.value)});
+  document.getElementById('btnPageAdd').onclick=async function(){var n=await uiPrompt({title:'新しいページを作る',input:{label:'ページ名',placeholder:'例：1月 初売りフェア'},ok:'作る'});if(!n)return;var id=nextPageId();state.pages.push({id:id,name:n,carUids:[]});markDirty();goPage(id);showToast('「'+n+'」を作りました。サイトに出すには、CMSに貼るコードが最初の1回だけ必要です',undoAction())};
+  document.getElementById('btnPageDuplicate').onclick=async function(){var p=page();if(!p)return;var n=await uiPrompt({title:'このページを複製する',text:'載せている車・並び順・カードの色を引き継ぎます。',input:{label:'新しいページ名',value:p.name+' コピー'},ok:'複製する'});if(!n)return;var id=nextPageId();state.pages.push(Object.assign(clone(p),{id:id,name:n}));markDirty();goPage(id);showToast('「'+n+'」を作りました',undoAction())};
+  document.getElementById('btnPageRename').onclick=async function(){var p=page();if(!p)return;var n=await uiPrompt({title:'ページの名前を変える',text:'管理画面の中だけの名前です。サイトには出ません。',input:{label:'ページ名',value:p.name},ok:'変更する'});if(!n)return;p.name=n;markDirty();renderPages()};
+  document.getElementById('btnPageDelete').onclick=async function(){if(state.pages.length<=1)return;var p=page(),only=p.carUids.filter(function(u){return !state.pages.some(function(x){return x.id!==p.id&&x.carUids.indexOf(u)>=0})});var r=await uiDialog({title:'「'+p.name+'」を削除しますか',text:'反映すると、CMSのこのページを貼った場所にカードが出なくなります。',ok:'ページを削除',danger:true,check:only.length?{label:'このページだけに載っている'+only.length+'台のデータも消す（登録は200台まで。いま'+state.cars.length+'台。消すと分析の集計からも外れます）'}:null});if(!r.ok)return;state.pages=state.pages.filter(function(x){return x.id!==p.id});if(r.checked)state.cars=state.cars.filter(function(c){return only.indexOf(c.uid)<0});markDirty();histCommit();goPage(defaultPageId());showToast('「'+p.name+'」を削除しました',undoAction())};
   
   document.getElementById('btnAdd').onclick=openAddModal;
   document.getElementById('addChoiceAuto').onclick=function(){chooseAddMode('auto')};
@@ -1321,18 +1993,17 @@ function bind(){bindInsta();
   addUrls.addEventListener('input',function(){scheduleAddImport(false)});
   addUrls.addEventListener('paste',function(){setTimeout(function(){scheduleAddImport(true)},0)});
   document.getElementById('btnDuplicate').onclick=duplicateSelected;
-  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(document.getElementById('addModal').classList.contains('show'))closeAddModal()});
-  document.getElementById('btnDelete').onclick=function(){var c=selected();if(!c||!confirm('「'+(c.name||'このクルマ')+'」を全ページから削除しますか？'))return;state.cars=state.cars.filter(function(x){return x.uid!==c.uid});state.pages.forEach(function(p){p.carUids=p.carUids.filter(function(u){return u!==c.uid})});selectedUid=null;markDirty();renderAll()};
+  document.getElementById('btnDelete').onclick=function(){var c=selected();if(c)removeCar(c.uid)};
   document.getElementById('btnUp').onclick=function(){moveSelected(-1)};document.getElementById('btnDown').onclick=function(){moveSelected(1)};
-  document.getElementById('btnPhoto').onclick=function(){document.getElementById('filePhoto').click()};document.getElementById('filePhoto').addEventListener('change',uploadPhoto);document.getElementById('fileFace').addEventListener('change',uploadFace);document.getElementById('btnSyncPull').onclick=adoptPages;document.getElementById('btnPhotoDelete').onclick=function(){var c=selected();if(!c)return;c.image='';c.autoImageUpdate=false;markDirty();renderEditor();renderPagePreview()};
+  document.getElementById('btnPhoto').onclick=function(){document.getElementById('filePhoto').click()};document.getElementById('filePhoto').addEventListener('change',uploadPhoto);document.getElementById('fileFace').addEventListener('change',uploadFace);document.getElementById('btnSyncPull').onclick=adoptPages;document.getElementById('btnPhotoDelete').onclick=function(){var c=selected();if(!c)return;c.image='';c.autoImageUpdate=false;markDirty();renderEditor();renderList();renderPagePreview()};
   document.getElementById('btnExcel').onclick=function(){document.getElementById('fileExcel').click()};bindExcelDrop();renderHours();document.getElementById('btnSaveHours').onclick=saveHours;document.getElementById('viewEdit').onclick=function(){setView('edit')};document.getElementById('viewAnalytics').onclick=function(){setView('analytics')};document.querySelectorAll('.an-tab').forEach(function(b){b.onclick=function(){anTab=b.dataset.an;renderAnalytics()}});document.getElementById('fileExcel').addEventListener('change',chooseExcel);document.getElementById('excelCancel').onclick=closeExcel;document.getElementById('excelApply').onclick=applyExcel;
   document.getElementById('previewPc').onclick=function(){setPreviewDevice('pc')};document.getElementById('previewSp').onclick=function(){setPreviewDevice('sp')};document.getElementById('btnCopyCms').onclick=copyCmsCode;
-  document.getElementById('btnPublish').onclick=function(){publish(false)};document.getElementById('btnPull').onclick=pullPublished;document.getElementById('btnGazoo').onclick=runGazoo;
-  document.getElementById('btnJumpAnalytics').onclick=function(){document.getElementById('topMore').removeAttribute('open');setView('analytics')};document.getElementById('btnLogout').onclick=function(){localStorage.removeItem('ucarEditorKey');auth.key='';location.reload()};
+  document.getElementById('btnPublish').onclick=function(){publish(false)};document.getElementById('btnPull').onclick=function(){el('topMore').open=false;pullPublished()};document.getElementById('btnGazoo').onclick=function(){el('topMore').open=false;runGazoo(false)};
+  document.getElementById('btnLogout').onclick=function(){el('topMore').open=false;localStorage.removeItem('ucarEditorKey');flushSave().catch(function(){}).then(function(){auth.key='';el('editorKey').value='';showLogin('')})};
   window.addEventListener('beforeunload',function(e){if(dirty||savePromise){e.preventDefault();e.returnValue=''}});
 }
 function setPreviewDevice(mode){var shell=document.getElementById('pagePreviewShell');shell.className='page-preview-shell '+(mode==='sp'?'sp':'pc');document.getElementById('previewPc').classList.toggle('active',mode!=='sp');document.getElementById('previewSp').classList.toggle('active',mode==='sp')}
-function moveSelected(dir){var p=page(),i=p?p.carUids.indexOf(selectedUid):-1,j=i+dir;if(i<0||j<0||j>=p.carUids.length)return;var t=p.carUids[i];p.carUids[i]=p.carUids[j];p.carUids[j]=t;markDirty();renderList();renderPagePreview()}
+function moveSelected(dir){var p=page(),i=p?p.carUids.indexOf(selectedUid):-1,j=i+dir;if(i<0||j<0||j>=p.carUids.length)return;var t=p.carUids[i];p.carUids[i]=p.carUids[j];p.carUids[j]=t;markDirty();select(selectedUid);renderPagePreview()}
 function fileToDataUrl(file){return new Promise(function(resolve,reject){var rd=new FileReader();rd.onerror=function(){reject(new Error('Excelファイルを読み込めませんでした。'))};rd.onload=function(){resolve(String(rd.result||''))};rd.readAsDataURL(file)})}
 async function chooseExcel(e){var file=e.target.files&&e.target.files[0];e.target.value='';await handleExcelFile(file)}
 
@@ -1341,12 +2012,12 @@ async function handleExcelFile(file){
   if(!file)return;
   if(!/\.xlsx$/i.test(file.name)){showToast('Excelファイル（.xlsx）を選んでください。');return}
   if(file.size>4*1024*1024){showToast('Excelファイルは4MB以内にしてください。');return}
-  syncStatus('Excelを読み取り、Gazooから車両情報を取得中…（20台で10秒ほど）','busy');
+  syncStatus('Excelを読み取り中…','busy');showToast('Excelを読み取り、Gazooから車の情報を集めています。20台で10秒ほどかかります');
   try{
     var data=await fileToDataUrl(file),b64=data.split(',')[1]||'';
     var r=await gas('previewExcelImport',[file.name,b64]);
-    excelPreview=r.preview;openExcel();
-  }catch(err){syncStatus('Excel確認エラー','err');alert(err.message)}
+    excelPreview=r.preview;openExcel();refreshPublishState();
+  }catch(err){refreshPublishState();uiAlert('Excelを読み取れませんでした',err.message)}
 }
 
 // 画面のどこへ落としても取り込めるようにする
@@ -1368,24 +2039,60 @@ function bindExcelDrop(){
   });
 }
 var EXCEL_FETCH={ok:['ok','Gazooから取得済み'],pending:['pending','掲載待ち（販売開始前）'],error:['error','Gazooを読めず（あとで自動で再確認）']};
-function openExcel(){var p=excelPreview;if(!p)return;var n={ok:0,pending:0,error:0},noStock=0;p.cars.forEach(function(c){if(n[c.gazooFetch]!=null)n[c.gazooFetch]++;if(!c.stock)noStock++});
+function openExcel(){var p=excelPreview;if(!p)return;el('excelReplaceTitle').textContent='「'+page().name+'」の中身を入れ替える';el('excelReplaceNote').textContent='いま載っている'+pageCars().length+'台を外して、Excelの'+p.cars.length+'台に置きかえます。CMSの貼り直しは不要です。';var n={ok:0,pending:0,error:0},noStock=0;p.cars.forEach(function(c){if(n[c.gazooFetch]!=null)n[c.gazooFetch]++;if(!c.stock)noStock++});
 document.getElementById('excelSummary').textContent=p.sourceFile+' から '+p.cars.length+'台を見つけました。';
-document.getElementById('excelResult').textContent='Gazooから取得済み '+n.ok+'台 ／ 掲載待ち '+n.pending+'台'+(n.error?' ／ 読めなかった '+n.error+'台':'')+'。車両NO・URL・車台番号はExcelから、価格・写真・年式などはGazooから入ります。'+(noStock?'\n車台番号が空欄の車が'+noStock+'台あります（取込後に一覧から入力できます）。':'');document.getElementById('excelPageName').value=p.pageName||'特選車';document.querySelector('input[name="excelMode"][value="replace"]').checked=true;document.getElementById('excelCars').innerHTML=p.cars.map(function(c,i){var f=EXCEL_FETCH[c.gazooFetch]||EXCEL_FETCH.pending;return'<div class="excel-row"><span class="excel-no">'+(i+1)+'台目</span><span><b>'+esc(c.name||'（車名なし）')+'</b><span class="excel-fetch '+f[0]+'">'+f[1]+'</span><br><small>'+esc(c.store||'店舗不明')+' / '+esc(c.id||'番号なし')+' / 車台 '+esc(c.stock||'未入力')+'</small></span><span class="excel-price">'+(c.priceTotal==null?'価格はGazoo掲載後':esc(c.priceTotal)+'万円')+'</span></div>'}).join('');document.getElementById('excelWarnings').textContent=(p.warnings||[]).length?'確認事項\n'+p.warnings.join('\n'):'';document.getElementById('excelModal').classList.add('show');syncStatus('Excel確認済み','ok')}
+document.getElementById('excelResult').textContent='Gazooから取得済み '+n.ok+'台 ／ 掲載待ち '+n.pending+'台'+(n.error?' ／ 読めなかった '+n.error+'台':'')+'。車両NO・URL・車台番号はExcelから、価格・写真・年式などはGazooから入ります。'+(noStock?'\n車台番号が空欄の車が'+noStock+'台あります（取込後に一覧から入力できます）。':'');document.getElementById('excelPageName').value=p.pageName||'特選車';document.querySelector('input[name="excelMode"][value="replace"]').checked=true;document.getElementById('excelCars').innerHTML=p.cars.map(function(c,i){var f=EXCEL_FETCH[c.gazooFetch]||EXCEL_FETCH.pending;return'<div class="excel-row"><span class="excel-no">'+(i+1)+'台目</span><span><b>'+esc(c.name||'（車名なし）')+'</b><span class="excel-fetch '+f[0]+'">'+f[1]+'</span><br><small>'+esc(c.store||'店舗不明')+' / '+esc(c.id||'番号なし')+' / 車台 '+esc(c.stock||'未入力')+'</small></span><span class="excel-price">'+(c.priceTotal==null?'価格はGazoo掲載後':esc(c.priceTotal)+'万円')+'</span></div>'}).join('');document.getElementById('excelWarnings').textContent=(p.warnings||[]).length?'確認事項\n'+p.warnings.join('\n'):'';document.getElementById('excelModal').classList.add('show')}
 function closeExcel(){document.getElementById('excelModal').classList.remove('show');excelPreview=null}
 function mergeExcelIntoState(preview,mode,pageName){var byId={},byUrl={};state.cars.forEach(function(c){if(c.id)byId[String(c.id)]=c;if(c.gazooUrl)byUrl[String(c.gazooUrl)]=c});var uids=[],importedAt=new Date().toISOString();preview.cars.forEach(function(src){var c=(src.id&&byId[String(src.id)])||(src.gazooUrl&&byUrl[String(src.gazooUrl)])||null;if(c){var keep={uid:c.uid,image:c.image||'',gazooImageUrl:c.gazooImageUrl||'',lastGazooCheck:c.lastGazooCheck||'',listedAt:c.listedAt||'',wasAuto:c.autoUpdate===true};
   // 空の値（Excelに列が無い・Gazooで取れなかった）で、すでに入っている値を消さない
   Object.keys(src).forEach(function(k){var v=src[k];if(k==='gazooFetch')return;if(v==null||v===''||(Array.isArray(v)&&!v.length))return;if(k==='specs'){c.specs=c.specs||{};Object.keys(v).forEach(function(sk){if(v[sk])c.specs[sk]=v[sk]});return}c[k]=clone(v)});c.uid=keep.uid;if(keep.image)c.image=keep.image;if(keep.gazooImageUrl)c.gazooImageUrl=keep.gazooImageUrl;if(keep.lastGazooCheck)c.lastGazooCheck=keep.lastGazooCheck;c.listedAt=keep.listedAt||importedAt;if(keep.wasAuto){c.autoUpdate=true;delete c.gazooPending}}else{c=clone(src);delete c.gazooFetch;c.uid=uid();c.listedAt=importedAt;state.cars.push(c)}if(c.autoUpdate!==false||c.gazooPending){c.syncPending=true;c.syncPendingAt=importedAt;c.gazooStatus='excel-imported'}else{delete c.syncPending;delete c.syncPendingAt}uids.push(c.uid)});if(mode==='new'){var id=nextPageId();state.pages.push({id:id,name:pageName,carUids:uids});currentPageId=id}else{var current=page();current.name=pageName;current.carUids=uids}selectedUid=uids[0]||null;localStorage.setItem('ucarWebPage',currentPageId);markDirty();renderAll()}
-async function applyExcel(){var p=excelPreview;if(!p)return;var name=document.getElementById('excelPageName').value.trim();if(!name){showToast('掲載ページ名を入力してください。');return}var mode=(document.querySelector('input[name="excelMode"]:checked')||{}).value||'replace',btn=document.getElementById('excelApply');btn.disabled=true;btn.textContent='取り込み中…';try{mergeExcelIntoState(p,mode,name);document.getElementById('excelModal').classList.remove('show');excelPreview=null;var ok=await publish(true);if(ok)alert('Excelの'+p.cars.length+'台を取り込み、サイトへの反映を開始しました。\nGazoo画像と最新情報は通常1〜2分で更新されます。')}finally{btn.disabled=false;btn.textContent='取り込んでサイトへ反映'}}
+async function applyExcel(){var p=excelPreview;if(!p)return;var name=document.getElementById('excelPageName').value.trim();if(!name){showToast('掲載ページ名を入力してください。');return}var mode=(document.querySelector('input[name="excelMode"]:checked')||{}).value||'replace',btn=document.getElementById('excelApply');btn.disabled=true;btn.textContent='取り込み中…';try{mergeExcelIntoState(p,mode,name);document.getElementById('excelModal').classList.remove('show');excelPreview=null;histCommit();await publish(true)}finally{btn.disabled=false;btn.textContent='取り込んでサイトへ反映'}}
 
 async function uploadPhoto(e){var f=e.target.files&&e.target.files[0],c=selected();e.target.value='';if(!f||!c)return;syncStatus('画像を準備中…','busy');try{var data=await resizeImage(f,1200,.84);syncStatus('画像を保存中…','busy');var r=await gas('uploadCarImage',[c.uid,data]);c.image=r.path;c.autoImageUpdate=false;markDirty();renderEditor();renderPagePreview();showToast('写真を保存しました')}catch(err){syncStatus('画像エラー','err');showToast(err.message)}}
 function resizeImage(file,maxW,q,type){return new Promise(function(resolve,reject){var rd=new FileReader();rd.onerror=reject;rd.onload=function(){var im=new Image();im.onerror=reject;im.onload=function(){var scale=Math.min(1,maxW/im.width),cv=document.createElement('canvas');cv.width=Math.round(im.width*scale);cv.height=Math.round(im.height*scale);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);resolve(cv.toDataURL(type||'image/jpeg',q))};im.src=rd.result};rd.readAsDataURL(file)})}
-async function publish(fromExcel){var b=document.getElementById('btnPublish');b.disabled=true;b.textContent='サイトへ反映中…';try{await flushSave();var r=await gas('publishCurrent',[revision]);revision=r.revision;state=r.data;dirty=false;syncStatus('サイト反映済み','ok');renderAll();var autos=state.cars.some(function(c){return c.autoUpdate!==false&&c.gazooUrl});if(autos){try{await gas('runGazooNow',[]);syncStatus('サイト反映済み・Gazoo更新中','busy')}catch(actionErr){showToast('公開できました。Gazoo更新だけ開始できませんでした。')}}if(!fromExcel){alert('サイトへの反映を開始しました。\n画像やGazoo情報は通常1〜2分で更新されます。')}return true}catch(e){syncStatus('サイト反映エラー','err');alert(e.message);return false}finally{b.disabled=false;b.textContent='変更をサイトへ反映'}}
-async function pullPublished(){if(!confirm('GitHubで公開中の最新データを読み込み、共有下書きを置き換えます。よろしいですか？'))return;try{syncStatus('読込中…','busy');var r=await gas('pullPublished',[]);revision=r.revision;state=r.data;dirty=false;selectedUid=null;if(!state.pages.some(function(p){return p.id===currentPageId}))currentPageId=state.pages[0].id;showSyncState('same');syncStatus('公開データを読込済み','ok');renderAll()}catch(e){syncStatus('読込エラー','err');showToast(e.message)}}
-async function runGazoo(){if(!confirm('Gazooから価格・画像・売約状況の更新を今すぐ開始しますか？\n「手動管理」の車は更新されません。'))return;try{syncStatus('Gazoo更新を開始中…','busy');var r=await gas('runGazooNow',[]);syncStatus('Gazoo更新を実行中','busy');alert(r.message+'\n\n通常1〜2分後に「その他」→「公開中の内容を読み直す」で結果を確認できます。')}catch(e){syncStatus('Gazoo開始エラー','err');showToast(e.message)}}
+var publishing=false;
+async function publish(fromExcel){
+  if(publishing)return false;
+  if(saveHold){showConflict();return false}
+  if(!fromExcel&&!(await confirmPublish()))return false;
+  publishing=true;setPublishLabel('サイトへ反映中…',true);syncStatus('サイトへ反映中…','busy');
+  try{
+    clearTimeout(saveTimer);
+    if(savePromise)await savePromise;
+    if(dirty)await saveNow();
+    var r=await gas('publishCurrent',[revision]);
+    revision=r.revision;setPubBase(r.data);showSyncState('same');
+    // 反映を待っている間に編集されていたら、その内容を残す
+    if(!dirty){state=r.data;if(!byUid(selectedUid))selectedUid=(pageCars()[0]||{}).uid||null;histCommit();renderAll()}
+    if(state.cars.some(function(c){return c.autoUpdate!==false&&c.gazooUrl})){try{await gas('runGazooNow',[])}catch(e2){showToast('反映しました。Gazooの更新だけ開始できませんでした');return true}}
+    refreshLater();showToast('サイトへ反映しました。新しい写真とGazooの情報は、1〜2分後に入れ替わります');
+    return true;
+  }catch(e){if(!saveHold){syncStatus('反映できませんでした','err');await uiAlert('サイトへ反映できませんでした',e.message)}return false}
+  finally{publishing=false;setPublishLabel('',false);refreshPublishState();if(dirty&&!saveHold)markDirty(true)}
+}
+// Gazooの更新が終わるころに、結果をこの画面にも読み込む
+function refreshLater(){[150,300].forEach(function(s){setTimeout(softRefresh,s*1000)})}
+async function pullPublished(){
+  if(!(await uiConfirm({title:'下書きを捨てて、サイトの内容に戻しますか',text:'まだサイトに反映していない変更は消えます。\nGazooの最新の価格や売約を見たいだけなら、この操作は不要です（自動で読み込まれます）。',ok:'サイトの内容に戻す',danger:true})))return;
+  try{syncStatus('読み込み中…','busy');histCommit();var r=await gas('pullPublished',[]);revision=r.revision;state=r.data;dirty=false;saveHold=false;setPubBase(state);selectedUid=byUid(selectedUid)?selectedUid:null;if(!state.pages.some(function(p){return p.id===currentPageId}))currentPageId=defaultPageId();if(!selectedUid||page().carUids.indexOf(selectedUid)<0)selectedUid=(pageCars()[0]||{}).uid||null;showSyncState('same');histCommit();renderAll();refreshPublishState();showToast('サイトの内容に戻しました',undoAction())}
+  catch(e){syncStatus('読み込めませんでした','err');showToast(e.message)}
+}
+async function runGazoo(sure){
+  if(!sure&&!(await uiConfirm({title:'Gazooの情報を今すぐ更新しますか',text:'価格・写真・売約を取り直して、サイトにも反映します。自動更新がOFFの車は変わりません。',ok:'更新する'})))return;
+  try{await gas('runGazooNow',[]);refreshLater();showToast('Gazooの更新を始めました。2〜3分後に、この画面にも反映されます')}
+  catch(e){uiAlert('Gazooの更新を始められませんでした',e.message)}
+}
 
 function syncTopHeight(){var t=document.querySelector('.top');if(t)document.documentElement.style.setProperty('--top-h',t.offsetHeight+'px')}
 window.addEventListener('resize',syncTopHeight);
-function applyBootstrap(r){syncTopHeight();showSyncState(r.syncState);if(r.settings&&r.settings.updateHours)updateHours=r.settings.updateHours.slice();renderHours();boot=r;state=r.data;revision=r.revision;var saved=localStorage.getItem('ucarWebPage');currentPageId=saved&&state.pages.some(function(p){return p.id===saved})?saved:(state.pages[0]?state.pages[0].id:'main');var first=pageCars()[0];selectedUid=first?first.uid:null;document.getElementById('blocker').classList.add('hide');syncStatus('下書き保存済み','ok');renderAll()}
+function applyBootstrap(r){
+  syncTopHeight();showSyncState(r.syncState);if(r.settings&&r.settings.updateHours)updateHours=r.settings.updateHours.slice();renderHours();
+  boot=r;state=r.data;revision=r.revision;dirty=false;saveHold=false;setPubBase(r.published);
+  var saved=null;try{saved=localStorage.getItem('ucarWebPage')}catch(e){}
+  currentPageId=saved&&state.pages.some(function(p){return p.id===saved})?saved:defaultPageId();
+  selectedUid=isNarrow()?null:(pageCars()[0]||{}).uid||null;
+  el('blocker').classList.add('hide');histReset();renderAll();refreshPublishState();checkToolVer();
+}
 function showLogin(message){document.getElementById('blocker').classList.remove('hide');document.getElementById('loginBox').style.display='block';document.getElementById('blockMsg').textContent='管理パスワードを入力してください。';document.getElementById('blockErr').textContent=message||'';document.getElementById('loginBtn').disabled=false;document.getElementById('loginBtn').textContent='管理画面を開く';syncStatus('ログイン待ち','busy')}
 async function login(){var key=document.getElementById('editorKey').value,btn=document.getElementById('loginBtn');if(key.length<16){showLogin('管理パスワードは16文字以上です。');return}auth={name:'担当者',key:key};btn.disabled=true;btn.textContent='確認中…';document.getElementById('blockErr').textContent='';try{var r=await gas('getBootstrap',[]);if(document.getElementById('rememberKey').checked)localStorage.setItem('ucarEditorKey',key);else localStorage.removeItem('ucarEditorKey');applyBootstrap(r)}catch(e){auth.key='';showLogin(e.message.replace(/^ACCESS_DENIED:\s*/,''))}}
 async function start(){initForm();bind();try{setView(localStorage.getItem('ucarView')==='analytics'?'analytics':'edit')}catch(e){setView('edit')}document.getElementById('loginBtn').onclick=login;document.getElementById('editorKey').addEventListener('keydown',function(e){if(e.key==='Enter')login()});auth.key=localStorage.getItem('ucarEditorKey')||'';document.getElementById('editorKey').value=auth.key;if(!auth.key){showLogin('');return}document.getElementById('blockMsg').textContent='保存済みの管理パスワードを確認しています…';document.getElementById('loginBox').style.display='none';try{applyBootstrap(await gas('getBootstrap',[]))}catch(e){localStorage.removeItem('ucarEditorKey');auth.key='';showLogin(e.message.replace(/^ACCESS_DENIED:\s*/,''))}}
