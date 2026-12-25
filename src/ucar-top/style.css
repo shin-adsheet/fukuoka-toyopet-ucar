@@ -1,0 +1,993 @@
+
+/* =========================================================
+   福岡トヨペット 中古車トップ（デザイン案 v7）
+   VOICE  トヨタの正規ディーラーらしい、清潔で頼れる、家族向けのやさしさ
+   IDEA   ディーラーのショールーム。回転台（ターンテーブル）と、県内7店舗の立体マップ
+   PICTURE ファーストビューは風景＋新着の実車（自動更新）。Three.jsで「3つの安心」と、福岡県の立体マップ
+   COLOUR 公式サイトの深緑 #00574B と緑のグラデーション、白、ミント
+   TYPE   Noto Sans JP（公式と同じ）、数字は Barlow Condensed、飾りに Satisfy（公式の Topics と同じ）
+   ========================================================= */
+:root{
+  --deep:#00574b;--deep-2:#0a6a5b;--deep-ink:#00463c;
+  --g-grad:linear-gradient(135deg,#69d094 0%,#3ab675 34%,#23995f 68%,#126f44 100%);
+  --g-btn:linear-gradient(135deg,#198050 0%,#126f44 55%,#00574b 100%);
+  --g-script:linear-gradient(180deg,#9bdc9e 0%,#55b96b 58%,#2f914e 100%);
+  --leaf:#3ab675;--leaf-2:#9bdc9e;
+  --paper:#fff;--mist:#eef7f1;--mist-2:#f6fbf8;
+  --ink:#3b322d;--ink-2:#5f5550;--ink-3:#857b75;--rule:#dbe6df;
+  --g-white:#fff;--g-gray:#f0f1f0;--g-mint:#c6ecdb;
+  --red:#d50f1c;--tel:#126f44;--focus:#1a7fd0;
+  --jp:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+  --num:"Barlow Condensed","Noto Sans JP",sans-serif;
+  --wrap:1180px;--r:12px;--hd:56px;
+}
+@media (min-width:761px){:root{--hd:60px}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--hd)}
+#inspect{scroll-margin-top:12px}
+body{margin:0;font-family:var(--jp);color:var(--ink-2);background:var(--paper);font-size:16px;line-height:1.8;letter-spacing:.03em;line-break:strict;overflow-x:clip}
+h1,h2,h3{color:var(--ink);letter-spacing:.02em;font-feature-settings:"palt";text-wrap:balance;margin:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+[hidden]{display:none!important}
+/* 日本語の改行：文節の切れ目で折り返す（切れ目の印はビルド時に入れる。データから入る文章は対応ブラウザの auto-phrase にまかせる） */
+p,li,dd,blockquote{text-wrap:pretty}
+@supports (word-break:auto-phrase){p,li,dd,b,small,figcaption,blockquote,h3{word-break:auto-phrase}}
+.kb{word-break:keep-all;overflow-wrap:anywhere}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 18px}
+.num{font-family:var(--num);font-feature-settings:"tnum" 1;letter-spacing:.01em}
+.notice{font-size:12px;color:var(--ink-3);line-height:1.7}
+.script{font-family:"Satisfy",cursive;background:var(--g-script);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;transform:rotate(-2deg);padding:0 8px 4px 0;line-height:1.1;margin:0}
+
+/* ボタン */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid transparent;cursor:pointer;line-height:1.25;text-align:center}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-main{background:var(--g-btn);color:#fff;box-shadow:0 2px 0 rgba(0,70,60,.25)}
+.btn-main:hover{filter:brightness(1.08)}
+.btn-dark{background:var(--deep);color:#fff}
+.btn-dark:hover{background:var(--deep-ink)}
+.btn-tel{background:#fff;color:var(--tel);border-color:var(--tel)}
+.btn-tel:hover{background:#eef7f1}
+.btn-white{background:#fff;color:var(--deep)}
+.btn-line{background:transparent;color:inherit;border-color:currentColor}
+
+/* ヘッダー */
+.hd{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid var(--rule);backdrop-filter:blur(6px)}
+.hd-in{display:flex;align-items:center;gap:20px;height:var(--hd)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand img{width:auto;height:19px}
+.brand span{font-size:12px;font-weight:700;color:var(--ink-2);line-height:1.2;white-space:nowrap}
+.hd .btn{white-space:nowrap}
+@media (max-width:379px){.brand span{display:none}}
+@media (min-width:761px){.brand img{height:22px}.brand span{font-size:13px}}
+.gnav{display:none;gap:4px;margin-left:auto}
+.gnav a{padding:8px 12px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:700;color:var(--ink-2)}
+.gnav a:hover{background:var(--mist);color:var(--ink)}
+.gnav a[aria-current="true"]{background:var(--deep);color:#fff}
+.hd .btn{min-height:40px;font-size:14px;padding:0 12px;margin-left:auto}
+@media (min-width:900px){.gnav{display:flex}.hd .btn{margin-left:8px}}
+
+/* ---------- ファーストビュー（背景は風景の絵。車は「いちばん新しい在庫」の実車写真で、自動で入れ替わる） ---------- */
+.fv{position:relative;background:#eef8f2;overflow:hidden;isolation:isolate}
+.fv-art{position:absolute;inset:0;z-index:-1}
+.fv-art img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 70%}
+.fv-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.93) 0%,rgba(255,255,255,.72) 30%,rgba(255,255,255,.1) 58%,rgba(255,255,255,.72) 82%,rgba(255,255,255,.9) 100%)}
+.fv-in{display:grid;gap:9px;padding-top:12px;padding-bottom:14px}
+.fv-logo{display:none}
+.fv-badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 5px;padding:0;list-style:none}
+.fv-badges li{font-size:12px;font-weight:700;color:#fff;background:var(--deep);border-radius:4px;padding:2px 8px;line-height:1.6}
+.fv-badges li.alt{background:#fff;color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--deep)}
+.fv h1{font-size:clamp(24px,7.5vw,52px);line-height:1.22;font-weight:900;color:var(--deep)}
+.fv-lead{margin:3px 0 0;font-size:clamp(14px,3.9vw,21px);font-weight:700;color:var(--ink);line-height:1.5}
+.fv-cars{display:grid;grid-template-columns:1.18fr 1fr;gap:8px;height:clamp(104px,29vw,150px)}
+.fvcar{position:relative;display:block;min-width:0;border-radius:12px;overflow:hidden;background:#dfe9e3;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,50,43,.25);text-decoration:none}
+.fvcar .cph{width:100%;height:100%;aspect-ratio:auto}
+.fvcar .nm{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 5px;color:#fff;background:linear-gradient(180deg,rgba(0,40,34,0),rgba(0,40,34,.82));font-size:12px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fvcar i{position:absolute;left:0;top:0;font-style:normal;font-size:11px;font-weight:900;color:#fff;background:var(--red);padding:2px 9px;border-radius:0 0 8px 0;line-height:1.6}
+.fvcar:nth-child(3){display:none}
+.fv-new{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.fv-new .big{display:flex;align-items:baseline;gap:5px;color:var(--deep);margin:0;line-height:1}
+.fv-new .big b{font-size:15px;font-weight:900}
+.fv-new .big .num{font-size:44px;line-height:.86;font-weight:700}
+.fv-new .big span{font-size:15px;font-weight:900}
+.fv-live{display:flex;align-items:center;gap:7px;margin:0;font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.4}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--leaf);flex:none}
+@media (prefers-reduced-motion:no-preference){.pulse{animation:pulse 2s ease-out infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(58,182,117,.55)}80%,100%{box-shadow:0 0 0 10px rgba(58,182,117,0)}}}
+.fv-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fv-cta .btn{min-height:48px;font-size:15px;padding:0 8px}
+@media (min-width:761px){
+  .fv-art img{object-position:50% 60%}
+  .fv-art::after{background:linear-gradient(90deg,rgba(255,255,255,.93) 0%,rgba(255,255,255,.72) 40%,rgba(255,255,255,.06) 62%)}
+  .fv-in{grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);grid-template-rows:auto auto auto;column-gap:36px;row-gap:16px;align-content:center;min-height:clamp(380px,33vw,440px);padding-top:28px;padding-bottom:28px}
+  .fv-logo{display:block;width:210px;height:auto;margin-bottom:14px}
+  .fv-badges li{font-size:13px;padding:3px 10px}
+  .fv h1{font-size:clamp(32px,3.7vw,50px)}
+  .fv-cars{grid-column:2;grid-row:1/4;height:auto;align-self:center;grid-template-columns:2.06fr 1fr;grid-template-rows:1fr 1fr;gap:12px;aspect-ratio:2.17/1}
+  .fvcar:first-child{grid-row:1/3}
+  .fvcar:nth-child(3){display:block}
+  .fvcar{border-width:3px;border-radius:14px}
+  .fvcar .nm{font-size:14px;padding:26px 12px 8px}
+  .fvcar i{font-size:13px;padding:3px 12px}
+  .fv-new .big .num{font-size:58px}
+  .fv-cta{display:flex}
+  .fv-cta .btn{padding:0 24px;min-height:54px}
+}
+
+/* ---------- 最新情報（フェア・店舗ブログ・インスタを1本に） ---------- */
+.news{background:#fff;border-top:4px solid transparent;border-image:var(--g-grad) 1;padding:10px 0 14px}
+.news-top{display:flex;align-items:center;gap:6px 12px;margin-bottom:8px;flex-wrap:wrap}
+.news-top p{margin:0 0 0 auto;font-size:12px;color:var(--ink-3)}
+.news-top h2{font-size:15px;color:var(--deep);flex:none}
+.seg{display:flex;gap:4px;padding:3px;background:var(--mist);border-radius:999px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;border:0;background:transparent;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;color:var(--ink-2);cursor:pointer;min-height:38px}
+.seg button[aria-selected="true"]{background:#fff;color:var(--deep);box-shadow:0 1px 3px rgba(0,60,50,.15)}
+.rail,.chips,.shop-tabs,.sfac{scroll-padding-inline:18px}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:2px 18px 4px}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start;flex:none}
+.ncard{width:250px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--mist-2);border:1px solid var(--rule);border-radius:10px;padding:8px}
+.ncard img{width:84px;height:64px;object-fit:cover;border-radius:6px;background:#dfe9e3}
+.ncard b{display:block;font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ncard small{display:block;font-size:12px;color:var(--ink-3)}
+.ncard.fair{width:296px;background:#fff6f6;border-color:#f3c9cc}
+.ncard.fair small{color:var(--red);font-weight:700;white-space:nowrap}
+.ncard .new{display:inline-block;margin-right:6px;font-size:11px;font-weight:900;color:var(--red)}
+.ncard.fair.big{width:min(520px,86vw);grid-template-columns:1fr;padding:0 0 12px;overflow:hidden}
+.ncard.big img{width:100%;height:auto;aspect-ratio:8/3;border-radius:0}
+.ncard.big>span{padding:0 14px}
+.ncard.big b{font-size:16px}
+.ncard.big small{font-size:13px;line-height:1.6}
+.ncard.ig{grid-template-columns:64px minmax(0,1fr);width:230px;cursor:pointer;text-align:left;font:inherit}
+.ncard.ig i{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--g-btn)}
+.ncard.ig i svg{width:34px;height:34px}
+.ig-box{display:grid;gap:12px;justify-items:center}
+.ig-frame{width:100%;max-width:540px;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#fff}
+.ig-frame iframe{display:block;width:100%;height:470px;border:0}
+.ig-side{display:grid;gap:8px;text-align:center;justify-items:center}
+.ig-side p{margin:0;font-size:14px}
+@media (min-width:761px){.ig-box{grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:32px;align-items:center;justify-content:start}.ig-side{text-align:left;justify-items:start}.ig-side p{font-size:15px}}
+
+/* ---------- 車の写真 ----------
+   GAZOOの写真は撮影ブースの中で暗めに写っている。明るい部分はそのまま、暗い部分だけを持ち上げて車を見やすくする（色味は変えない）。
+   写真の上に入っている緑の帯（高さの約11.5%）は、枠の外に出して隠す */
+.cph{position:relative;display:block;overflow:hidden;isolation:isolate;aspect-ratio:1.51;background:#e4e8e6}
+.cph img{position:absolute;left:0;bottom:0;width:100%;height:calc(113.1% + 1px);max-width:none;object-fit:cover;object-position:50% 100%;filter:brightness(1.1) contrast(1.05) saturate(1.1)}
+.cph::after{content:"";position:absolute;inset:0;background:rgba(236,245,255,.95);mix-blend-mode:soft-light;pointer-events:none}
+/* 写真の上のラベル。車に重ならないように、写真の外（上）に置く。
+   色はGAZOOの公式マークと、中古車イベントのカードに合わせる：トヨタ認定中古車＝赤、トヨタ認定中古車ライト＝緑、どちらでもない車＝灰色 */
+.lb{display:flex;align-items:center;justify-content:space-between;gap:6px;height:30px;padding:0 10px;background:#e4e8e6;color:var(--ink);font-size:13.5px;line-height:1.3;letter-spacing:0;white-space:nowrap}
+.lb.std{background:#c8161d;color:#fff}
+.lb.light{background:#0e7a45;color:#fff}
+.lb b{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.lb svg{width:16px;height:16px;flex:none}
+.lb i{flex:none;font-style:normal;font-size:11.5px;font-weight:700;line-height:1.6;padding:0 6px;border-radius:4px;background:#fff;color:var(--deep)}
+.nw{flex:none;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:0;text-decoration:none;padding:0 7px;border-radius:4px;border:1.5px solid var(--deep);color:var(--deep);background:#fff}
+/* 車の値段と条件（価格と一緒に載せる決まりの項目は、省かずに場所を決めて並べる） */
+.lcar h3 .m,.car h3 .m{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.lcar h3 .m.long,.car h3 .m.long{font-size:.87em}
+.lcar h3 .m i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#e3f3ea;color:var(--deep)}
+.lcar h3 .m i svg{width:13px;height:13px}
+.lcar h3 .g,.car h3 .g{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:500;line-height:1.6;color:var(--ink-2);letter-spacing:0}
+.lcar h3 small,.car h3 small{font-size:1em;font-weight:500;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcar h3 em,.car h3 em{flex:none;display:inline-flex;align-items:center;gap:2px;font-style:normal;font-weight:700;color:var(--ink);white-space:nowrap}
+.lcar h3 em svg,.car h3 em svg{width:13px;height:13px;color:#0b8054}
+.pr{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2px 8px}
+.price{margin:0;color:var(--deep);line-height:1;white-space:nowrap}
+.price span{display:block;font-size:12px;font-weight:700;color:var(--ink-2);line-height:1.35}
+.price b{font-size:32px;font-weight:700;line-height:1}
+.price b small{font-size:.62em}
+.price i{font-style:normal;font-size:13px;font-weight:700;margin-left:3px}
+.brk{margin:0;font-size:12px;line-height:1.5;color:var(--ink-2);letter-spacing:0}
+.brk span{display:block;text-align:right;white-space:nowrap}
+.spec{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1fr) minmax(0,1.12fr);margin:0;border-radius:8px;background:#f0f6f2}
+.spec div{padding:5px 0 6px;text-align:center;min-width:0}
+.spec div+div{box-shadow:-1px 0 0 #d3e3da}
+.spec dt{font-size:11px;color:var(--ink-2);line-height:1.4;letter-spacing:0}
+.spec dd{margin:0;font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.4;letter-spacing:0;white-space:nowrap}
+.ok{display:flex;flex-wrap:wrap;gap:1px 12px;margin:0;padding:0;list-style:none;font-size:12.5px;font-weight:500;line-height:1.55;color:var(--ink);letter-spacing:0}
+.ok li{display:flex;align-items:center;gap:3px;white-space:nowrap}
+.ok svg{width:14px;height:14px;flex:none;color:#0b8054}
+.ok .no,.ok .no svg{color:var(--ink-2)}
+.ok .warn svg{color:var(--red)}
+.ok .warn{color:var(--red);font-weight:700}
+
+/* ---------- 最近入った車 ---------- */
+.lot{background:var(--deep);color:#fff;padding:36px 0 40px;overflow:hidden}
+.bays-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;margin-bottom:16px}
+.bays-head h2{color:#fff;font-size:clamp(24px,5.6vw,34px);font-weight:900;line-height:1.35;display:flex;align-items:baseline;gap:2px 12px;flex-wrap:wrap}
+.bays-head .cnt{display:inline-flex;align-items:baseline;gap:3px;font-size:15px;color:var(--leaf-2)}
+.bays-head .cnt .num{font-size:1.9em;line-height:1}
+.bays-head p{margin:0;font-size:14px;color:#d5ebe0}
+.bays-auto{grid-column:2;grid-row:1/3;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer}
+.bays-auto:hover{background:rgba(255,255,255,.14)}
+.bays-auto svg{width:16px;height:16px}
+.bays-wrap{position:relative;--w:min(76vw,296px)}
+.bays{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:0 calc(50% + 18px - var(--w)/2)}
+.bays::-webkit-scrollbar{display:none}
+.bays>*{flex:0 0 var(--w);scroll-snap-align:center}
+/* 一覧の期限を過ぎたとき：車を出さずに、GAZOOへ案内する */
+.nostock{grid-column:1/-1;flex:1 0 100%!important;margin:0;padding:28px 20px;border-radius:12px;background:#fff;color:var(--ink);display:grid;justify-items:center;gap:8px;text-align:center;font-size:14px}
+.nostock b{font-size:17px}
+.no-stock .bays{padding-inline:18px}
+.no-stock .bays-arrow,.no-stock .bays-auto,.no-stock #lot-note,.no-stock .bays-head .cnt,.no-stock .fv .big,.no-stock .fv-live,.no-stock #fv-cars,.no-stock .finder-sub{display:none!important}
+.lcar,.car{container-type:inline-size}
+@container (max-width:259px){.lb{font-size:12px;padding:0 8px;gap:4px}.lb svg{width:14px;height:14px}.lb i{font-size:10.5px;padding:0 4px}}
+@container (max-width:250px){.spec dd{font-size:13.5px}.ok{gap:1px 6px;font-size:12px}.price b{font-size:33px!important}.brk{font-size:11.5px}}
+.lcar{display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:12px;overflow:hidden;text-decoration:none;min-width:0}
+.lcar .bd{display:flex;flex-direction:column;gap:8px;flex:1;padding:9px 14px 12px}
+.lcar h3{font-size:19px;font-weight:900;line-height:1.35}
+.lcar .price b{font-size:38px}
+.scars .lcar h3 em{display:none}
+/* 左右の矢印：カード全体の上下中央。カードの文字に重ならないように、カードの外側に置く */
+.bays-arrow{position:absolute;top:50%;margin-top:-21px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--deep);box-shadow:0 2px 10px rgba(0,25,20,.35);cursor:pointer;display:grid;place-items:center}
+.bays-arrow svg{width:20px;height:20px}
+.bays-arrow:hover{background:var(--mist)}
+.bays-wrap{--side:clamp(-16px,calc((100vw - var(--w))/4 - 39px),0px)}
+.bays-arrow.prev{left:var(--side)}.bays-arrow.next{right:var(--side)}
+@media (min-width:761px){
+  .lot{padding:40px 0 52px}
+  .bays-head{margin-bottom:18px;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 22px}
+  .bays-head p{align-self:end;padding-bottom:7px}
+  .bays-auto{grid-column:3;grid-row:1}
+  .bays{gap:18px;margin:0;padding:0}
+  .bays>*{flex:0 0 calc((100% - 54px)/4);scroll-snap-align:start}
+  .bays-wrap{--side:0px;padding:0 54px}
+  .bays-arrow{width:46px;height:46px;margin-top:-23px}
+  .bays-arrow svg{width:24px;height:24px}
+  .lcar:hover h3 .m{text-decoration:underline;text-underline-offset:3px}
+}
+/* ノートPCなど幅がせまい画面では3台、タブレットでは2台ずつ。1台が細くなると文字が読みにくいため */
+@media (min-width:761px) and (max-width:1179px){.bays>*{flex-basis:calc((100% - 36px)/3)}}
+@media (min-width:761px) and (max-width:939px){.bays>*{flex-basis:calc((100% - 18px)/2)}}
+@media (min-width:1270px){.bays-wrap{--side:-54px;padding:0}}
+/* ノートPCなど縦のせまい画面では、見出しからカードの下まで一度に見えるように詰める */
+@media (min-width:761px) and (max-height:700px){.lot{padding:16px 0 24px}.bays-head{margin-bottom:12px}.bays-head h2{font-size:28px}.lcar .bd{gap:6px;padding:7px 14px 9px}}
+@media (min-width:1400px){.bays-wrap{--side:-68px}.bays-arrow{width:52px;height:52px;margin-top:-26px}}
+
+/* ---------- セクション共通 ---------- */
+.sec{padding:36px 0 44px}
+.sec-h{margin-bottom:22px}
+.sec-h .script{font-size:30px}
+.sec-h h2{font-size:clamp(24px,5.6vw,36px);line-height:1.35;font-weight:900}
+.sec-h p{margin:8px 0 0;font-size:15px;max-width:40em}
+@media (min-width:761px){.sec{padding:60px 0 72px}.sec-h .script{font-size:40px}}
+
+/* ---------- 選ぶ理由：15秒の動画 → 3つの安心 → お店のこと ---------- */
+.digest{display:grid;gap:12px;margin:0 0 30px}
+.dg-player{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b2a24}
+.dg-player>*{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.dg-poster{padding:0;background:none;cursor:pointer}
+.dg-poster img{display:block;width:100%;height:100%;object-fit:cover}
+.dg-poster svg{display:none;position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;padding:14px 12px 14px 16px;border-radius:50%;background:rgba(0,70,60,.88);color:#fff}
+.dg-player.tap .dg-poster svg{display:block}
+.dg-side h3{font-size:18px;font-weight:900;color:var(--deep);line-height:1.45}
+.dg-steps{list-style:none;margin:2px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dg-steps button{display:block;width:100%;padding:0;border:0;background:none;text-align:left;color:inherit;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere}
+.dg-steps li{position:relative;font-size:0;color:var(--ink-3)}
+.dg-steps li button{min-height:26px}
+.dg-steps li::before,.dg-steps li i{content:"";position:absolute;left:0;top:10px;height:4px;border-radius:2px;pointer-events:none}
+.dg-steps li::before{width:100%;background:#d5e6dc}
+.dg-steps li i{width:100%;background:var(--deep);transform:scaleX(0);transform-origin:left}
+.dg-steps li.done i{transform:scaleX(1)}
+.dg-now{margin:0;font-size:15px;font-weight:700;color:var(--ink);min-height:1.6em}
+@media (min-width:761px){
+  .digest{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;margin-bottom:48px}
+  .dg-side h3{font-size:23px}
+  .dg-steps{grid-template-columns:1fr;gap:0;margin-top:14px}
+  .dg-steps li{font-size:16px;font-weight:700;transition:color .2s}
+  .dg-steps li button{padding:11px 0 11px 18px;min-height:46px;line-height:1.5}
+  .dg-steps li button:hover{color:var(--deep)}
+  .dg-steps li::before,.dg-steps li i{left:0;top:6px;width:4px;height:calc(100% - 12px)}
+  .dg-steps li i{transform:scaleY(0);transform-origin:top}
+  .dg-steps li.done i{transform:scaleY(1)}
+  .dg-steps li.on{color:var(--deep)}
+  .dg-now{display:none}
+}
+.why-cards{display:none}
+.acard{background:#fff;border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.acard .st{height:186px;background:radial-gradient(120% 100% at 50% 0%,#ffffff 0%,#e7f5ec 55%,#d3ecdd 100%);display:grid;place-items:center}
+.acard .st canvas{width:100%;height:100%;display:block}
+.acard .st>svg{width:72px;height:72px;color:var(--deep)}
+.acard .st.is3d>svg{display:none}
+.acard .bd{padding:14px 16px 16px}
+.acard h3{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900;color:var(--deep);line-height:1.35}
+.acard h3 .num{width:32px;height:32px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:700;flex:none}
+.acard .k{margin:6px 0 0;font-size:15px;font-weight:900;color:var(--ink)}
+.acard p{margin:4px 0 0;font-size:14.5px;line-height:1.75}
+.acard .notice{font-size:12px;margin-top:6px}
+.acard .more,.why-cards>.more{display:block;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--deep)}
+.why-cards>.more{margin:-2px 0 0;text-align:center}
+.why-cards .anshin-h{margin:0 0 -4px;font-size:16px}
+/* 動画を開くボタン */
+.vbtn{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center;width:100%;margin-top:12px;border:1.5px solid var(--deep);border-radius:12px;background:#fff;padding:6px 12px 6px 6px;text-align:left;cursor:pointer;color:var(--deep)}
+.vbtn:hover{background:var(--mist-2)}
+.vth{position:relative;display:block;border-radius:8px;overflow:hidden;background:var(--deep);width:54px;height:68px}
+.vth img{width:100%;height:100%;object-fit:cover}
+.vth::after{content:"";position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:rgba(255,255,255,.94) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2300574b' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:0 1px 5px rgba(0,0,0,.35)}
+.vbtn b{display:block;font-size:14.5px;font-weight:900;line-height:1.4}
+.vbtn small{display:block;font-size:12px;font-weight:700;color:var(--ink-2);line-height:1.5}
+.why-top{display:grid;gap:18px}
+.stage3d{position:relative;aspect-ratio:1/1;max-height:460px;width:100%;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#ffffff 0%,#e7f5ec 55%,#d3ecdd 100%);touch-action:pan-y}
+.stage3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage3d .fallback{position:absolute;inset:0;display:grid;place-items:center}
+.stage3d .fallback svg{width:46%;height:auto;color:var(--deep)}
+.stage3d .fallback{transition:opacity .3s}
+.stage-cap{position:absolute;left:12px;top:12px;z-index:3;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.93);border-radius:14px;padding:8px 14px 8px 8px;box-shadow:0 2px 12px rgba(0,60,50,.14);pointer-events:none;max-width:calc(100% - 24px)}
+.stage-cap:empty{display:none}
+.stage-cap .n{width:38px;height:38px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-family:var(--num);font-size:24px;font-weight:700;flex:none;line-height:1}
+.stage-cap b{display:block;font-size:16px;font-weight:900;color:var(--deep);line-height:1.3}
+.stage-cap small{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.4}
+.tags3d{position:absolute;inset:0;pointer-events:none;z-index:2}
+.tag3d{position:absolute;left:0;top:0;font-size:12.5px;font-weight:700;color:var(--deep);background:#fff;border:1.5px solid var(--leaf);border-radius:999px;padding:3px 10px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,60,50,.15);opacity:0;transition:opacity .45s ease}
+.tag3d.on{opacity:1}
+.stage-ctrl{position:absolute;left:10px;right:10px;bottom:8px;z-index:3;display:flex;align-items:center;gap:8px}
+.stage-ctrl #stage-play{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--deep);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 5px rgba(0,60,50,.2);flex:none}
+.stage-ctrl #stage-play svg{width:16px;height:16px}
+.stage3d:not(.is3d) .stage-ctrl #stage-play{display:none}
+.prog{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:260px}
+.prog button{border:0;background:transparent;padding:0;height:40px;cursor:pointer;display:flex;align-items:center}
+.prog i{display:block;width:100%;height:5px;border-radius:3px;background:rgba(0,87,75,.18);overflow:hidden;position:relative}
+.prog b{position:absolute;inset:0;background:var(--deep);transform-origin:left center;transform:scaleX(0)}
+.prog button[aria-current="true"] i{background:rgba(0,87,75,.3)}
+.stage-hint{margin-left:auto;font-size:12px;color:var(--ink-3);white-space:nowrap}
+@media (max-width:420px){.stage-hint{display:none}.stage-cap b{font-size:15px}}
+.anshin-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:900;color:var(--deep);margin:0 0 10px}
+.anshin-h i{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--deep);border-radius:4px;padding:2px 7px}
+.atabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.atabs button{border:1.5px solid var(--rule);background:#fff;border-radius:10px;padding:8px 6px;cursor:pointer;font-size:13px;font-weight:700;line-height:1.35;min-height:56px;color:var(--ink);text-align:center}
+.atabs button b{display:block;font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
+.atabs button small{display:none}
+.atabs button span{display:block;font-family:var(--num);font-size:20px;color:var(--leaf);line-height:1}
+.atabs button[aria-selected="true"]{border-color:var(--deep);background:var(--deep);color:#fff}
+.atabs button[aria-selected="true"] span{color:var(--leaf-2)}
+.apanel{display:grid;gap:4px 22px;align-items:start;align-content:start;min-height:292px}
+.apanel h3{font-size:24px;font-weight:900;color:var(--deep);display:flex;align-items:center;gap:10px}
+.apanel h3 .num{width:34px;height:34px;border-radius:50%;background:var(--deep);color:#fff;display:inline-grid;place-items:center;font-size:21px;font-weight:700;flex:none}
+.apanel p{margin:8px 0 0;font-size:16px;color:var(--ink)}
+.apanel .notice{margin-top:8px;font-size:12px;color:var(--ink-3)}
+.apanel .more{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.apanel .more .btn{min-height:44px;font-size:14px;padding:0 14px}
+.apanel .vbtn{grid-template-columns:1fr;gap:8px;margin-top:0;padding:8px 8px 10px;text-align:center}
+.apanel .vth{width:100%;height:auto;aspect-ratio:9/14}
+.apanel .vth::after{width:46px;height:46px;margin:-23px 0 0 -23px;background-size:28px}
+.apanel.tall{grid-template-columns:minmax(0,1fr) 158px}
+.apanel.wide{grid-template-columns:minmax(0,1fr) 192px}
+.apanel.wide .vth{aspect-ratio:16/9}
+.why-more{display:grid;gap:14px;margin-top:30px}
+.wcard{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--rule);display:flex;flex-direction:column;min-width:0}
+.wcard .ph{aspect-ratio:16/9;background:#dfe9e3}
+.wcard .ph img{width:100%;height:100%;object-fit:cover}
+.wcard .bd{padding:16px 18px 18px}
+.wcard h3{font-size:19px;font-weight:900;color:var(--deep);line-height:1.45}
+.wcard p{margin:6px 0 0;font-size:15px}
+.wcard .cap{font-size:12px;color:var(--ink-3);margin-top:8px}
+@media (min-width:761px){
+  .why-top{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+  .stage3d{aspect-ratio:auto;height:480px;max-height:none}
+  .atabs{grid-template-columns:1fr;gap:8px}
+  .atabs button{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;text-align:left;padding:10px 14px;min-height:64px;align-items:center}
+  .atabs button span{grid-row:1/3;width:40px;height:40px;border-radius:50%;background:var(--mist);display:grid;place-items:center;font-size:22px}
+  .atabs button b{font-size:16px;font-weight:900}
+  .atabs button small{display:block;font-size:13px;color:var(--ink-3);font-weight:700}
+  .atabs button[aria-selected="true"] span{background:rgba(255,255,255,.14)}
+  .atabs button[aria-selected="true"] small{color:#cde9db}
+  .why-more{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* 約60項目の点検整備（全項目） */
+.insp{margin-top:14px;background:#fff;border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.insp summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:12px 18px;font-weight:900;color:var(--deep);font-size:16px;line-height:1.5}
+.insp summary::-webkit-details-marker{display:none}
+.insp summary::after{content:"";flex:none;width:11px;height:11px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.insp[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.insp summary small{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.insp-in{padding:0 18px 18px}
+.insp-lg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 14px;font-size:13px;font-weight:700;color:var(--ink)}
+.insp-lg span::before,.insp-grid li::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--leaf-2);margin-right:7px;flex:none}
+.insp-lg .add::before,.insp-grid li.add::before{background:var(--deep)}
+.insp-grid{columns:3;column-gap:30px}
+.insp-grid section{break-inside:avoid;padding:0 0 10px}
+.insp-grid h4{margin:0 0 4px;font-size:13.5px;color:var(--deep);line-height:1.5;border-bottom:1px solid var(--rule);padding-bottom:2px}
+.insp-grid ul{list-style:none;margin:0;padding:0}
+.insp-grid li{display:flex;align-items:baseline;font-size:13.5px;line-height:1.7;color:var(--ink)}
+.insp-in>p{margin:12px 0 0;font-size:13px}
+
+/* ---------- 探す（おすすめ・ジャンル・予算・使い方を1か所に） ---------- */
+/* 選ぶところ（探し方のタブと条件）は、ヘッダーの下に付いてくる */
+.finder{background:var(--g-mint);--ink-3:#5f5550;--rule:#c9dcd2}
+.finder .script{background:linear-gradient(180deg,#3ab675 0%,#126f44 70%);-webkit-background-clip:text;background-clip:text}
+.finder .sec-h{margin-bottom:10px}
+.find-bar{position:sticky;top:var(--hd);z-index:30;background:var(--g-mint);padding:6px 0}
+.find-bar.stuck,.shop-bar.stuck{box-shadow:0 8px 14px -10px rgba(0,60,50,.55)}
+.find-bar .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:3px;border-radius:11px;background:#fff}
+.find-bar .seg button{min-height:38px;padding:0 2px;border-radius:8px;font-size:14.5px;letter-spacing:0;white-space:nowrap}
+.find-bar .seg button:hover{background:var(--mist)}
+.find-bar .seg button[aria-selected="true"]{background:var(--deep);color:#fff;box-shadow:none}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:6px -18px 0;padding:0 18px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid #fff;background:#fff;border-radius:999px;padding:0 14px;min-height:36px;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap;letter-spacing:0}
+.chip:hover{border-color:var(--leaf)}
+.chip[aria-pressed="true"]{border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep);color:var(--deep);background:#eefaf4}
+@media (min-width:761px){
+  .find-bar{padding:10px 0}
+  .find-bar .wrap{display:flex;align-items:center;gap:18px}
+  .find-bar .seg{flex:0 0 440px}
+  .find-bar .seg button{font-size:15px}
+  .chips{margin:0;padding:0;flex:1;min-width:0;flex-wrap:nowrap}
+}
+@media (min-width:761px) and (max-width:1000px){.find-bar .seg{flex-basis:320px}.find-bar .seg button{font-size:14px}}
+#find-panel{padding-top:10px;scroll-margin-top:calc(var(--hd) + 60px)}
+.finder-sub{font-size:13.5px;color:var(--ink-2);margin:0 0 10px;line-height:1.6}
+.finder-sub:empty{display:none}
+.finder-sub.big{font-size:17px;font-weight:900;color:var(--deep);margin:0 0 12px;line-height:1.5}
+.finder-sub.big small{display:block;font-size:13px;font-weight:500;color:var(--ink-2)}
+/* 使い方で選ぶ（スマホでも押しやすい小さめのランプ） */
+.use{display:grid;gap:12px;margin-bottom:18px}
+.conds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cond{width:100%;min-height:64px;display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:8px;text-align:left;padding:8px 10px;border-radius:10px;border:1.5px solid var(--rule);background:#fff;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.4}
+.cond svg{width:26px;height:26px;color:var(--ink-3)}
+.cond[aria-pressed="true"]{border-color:var(--deep);background:#f2faf5}
+.cond[aria-pressed="true"] svg{color:var(--deep)}
+.cluster{background:var(--deep);background-image:radial-gradient(90% 120% at 50% 0%,#0f7565 0%,var(--deep) 60%);color:#fff;border-radius:14px;padding:14px}
+.lamps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:0 0 10px;padding:0;list-style:none}
+.lamp{aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;background:#0b4d43;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.3);transition:background .25s,color .25s,box-shadow .25s}
+.lamp svg{width:58%;height:58%}
+.lamp.on{background:#1e8f5c;color:#eaffef;box-shadow:0 0 0 2px rgba(155,220,158,.25),0 0 12px rgba(105,208,148,.75)}
+.cluster-sub b{color:#fff;font-weight:900;font-size:1.12em}
+.cluster-msg{margin:0;font-size:17px;font-weight:900;line-height:1.4;color:#fff}
+.cluster-sub{margin:2px 0 10px;font-size:12.5px;color:#cde9db}
+.cluster .btn{width:100%;min-height:48px}
+@media (min-width:761px){
+  .use{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start;gap:18px}
+  .conds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cluster{position:sticky;top:calc(var(--hd) + 82px);padding:20px}
+  .lamps{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}
+  .cluster-msg{font-size:20px}
+}
+/* 在庫カード：スマホは写真を左・情報を右に置いた横長、PCは写真を上に */
+.cards{display:grid;gap:10px}
+.cards.swap{animation:swap .28s ease both}
+@keyframes swap{from{opacity:.3}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cards.swap{animation:none}}
+.car{position:relative;min-width:0;background:#fff;border-radius:12px;padding:10px;display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);grid-template-rows:auto 1fr;gap:8px 12px}
+.car .pc{align-self:start;min-width:0;border-radius:8px;overflow:hidden}
+.car .bd{grid-column:2;grid-row:1/3;display:grid;gap:4px;align-content:start;min-width:0}
+.car h3{font-size:15.5px;line-height:1.4}
+.car h3 a{text-decoration:none}
+.car h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:12px}
+.car h3 a:focus-visible{outline:0}
+.car:focus-within{box-shadow:0 0 0 3px var(--focus)}
+.shopline{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0;font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.5;letter-spacing:0}
+.shopline .go{display:inline-flex;align-items:center;gap:1px;color:var(--deep);white-space:nowrap}
+.shopline .go svg{width:14px;height:14px}
+.shopline span:first-child{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.shopline span:first-child svg{width:14px;height:14px;color:#0b8054}
+.car .call{grid-column:1;grid-row:2;align-self:end;position:relative;z-index:2}
+.car .call .btn{width:100%;min-height:40px;font-size:13.5px;padding:0 6px;gap:5px}
+.car .call .btn svg{width:15px;height:15px}
+.car .call .see{display:none}
+.cards-more{display:flex;justify-content:center;margin-top:12px}
+.cards-more .btn{width:100%;max-width:420px}
+@media (min-width:761px){
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .car{display:flex;flex-direction:column;padding:0;gap:0;overflow:hidden}
+  .car .bd{display:flex;flex-direction:column}
+  .car .pc{border-radius:0;align-self:stretch}
+  .car .pc .nw{display:none}
+  .car .bd{flex:1;gap:6px;padding:12px 14px 0}
+  .car h3{font-size:18px;font-weight:900}
+  .car .shopline{display:none}
+  .car .call{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px 14px;pointer-events:none}
+  .car .call .btn{pointer-events:auto}
+  .car .call .see{display:inline-flex;pointer-events:none}
+  .car:hover h3 .m{text-decoration:underline;text-underline-offset:3px}
+}
+@media (min-width:1080px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 車種名で探す（GAZOOが開く） */
+.models{margin-top:22px}
+.models b{display:block;font-size:14px;color:var(--ink);margin-bottom:8px}
+.models div{display:flex;flex-wrap:wrap;gap:6px}
+.models a{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.75);font-size:13.5px;font-weight:700;color:var(--deep);text-decoration:none;letter-spacing:0}
+.models a:hover{background:#fff}
+.models svg{width:13px;height:13px}
+@media (max-width:760px){.models{margin-top:18px}.models div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}.models div::-webkit-scrollbar{display:none}.models a{flex:none;white-space:nowrap}}
+.finder-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(0,87,75,.2)}
+.finder-foot p{margin:0;font-size:12.5px;color:var(--ink-2)}
+.finder-foot .btn{width:100%}
+@media (min-width:761px){.finder-foot .btn{width:auto}}
+
+/* ---------- 店舗：追従する店舗タブ ＋ 立体マップ ＋ 横（スマホは下）から出る店舗パネル ---------- */
+#shops{background:var(--g-gray);--ink-3:#6b615b;--rule:#d9dfdb;--mist-2:#fff}
+.shop-bar{position:sticky;top:var(--hd);z-index:30;background:var(--g-gray)}
+.shop-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:7px 18px;scroll-padding-inline:18px}
+.shop-tabs::-webkit-scrollbar{display:none}
+.shop-tabs button{flex:none;min-height:44px;border-radius:10px;border:1.5px solid var(--rule);background:#fff;padding:3px 12px;cursor:pointer;text-align:center;line-height:1.25;color:var(--ink);white-space:nowrap}
+.shop-tabs button b{display:block;font-size:14px;font-weight:900}
+.shop-tabs button small{display:block;font-size:11px;font-weight:700;color:var(--ink-3)}
+.shop-tabs button:hover{border-color:var(--leaf)}
+.shop-tabs button[aria-pressed="true"]{border-color:var(--deep);background:var(--deep);color:#fff}
+.shop-tabs button[aria-pressed="true"] small{color:#cde9db}
+@media (min-width:900px){.shop-tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin:0;padding:8px 0;overflow:visible}.shop-tabs button{padding:4px 4px}}
+
+.mapstage{position:relative;margin-top:14px;border-radius:18px;overflow:hidden}
+.map3{position:relative;height:420px;background:radial-gradient(120% 100% at 50% 0%,#f3faf8 0%,#e6f4f1 60%,#dcefeb 100%);touch-action:pan-y}
+.map3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map3 .fallback{position:absolute;inset:0}
+.map3 .fallback svg{width:100%;height:100%}
+@media (min-width:761px){.map3{height:620px}}
+.pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pin{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:auto;border:0;background:#fff;color:var(--deep);border-radius:10px;padding:4px 10px 5px;box-shadow:0 2px 8px rgba(0,60,50,.25);cursor:pointer;white-space:nowrap;line-height:1.25;text-align:center;transition:opacity .3s,background .2s;will-change:transform}
+.pin b{display:block;font-size:12.5px;font-weight:900}
+.pin small{display:block;font-size:10.5px;font-weight:700;color:var(--ink-2)}
+.pin::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;background:inherit;transform:translateX(-50%) rotate(45deg)}
+.pin::before{content:"";position:absolute;left:calc(50% - 1px);top:100%;width:2px;height:var(--lift,0px);background:rgba(0,87,75,.45)}
+.pin:hover{background:var(--mist)}
+.pin.dim{opacity:.38}
+.pin[aria-pressed="true"]{background:var(--red);color:#fff;z-index:2}
+.pin[aria-pressed="true"] small{color:#ffe3e5}
+@media (min-width:761px){.pin b{font-size:14px}.pin small{font-size:12px}}
+.me-label{position:absolute;left:0;top:0;z-index:3;background:#1a7fd0;color:#fff;font-size:12px;font-weight:900;border-radius:999px;padding:3px 10px;pointer-events:none;white-space:nowrap}
+.map-hint{position:absolute;left:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:700;color:var(--deep);background:rgba(255,255,255,.95);border-radius:999px;padding:6px 13px;box-shadow:0 2px 8px rgba(0,60,50,.15);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;pointer-events:none}
+.map-hint.on{opacity:1;transform:none}
+.mapstage.open .map-hint{opacity:0}
+.map-hint svg{width:18px;height:18px}
+.map3:not(.is3d) .map-hint{display:none}
+.near-btn{position:absolute;right:12px;top:12px;z-index:4;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border-radius:999px;border:0;background:#fff;color:var(--deep);font-weight:900;font-size:13.5px;cursor:pointer;box-shadow:0 2px 10px rgba(0,60,50,.25)}
+.near-btn svg{width:18px;height:18px}
+.near-btn:hover{background:var(--mist)}
+.near-btn:disabled{opacity:.7;cursor:progress}
+.near-msg{margin:10px 0 0;font-size:14px;color:var(--ink);line-height:1.7}
+.near-msg:empty{display:none}
+.near-msg a{color:var(--deep);font-weight:700}
+
+/* 店舗パネル（PC＝左から、スマホ＝下から） */
+.mpanel{position:absolute;z-index:5;left:14px;top:14px;bottom:14px;width:368px;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,50,43,.3);overflow:auto;overscroll-behavior:auto;transform:translateX(calc(-100% - 24px));visibility:hidden;transition:transform .4s cubic-bezier(.2,.75,.25,1),visibility 0s .4s}
+.mapstage.open .mpanel{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.2,.75,.25,1)}
+@media (prefers-reduced-motion:reduce){.mpanel,.mapstage.open .mpanel{transition:none}}
+.mp-close{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--ink);box-shadow:0 1px 6px rgba(0,0,0,.3);cursor:pointer;display:grid;place-items:center}
+.mp-close svg{width:17px;height:17px}
+.mp-ph{aspect-ratio:2/1;background:#dfe9e3}
+.mp-ph img{width:100%;height:100%;object-fit:cover}
+.mp-bd{padding:14px 18px 18px}
+.mp-kind{margin:0;font-size:12.5px;font-weight:700;color:var(--ink-3);line-height:1.5}
+.mp-bd h3{font-size:24px;font-weight:900;color:var(--deep);line-height:1.35}
+.scount{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.scount li{display:inline-flex;align-items:baseline;gap:3px;font-size:13px;font-weight:700;color:var(--deep);background:var(--mist);border-radius:8px;padding:3px 11px;line-height:1.4}
+.scount .num{font-size:24px;line-height:1.05}
+.scount .n{color:#fff;background:var(--red)}
+.mp-acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:14px 0 0;padding:0 0 14px;border-bottom:1px solid var(--rule)}
+.mp-acts a,.mp-acts button{display:grid;justify-items:center;gap:5px;border:0;background:transparent;padding:2px 0;cursor:pointer;text-decoration:none;color:var(--deep);font-size:12.5px;font-weight:700;line-height:1.3;text-align:center}
+.mp-acts i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--deep);background:#fff}
+.mp-acts .on i{background:var(--deep);color:#fff}
+.mp-acts svg{width:21px;height:21px}
+.mp-acts a:hover i,.mp-acts button:hover i{background:var(--mist)}
+.mp-acts .on:hover i{background:var(--deep-ink)}
+.mp-info{list-style:none;margin:0;padding:10px 0 0;display:grid;gap:9px}
+.mp-info li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;font-size:14px;line-height:1.6;color:var(--ink)}
+.mp-info svg{width:20px;height:20px;color:var(--deep);margin-top:1px}
+.mp-info a{color:var(--deep);font-weight:700}
+
+/* 7店舗の一覧（どの店舗も選んでいないとき） */
+.shop-detail{min-width:0;margin-top:20px;scroll-margin-top:calc(var(--hd) + 74px)}
+.sgrid{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.scard{background:#fff;border:1px solid var(--rule);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:118px minmax(0,1fr)}
+.scard .ph{position:relative;background:#dfe9e3;border:0;padding:0;cursor:pointer;display:block;min-height:112px}
+.scard .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scard .bd{padding:10px 12px 12px;min-width:0}
+.scard small{display:block;font-size:12px;font-weight:700;color:var(--ink-3);line-height:1.4}
+.scard h3{font-size:18px;font-weight:900;color:var(--deep);line-height:1.35}
+.scard .scount{margin-top:4px}
+.scard .scount li{font-size:12px;padding:2px 8px}
+.scard .scount .num{font-size:19px}
+.scard .acts{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.scard .acts .btn{min-height:42px;font-size:13.5px;padding:0 6px}
+.scard.near{border-style:dashed;border-color:var(--leaf);background:var(--mist-2);grid-template-columns:1fr;align-content:center}
+.scard.near .bd{padding:18px;text-align:center}
+.scard.near p{margin:0 0 12px;font-size:15px;font-weight:700;color:var(--ink)}
+@media (min-width:761px){
+  .sgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .scard{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .scard .ph{aspect-ratio:3/2;min-height:0}
+  .scard .bd{padding:12px 14px 14px;display:flex;flex-direction:column}
+  .scard .acts{margin-top:auto;padding-top:12px}
+}
+
+/* 選んだ店舗のくわしい情報 */
+.sd{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.sd-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;border-left:6px solid var(--leaf);padding-left:14px}
+.sd-h small{width:100%;font-size:12.5px;font-weight:700;color:var(--ink-3)}
+.sd-h h3{font-size:clamp(23px,5.6vw,30px);font-weight:900;color:var(--deep);line-height:1.3}
+.sd-h .scount{margin:0}
+.sd h4{margin:0 0 10px;font-size:17px;font-weight:900;color:var(--ink);line-height:1.4}
+.sgal-w{position:relative;border-radius:14px;overflow:hidden;background:#dfe9e3}
+.sgal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sgal::-webkit-scrollbar{display:none}
+.sgal figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative;aspect-ratio:3/2}
+.sgal img{width:100%;height:100%;object-fit:cover}
+.sgal figcaption{position:absolute;left:12px;bottom:12px;font-size:13px;font-weight:700;color:#fff;background:rgba(0,40,34,.74);border-radius:6px;padding:3px 11px}
+.sgal-w button.ar{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--deep);box-shadow:0 2px 10px rgba(0,30,25,.35);cursor:pointer;display:grid;place-items:center}
+.sgal-w .ar svg{width:20px;height:20px}
+.sgal-w .ar.p{left:10px}.sgal-w .ar.n{right:10px}
+.sth{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}
+.sth button{border:0;padding:0;border-radius:8px;overflow:hidden;cursor:pointer;aspect-ratio:3/2;position:relative;background:#dfe9e3}
+.sth img{width:100%;height:100%;object-fit:cover}
+.sth button[aria-current="true"]::after{content:"";position:absolute;inset:0;border:3px solid var(--deep);border-radius:8px}
+.mgr{margin:0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start}
+.mgr .av{width:92px;height:92px;border-radius:50%;overflow:hidden;background:var(--mist);display:grid;place-items:center;color:var(--leaf)}
+.mgr .av img{width:100%;height:100%;object-fit:cover}
+.mgr .av svg{width:46px;height:46px}
+.mgr figcaption{grid-column:1;text-align:center;font-size:13px;font-weight:900;color:var(--ink);line-height:1.4;margin-top:-6px}
+.mgr figcaption small{display:block;font-size:11.5px;font-weight:700;color:var(--ink-3)}
+.mgr blockquote{word-break:normal;position:relative;grid-column:2;grid-row:1/3;margin:0;padding:14px 16px;background:#fff;border-radius:14px;font-size:14.5px;line-height:1.85;color:var(--ink)}
+.mgr blockquote::before{content:"";position:absolute;left:-9px;top:34px;border:solid transparent;border-width:8px 10px 8px 0;border-right-color:#fff}
+.spoints{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.spoints li{font-size:13px;font-weight:700;color:var(--deep);background:#fff;border:1.5px solid var(--leaf);border-radius:6px;padding:3px 10px}
+.sinfo{display:grid;grid-template-columns:5em minmax(0,1fr);gap:7px 10px;margin:0;font-size:14.5px}
+.sinfo dt{color:var(--ink-3);font-weight:700}
+.sinfo dd{margin:0;color:var(--ink)}
+.sinfo a{color:var(--deep);font-weight:700}
+.sfac{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.sfac li{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:3px 10px}
+.sfac li svg{width:14px;height:14px;color:var(--deep)}
+.sd-r{display:grid;gap:18px;align-content:start;min-width:0}
+.sacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sacts .btn{min-height:50px;font-size:14.5px;padding:0 8px}
+.scars{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:2px 18px 6px;scroll-padding-inline:18px}
+.scars::-webkit-scrollbar{display:none}
+.scars>*{flex:0 0 min(66vw,250px);scroll-snap-align:start}
+.sd-more{display:grid;gap:10px;margin-top:12px}
+.sblogs{display:grid;gap:8px}
+.sblog{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--mist-2);border:1px solid var(--rule);border-radius:12px;padding:8px}
+.sblog img{width:96px;height:68px;object-fit:cover;border-radius:7px;background:#dfe9e3}
+.sblog b{font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sblog small{display:block;font-size:12px;color:var(--ink-3)}
+@media (min-width:761px){
+  .sd{gap:32px}
+  .sd-top{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:32px;align-items:start}
+  .mgr{grid-template-columns:116px minmax(0,1fr);gap:18px}
+  .mgr .av{width:116px;height:116px}
+  .mgr blockquote{font-size:15px}
+  .scars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;padding:0;overflow:visible}
+  .sd-more{grid-template-columns:auto auto 1fr;justify-content:start}
+  .sd-more .btn{padding:0 24px}
+  .sblogs{grid-template-columns:1fr 1fr;gap:14px}
+}
+.shops-common{margin-top:18px;font-size:13px;color:var(--ink-2)}
+.shops-common a{color:var(--deep);font-weight:700}
+
+
+.ib{display:inline-block}
+.nb{white-space:nowrap}
+.stage3d:not(.is3d) .stage-hint{display:none}
+@media (min-width:761px){.why-top{align-items:stretch}.stage3d{height:auto;min-height:480px;max-height:none;aspect-ratio:auto}}
+.vbtn b{word-break:keep-all;overflow-wrap:anywhere}
+@media (min-width:761px) and (max-width:1000px){.why-top{grid-template-columns:minmax(0,1fr);gap:20px}.stage3d{min-height:430px}.atabs{grid-template-columns:repeat(3,minmax(0,1fr))}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.apanel.tall{grid-template-columns:minmax(0,1fr) 172px}.apanel.tall .vbtn b{font-size:13.5px;letter-spacing:0}
+.has-jp .ncard b,.has-jp .sblog b,.has-jp .mgr blockquote,.has-jp .car h3,.has-jp .lcar h3{word-break:keep-all;overflow-wrap:anywhere}
+.mpanel{scrollbar-width:thin;scrollbar-color:#b9d3c6 transparent}
+@media (min-width:761px){.fv h1{font-size:clamp(32px,3.7vw,47px)}}
+.insp .insp-lg{margin-bottom:18px}
+/* 買取 */
+.sell-sec{background:linear-gradient(120deg,#1a8552 0%,#126f44 55%,#0d5f45 100%);color:#fff;padding:40px 0}
+.sell{display:grid;gap:18px}
+.sell h2{color:#fff;font-size:clamp(22px,5vw,32px);font-weight:900;line-height:1.4}
+.sell p{margin:6px 0 0;color:#fff}
+.sell .acts{display:flex;flex-wrap:wrap;gap:10px}
+@media (min-width:761px){.sell-sec{padding:56px 0}.sell{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+.notes{padding:32px 0 40px}
+.ft-notes{font-size:12px;color:var(--ink-2);line-height:1.8;margin:0;padding:0 0 0 1.2em}
+.site-ft{background:var(--deep-ink);color:#c9ddd3;padding:36px 0 110px;font-size:13px}
+.site-ft a{color:#fff}
+.site-ft nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:16px}
+.dock{transform:translateY(115%);transition:transform .25s ease}
+.dock.show{transform:none}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.1fr);gap:2px;padding:4px 6px calc(4px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--rule)}
+.dock a,.dock button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:50px;border:0;border-radius:10px;background:transparent;color:var(--ink-3);font-size:11px;font-weight:700;line-height:1.3;text-decoration:none;cursor:pointer;white-space:nowrap;letter-spacing:0;transition:color .2s}
+.dock svg{width:23px;height:23px}
+.dock a[aria-current="true"]{color:var(--deep)}
+.dock .tel{background:var(--deep);color:#fff;margin:0 2px 0 4px}
+@media (min-width:900px){.dock{display:none}.site-ft{padding-bottom:40px}}
+/* 動画の再生窓 */
+dialog.vmodal{border:0;padding:0;background:#0b1512;border-radius:16px;overflow:hidden;color:#fff;width:min(94vw,calc((100dvh - 120px) * var(--ar,.5625)));max-width:94vw}
+dialog.vmodal::backdrop{background:rgba(6,20,17,.78)}
+.vmodal header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px}
+.vmodal h2{color:#fff;font-size:14.5px;line-height:1.4}
+.vmodal button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center}
+.vmodal button svg{width:18px;height:18px}
+.vmodal .vbox{aspect-ratio:var(--ar,.5625);background:#000}
+.vmodal iframe{display:block;width:100%;height:100%;border:0}
+dialog.tel-sheet{border:0;padding:0;border-radius:14px;max-width:440px;width:calc(100% - 24px);color:var(--ink)}
+dialog.tel-sheet::backdrop{background:rgba(10,30,26,.6)}
+.tel-sheet header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--rule)}
+.tel-sheet h2{font-size:18px}
+.tel-sheet header button{border:0;background:var(--mist);width:40px;height:40px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.tel-sheet header svg{width:18px;height:18px}
+.tel-sheet ul{list-style:none;margin:0;padding:6px 10px 10px}
+.tel-sheet li a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 10px;border-radius:8px;text-decoration:none}
+.tel-sheet li a:hover{background:var(--mist)}
+.tel-sheet li b{font-size:15px}
+.tel-sheet li .num{font-size:20px;color:var(--tel);font-weight:600}
+.tel-sheet p{margin:0;padding:0 20px 16px;font-size:12px;color:var(--ink-2)}
+.draft-bar{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;justify-content:center;padding:5px 14px;background:#fff3b5;color:#1d2731;font-size:12px;line-height:1.6;border-bottom:1px solid #e6d36a}.draft-bar b{font-size:12.5px}
+
+/* =========================================================
+   スマホ（幅760px以下）
+   考え方：1画面に主役は1つ。囲み・線・色つきの札を減らし、余白と文字の大小で区切る。
+   文字の大きさは 22（見出し）・17（小見出し）・15（本文）・13（補足）・12/11（注記）を基本にして、
+   目立たせるのは「車名」と「支払総額」だけにする。
+   車のカードは、上から1段ずつ：ラベル → 写真 → 車名 → 価格 → 年式・距離・車検 → 条件
+   ========================================================= */
+.only-sp,.bays-ctl,.ndet>summary{display:none}
+@media (max-width:760px){
+  :root{--hd:0px;--line:#e2e9e5}
+  .only-pc,.script{display:none!important}
+  .only-sp{display:inline}
+  p.only-sp{display:block}
+  .draft-bar{flex-wrap:nowrap;gap:8px;padding:3px 8px;font-size:10.5px;letter-spacing:0;white-space:nowrap}
+  .draft-bar b{font-size:inherit}
+  .notice{font-size:12px}
+
+  /* ヘッダー：固定しない（移動と電話は、下のメニューにある） */
+  .hd{position:static;border-bottom:0;background:#fff;backdrop-filter:none}
+  .hd-in{height:52px;gap:10px}
+  .brand{min-height:44px}
+  .brand img{height:18px}
+  .hd .btn{min-height:36px;padding:0 14px;gap:5px;font-size:13px;border-width:1.5px;border-radius:999px}
+  .hd .btn svg{width:15px;height:15px}
+  .hd .btn .l{display:none}
+
+  /* ファーストビュー：お店の名前 → 写真 → 押すところ1つ */
+  .fv-in{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding-top:16px;padding-bottom:8px}
+  .fv-head,.fv-cars,.fv-cta .btn-main{grid-column:1/-1}
+  .fv-badges{flex-wrap:nowrap;align-items:center;gap:0;margin:0 0 4px}
+  .fv-badges li,.fv-badges li.alt{padding:0;border-radius:0;background:none;box-shadow:none;color:var(--deep);font-size:12px;line-height:1.3;white-space:nowrap}
+  .fv-badges li.alt{margin-left:9px;padding-left:9px;border-left:1.5px solid rgba(0,87,75,.35)}
+  .fv h1{font-size:clamp(25px,7.6vw,40px)}
+  .fv-lead{margin-top:4px;font-size:15px}
+  .fv-cars{height:auto;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 12px}
+  .fvcar{aspect-ratio:3/2;border:0;border-radius:10px;box-shadow:none}
+  .fvcar .nm,.fvcar i{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0 0 0 0)}
+  .fv-new,.fv-cta{display:contents}
+  .fv-new .big{display:none}
+  .fv-cta .btn-main{order:1;min-height:56px;border-radius:12px;background:var(--deep);box-shadow:none;font-size:17px;font-weight:900}
+  .fv-cta .btn-main .num{margin:0 2px 0 6px;font-size:31px;line-height:1;vertical-align:-3px}
+  .no-stock .fv-cta .cnt{display:none}
+  .no-stock .fv-head{margin-bottom:14px}
+  .fv-live{order:2;font-size:12px;font-weight:500}
+  .fv-cta .btn-tel{order:3;min-height:44px;padding:0;border:0;background:none;font-size:14px;gap:0}
+  .fv-cta .btn-tel::after,.car .see::after,.scard h3::after{content:"";flex:none;width:7px;height:7px;margin-left:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+
+  /* 最新情報：枠をなくして、写真と文字だけに */
+  .news{padding:16px 0 22px;border-top:0;border-image:none}
+  .news-top{flex-wrap:nowrap;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .news-top h2{font-size:17px;color:var(--ink)}
+  .news-top .seg{gap:0;margin-right:-9px;padding:0;border-radius:0;background:none;overflow:visible}
+  .news-top .seg button{position:relative;min-height:42px;padding:0 9px;border-radius:0;font-size:13px;color:var(--ink-3);letter-spacing:0}
+  .news-top .seg button[aria-selected="true"]{background:none;box-shadow:none;color:var(--deep)}
+  .news-top .seg button[aria-selected="true"]::after{content:"";position:absolute;left:9px;right:9px;bottom:6px;height:2px;border-radius:1px;background:currentColor}
+  .rail{gap:20px}
+  .ncard,.ncard.fair,.ncard.ig{width:270px;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:0;border:0;border-radius:0;background:none}
+  .ncard img,.ncard.ig i{width:92px;height:68px;border-radius:8px}
+  .ncard b{font-size:14px}
+  .ncard.ig i{background:var(--deep)}
+  .ncard.fair.big{width:min(520px,82vw);grid-template-columns:1fr;gap:8px}
+  .ncard.big img{width:100%;height:auto;border-radius:10px}
+  .ncard.big>span{padding:0}
+
+  /* 最近入った車：1枚ずつ。となりのカードは見せない */
+  .lot{padding:30px 0 20px}
+  .bays-head{display:block;margin-bottom:14px}
+  .bays-head h2{flex-wrap:nowrap;justify-content:space-between;font-size:22px}
+  .bays-head .cnt{font-size:14px}
+  .bays-head p{margin-top:2px;font-size:13px}
+  .bays-head .bays-auto{display:none}
+  .bays-wrap{--w:min(calc(100vw - 68px),400px);--side:calc((100% - var(--w))/2 - 20px)}
+  .bays{gap:44px}
+  .bays-arrow{width:40px;height:40px;margin-top:-20px;box-shadow:0 1px 6px rgba(0,25,20,.3)}
+  .bays-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 0;color:#d5ebe0}
+  .bays-ctl .num{min-width:3.4em;font-size:17px;text-align:right}
+  .bays-ctl .bays-auto{width:40px;height:40px;border:0;background:rgba(255,255,255,.12)}
+  .bays-ctl .bays-auto svg{width:14px;height:14px}
+
+  /* 車のカード（最近入った車・在庫を探す・店舗の新着で共通） */
+  .cards{gap:14px}
+  .car,.lcar{display:flex;flex-direction:column;gap:0;padding:0;border-radius:14px;overflow:hidden}
+  .car .pc{align-self:stretch;border-radius:0}
+  .car .pc .nw{display:none}
+  .lb{padding:0 12px 0 16px;font-size:13px}
+  .lb i{font-size:12px}
+  .car .cph,.lcar .cph{aspect-ratio:1.6}
+  .car .bd,.lcar .bd{display:flex;flex-direction:column;gap:0;padding:12px 16px 14px}
+  .car h3,.lcar h3{font-size:18px;font-weight:900;line-height:1.4}
+  .car h3 .nw{padding:0;border:0;background:none;color:var(--red);font-size:13px}
+  .lcar h3 .m i{width:18px;height:18px;background:none}
+  .car h3 .g,.lcar h3 .g{font-size:13px;color:var(--ink-2)}
+  .car h3 em,.lcar h3 em{font-weight:500;color:var(--ink-2)}
+  .pr{margin-top:8px}
+  .price span{display:inline;margin-right:6px;font-size:12px;font-weight:500}
+  .price b,.lcar .price b{font-size:35px}
+  .price i{font-size:14px}
+  .brk{line-height:1.45;color:var(--ink-3)}
+  .spec{grid-template-columns:minmax(0,.84fr) minmax(0,1fr) minmax(0,1.16fr);margin-top:11px;padding-top:10px;border-top:1px solid var(--line);border-radius:0;background:none}
+  .spec div{padding:0;text-align:left}
+  .spec div+div{box-shadow:none}
+  .spec dt{font-size:12px;color:var(--ink-3)}
+  .spec dd{font-size:15px}
+  .ok{gap:0;margin-top:8px;font-size:12px;color:var(--ink-2)}
+  .ok svg,.ok .hv{display:none}
+  .ok li{gap:0}
+  .ok li:nth-child(-n+2)::after{content:"・";color:var(--ink-3)}
+  .car .shopline{display:none}
+  .car .call{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);pointer-events:none}
+  .car .call .btn{min-height:48px;border:0;border-radius:0;background:none;color:var(--deep);font-size:14px;pointer-events:auto}
+  .car .call .see{display:inline-flex;gap:0;border-left:1px solid var(--line);pointer-events:none}
+  .car:focus-within{box-shadow:none}
+
+  /* 見出し */
+  .sec{padding:34px 0 38px}
+  .sec-h{margin-bottom:16px}
+  .sec-h h2{font-size:22px;line-height:1.4}
+  .sec-h p{margin-top:6px;font-size:15px}
+
+  /* 選ぶ理由：動画 → 3つの安心（タブで切り替え） → お店のこと */
+  .digest{gap:10px;margin-bottom:34px}
+  .dg-player{border-radius:12px}
+  .dg-side h3{font-size:17px;color:var(--ink)}
+  .dg-now{font-size:14px;font-weight:500;color:var(--ink-2)}
+  .why-top{display:none}
+  .why-cards{display:block}
+  .wh{margin-bottom:10px;font-size:17px;font-weight:900}
+  .wbox{border-radius:16px;overflow:hidden;background:#f1f8f4}
+  .wtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wtabs button{position:relative;min-height:60px;padding:8px 2px;border:0;background:none;font-size:13px;font-weight:700;line-height:1.4;letter-spacing:0;color:var(--ink-3);cursor:pointer}
+  .wtabs button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#dbe8e1}
+  .wtabs button[aria-selected="true"]{color:var(--deep)}
+  .wtabs button[aria-selected="true"]::after{background:var(--deep)}
+  .acard{padding:0 16px 10px;border:0;border-radius:0;background:none}
+  .acard .st{height:200px;margin:0 -16px}
+  .acard .k{margin-top:16px;font-size:17px;line-height:1.45}
+  .acard p{font-size:15px}
+  .acard .notice{margin-top:4px;font-size:12px}
+  .acard .vbtn{grid-template-columns:48px minmax(0,1fr);margin-top:14px;padding:6px 12px 6px 6px;border:0;border-radius:10px}
+  .acard .vth{width:48px;height:48px;border-radius:7px}
+  .acard .vth::after{width:24px;height:24px;margin:-12px 0 0 -12px;background-size:15px}
+  .vbtn b{font-size:13px;letter-spacing:0}
+  .acard .more{display:inline-flex;align-items:center;gap:2px;min-height:46px;margin:0;font-size:14px;text-decoration:none}
+  .acard .more svg{width:14px;height:14px}
+  .why-more{gap:24px;margin-top:32px}
+  .wcard{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px;align-items:start;border:0;border-radius:0;overflow:visible;background:none}
+  .wcard .ph{aspect-ratio:1/1;border-radius:12px;overflow:hidden}
+  .wcard .bd{padding:0}
+  .wcard h3{font-size:17px;color:var(--ink)}
+  .wcard p{margin-top:3px;font-size:14px;line-height:1.7}
+  .wcard .cap{margin-top:5px;font-size:11px;line-height:1.55}
+  .cap-sp{margin:16px 0 0;font-size:11px;line-height:1.6;color:var(--ink-3)}
+  .insp{margin-top:18px;border:solid var(--line);border-width:1px 0;border-radius:0}
+  .insp summary{min-height:56px;padding:0 4px;font-size:15px}
+  .insp-in{padding:0 0 16px}
+  .insp-grid{columns:2;column-gap:16px}
+  .insp-grid li,.insp-grid h4{font-size:12.5px}
+
+  /* 在庫を探す：選ぶところは画面のいちばん上に付く */
+  .finder .sec-h{margin-bottom:8px}
+  .find-bar .seg button{font-size:14px}
+  .chips{margin-top:8px}
+  .chip{border-width:0;min-height:38px}
+  .chip[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--deep);background:#fff}
+  .finder-sub{font-size:13px}
+  .cards-more .btn{border:0;min-height:52px}
+  .finder-foot{display:block;margin-top:22px;padding-top:0;border-top:0}
+  .finder-foot p{margin-bottom:12px;font-size:12px}
+  .use{gap:14px}
+  .cond{min-height:56px;grid-template-columns:20px minmax(0,1fr);gap:7px;padding:6px;border-color:transparent;font-size:13px;letter-spacing:0}
+  .cond svg{width:20px;height:20px}
+  .cond[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+  .cond[aria-pressed="true"] svg{color:#b9f5cb;filter:drop-shadow(0 0 5px rgba(125,240,165,.95))}
+  .lamps{display:none}
+  .cluster{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:5;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:10px 10px 10px 16px;background-image:none;box-shadow:0 4px 16px rgba(0,40,34,.25)}
+  .cluster-msg,.cluster-sub{grid-column:1}
+  .cluster-msg{font-size:15px}
+  .cluster-sub{margin:1px 0 0;font-size:12px;line-height:1.5}
+  .cluster .btn{grid-column:2;grid-row:1/3;width:auto;min-height:44px;padding:0 14px;font-size:14px}
+  .cluster .btn:disabled{display:none}
+
+  /* 店舗：地図 → 1店舗1行の一覧 → くわしい情報 */
+  .shop-tabs{padding:8px 18px;gap:6px}
+  .shop-tabs button{min-height:38px;padding:0 14px;border:0;border-radius:999px}
+  .shop-tabs button small{display:none}
+  .mapstage{margin-top:6px;border-radius:16px}
+  .map3{height:320px}
+  .map-hint{display:none}
+  .pin small{display:none}
+  .near-btn{top:auto;right:10px;bottom:10px;min-height:42px;font-size:13px;box-shadow:0 1px 6px rgba(0,60,50,.25)}
+  .near-btn .l{display:none}
+  .mpanel{left:8px;right:8px;top:auto;bottom:8px;width:auto;padding:12px 14px 14px;border-radius:14px;overflow:hidden;transform:translateY(calc(100% + 20px))}
+  .mp-ph,.mp-info,.mp-kind,.mp-hd .scount,.mp-acts .clicktag{display:none}
+  .mp-bd{padding:0}
+  .mp-hd{display:flex;align-items:baseline;gap:12px;padding-right:40px}
+  .mp-bd h3{font-size:18px;color:var(--ink)}
+  .mp-close{right:6px;top:4px;box-shadow:none;background:none;color:var(--ink-3)}
+  .mp-acts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;border:0}
+  .mp-acts a,.mp-acts button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;border-radius:9px;background:var(--mist);font-size:13px}
+  .mp-acts i,.mp-acts .on i{width:auto;height:auto;border:0;background:none;color:inherit}
+  .mp-acts a:hover i,.mp-acts button:hover i,.mp-acts .on:hover i{background:none}
+  .mp-acts svg{width:17px;height:17px}
+  .scount{gap:0 12px;margin:0}
+  .scount li,.scount .n{padding:0;background:none;font-size:13px;font-weight:500;color:var(--ink-2)}
+  .scount .num{font-size:19px;color:var(--ink)}
+  .scount .n,.scount .n .num{color:var(--red)}
+  .shop-detail{margin-top:14px}
+  .sgrid{gap:0;border-radius:16px;overflow:hidden;background:#fff}
+  .scard{position:relative;grid-template-columns:100px minmax(0,1fr);gap:14px;align-items:center;padding:12px 14px 12px 12px;border:0;border-radius:0}
+  .scard+.scard{border-top:1px solid var(--line)}
+  .scard .ph{min-height:0;aspect-ratio:4/3;border-radius:9px;overflow:hidden}
+  .scard .bd{padding:0 56px 0 0}
+  .scard small,.scard.near{display:none}
+  .scard h3{display:flex;align-items:center;font-size:17px;color:var(--ink)}
+  .scard h3::after{color:var(--ink-3)}
+  .scard .scount{margin-top:1px}
+  .scard .scount li{padding:0;font-size:13px}
+  .scard .acts{display:block;margin:0}
+  .scard .acts .btn-dark{position:absolute;inset:0;z-index:1;min-height:0;border-radius:0;background:none;color:transparent}
+  .scard .acts .btn-tel{position:absolute;right:14px;top:50%;z-index:2;width:46px;height:46px;min-height:0;margin-top:-23px;padding:0;border:0;border-radius:50%;background:var(--mist);font-size:0;gap:0}
+  .scard .acts .btn-tel svg{width:20px;height:20px}
+  .shops-common{margin-top:14px}
+
+  /* 選んだ店舗：1枚の白い面にまとめる */
+  .sd{gap:24px;padding:18px 16px 22px;border-radius:16px;background:#fff}
+  .sd-h{gap:0 14px;padding:0;border:0}
+  .sd-h small{font-size:12px;font-weight:500}
+  .sd-h h3{font-size:22px;color:var(--ink)}
+  .sd-top{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:-12px}
+  .sd h4{font-size:17px}
+  .sgal-w{border-radius:12px}
+  .sgal-w .ar{display:none!important}
+  .sgal figcaption{left:8px;bottom:8px;font-size:12px}
+  .sth{display:none}
+  .sd-r{gap:20px}
+  .sacts{order:-1}
+  .mgr{grid-template-columns:64px minmax(0,1fr);gap:10px 12px;align-items:center}
+  .mgr .av{width:64px;height:64px}
+  .mgr figcaption{grid-column:2;margin:0;font-size:17px;text-align:left}
+  .mgr figcaption small{font-size:12px;font-weight:500}
+  .mgr blockquote{grid-column:1/-1;grid-row:auto;padding:0;border-radius:0;font-size:15px}
+  .mgr blockquote::before{display:none}
+  .spoints{display:block}
+  .spoints li{padding:0 0 0 20px;border:0;font-size:14px;line-height:1.9;color:var(--ink);background:none;position:relative}
+  .spoints li::before{content:"";position:absolute;left:4px;top:.55em;width:5px;height:9px;border:solid var(--leaf);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+  .sinfo{grid-template-columns:4.4em minmax(0,1fr);gap:8px 10px;font-size:14px}
+  .sfac{display:block;font-size:13px;line-height:1.9;color:var(--ink-2)}
+  .sfac li{display:inline;padding:0;border:0;font-size:inherit;font-weight:500;white-space:nowrap}
+  .sfac li svg{display:none}
+  .sfac li:not(:last-child)::after{content:"・"}
+  .scars{gap:12px;margin:0 -16px;padding:2px 16px 4px;scroll-padding-inline:16px}
+  .scars>*{flex-basis:min(74vw,300px)}
+  .scars .lcar{border:1px solid var(--line)}
+  .sblog{padding:0;border:0;border-radius:0;background:none}
+  .sblogs{gap:14px}
+
+  /* 買取・注意書き・フッター */
+  .sell-sec{padding:32px 0 24px}
+  .sell{gap:16px}
+  .sell h2{font-size:20px}
+  .sell p{font-size:15px}
+  .sell .acts{display:grid;gap:4px}
+  .sell .acts .btn-white{min-height:52px}
+  .sell .acts .btn-line{border:0;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+  .notes{padding:6px 0}
+  .ndet>summary{display:flex;align-items:center;justify-content:space-between;min-height:54px;font-size:14px;font-weight:700;color:var(--ink-2);cursor:pointer;list-style:none}
+  .ndet>summary::-webkit-details-marker{display:none}
+  .ndet>summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 5px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .ndet[open]>summary::after{margin-top:4px;transform:rotate(-135deg)}
+  .ft-notes{padding-bottom:18px}
+  .site-ft{padding-top:26px}
+  .site-ft nav{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-bottom:12px}
+  .site-ft a{display:flex;align-items:center;min-height:42px;text-decoration:none}
+}
+@media (max-width:349px){.news-top .seg{margin-right:-5px}.news-top .seg button{padding:0 5px}.fv h1{font-size:24px}}
+/* スマホの横向き・小さいタブレット：カードが大きくなりすぎるので2列 */
+@media (min-width:560px) and (max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}

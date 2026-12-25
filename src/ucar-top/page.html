@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中古車トップ デザイン案</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="トヨタの正規ディーラー、福岡トヨペットの中古車。トヨタ認定中古車を取り扱う県内7店舗で、新着の中古車をジャンル・予算・使い方から探せます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Barlow+Condensed:wght@600;700&family=Satisfy&display=swap" rel="stylesheet">
+<style>{{style.css}}</style>
+</head>
+<body data-ucar-base="https://shin-adsheet.github.io/fukuoka-toyopet-ucar/"
+      data-ucar-base2="https://raw.githubusercontent.com/shin-adsheet/fukuoka-toyopet-ucar/main/"
+      data-ucar-log=""
+      data-ucar-page="top"
+      data-three="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
+<div class="draft-bar" role="note"><b>デザイン案（確認用）</b><span>福岡トヨペットの公式サイトではありません</span></div>
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="https://fukuoka-toyopet.jp/"><img src="img/logo-toyopet.png" alt="福岡トヨペット" width="502" height="66"><span>中古車のお店</span></a>
+    <nav class="gnav" aria-label="ページ内のメニュー">
+      <a href="#new" data-spy="new">新着</a>
+      <a href="#why" data-spy="why">選ぶ理由</a>
+      <a href="#find" data-spy="find">在庫を探す</a>
+      <a href="#shops" data-spy="shops">店舗</a>
+    </nav>
+    <button class="btn btn-tel" type="button" data-open-tel><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 15.4c-1.2 0-2.4-.2-3.5-.6-.4-.1-.7 0-1 .2l-1.6 2c-2.8-1.4-5.5-3.9-6.9-6.8l2-1.7c.3-.3.3-.7.2-1-.4-1.1-.6-2.3-.6-3.5 0-.5-.4-1-1-1H4.2C3.6 3 3 3.2 3 4c0 9.3 7.7 17 17 17 .7 0 1-.6 1-1.2v-3.4c0-.6-.4-1-1-1z"/></svg><span>電話<span class="l">で聞く</span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- ===== ファーストビュー =====
+     背景：img/fv-bg-pc.webp / img/fv-bg-sp.webp（車・ロゴ・文字は入っていない）
+     車　：いちばん新しい在庫の実車写真を自動で表示（app の renderFv）
+     ロゴ：公式サイトのロゴ（img/logo-toyopet.png） -->
+<section class="fv" aria-labelledby="fv-title">
+  <picture class="fv-art">
+    <source media="(min-width:761px)" srcset="img/fv-bg-pc.webp" width="1536" height="1024">
+    <img src="img/fv-bg-sp.webp" alt="" width="1024" height="1280" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="wrap fv-in">
+    <div class="fv-head">
+      <img class="fv-logo" src="img/logo-toyopet.png" alt="" width="502" height="66">
+      <ul class="fv-badges"><li>トヨタ正規ディーラー</li><li class="alt">トヨタ認定中古車 取扱店</li></ul>
+      <h1 id="fv-title" class="kb">福岡トヨペットの<wbr>中古車</h1>
+      <p class="fv-lead kb">トヨタの<wbr>お店だから、<wbr>買ったあとまで<wbr>安心。</p>
+    </div>
+    <div class="fv-cars" id="fv-cars"></div>
+    <div class="fv-new">
+      <p class="big"><b>新着</b><span class="num" data-stat="newArrivals">93</span><span>台</span></p>
+      <p class="fv-live"><i class="pulse" aria-hidden="true"></i><span data-updated></span></p>
+    </div>
+    <div class="fv-cta">
+      <a class="btn btn-main" href="#new"><span class="only-pc">新着の車を見る</span><span class="only-sp">新着<span class="cnt"><b class="num" data-stat="newArrivals">93</b>台</span>を見る</span></a>
+      <a class="btn btn-tel" href="#shops">近くの店舗を探す</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 最新情報（フェア・店舗ブログ＝公式サイトから自動更新、インスタ＝Instagram公式の埋め込み） ===== -->
+<section class="news" aria-labelledby="news-title">
+  <div class="wrap">
+    <div class="news-top">
+      <h2 id="news-title">最新情報</h2>
+      <div class="seg" role="tablist" aria-label="最新情報の種類" id="news-seg">
+        <button role="tab" type="button" aria-selected="true" data-news="all">すべて</button>
+        <button role="tab" type="button" aria-selected="false" data-news="fair">フェア</button>
+        <button role="tab" type="button" aria-selected="false" data-news="blog"><span class="only-pc">店舗</span>ブログ</button>
+        <button role="tab" type="button" aria-selected="false" data-news="insta">インスタ</button>
+      </div>
+    </div>
+    <div id="news-panel" role="tabpanel" aria-labelledby="news-title">
+      <div class="rail" id="news-rail"></div>
+      <div class="ig-box" id="news-ig" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 最近入った車（下地：深緑） ===== -->
+<section class="lot" id="new" aria-labelledby="lot-title">
+  <div class="wrap">
+    <div class="bays-head">
+      <h2 id="lot-title">最近入った車<span class="cnt">新着<span class="num" data-stat="newArrivals">93</span>台</span></h2>
+      <p class="kb" id="lot-note">新しく<wbr>入った<wbr>車から<wbr>並べています</p>
+      <button type="button" class="bays-auto" hidden></button>
+    </div>
+    <div class="bays-wrap">
+      <button type="button" class="bays-arrow prev" data-bays="-1" aria-label="前の車を見る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="bays" id="bays" tabindex="0" role="group" aria-label="最近入った車の一覧（横にスクロールできます）"></div>
+      <button type="button" class="bays-arrow next" data-bays="1" aria-label="次の車を見る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <p class="bays-ctl"><span class="num" id="bays-pos" aria-live="off"></span><button type="button" class="bays-auto" hidden></button></p>
+  </div>
+</section>
+
+<!-- ===== 選ぶ理由（下地：白） ===== -->
+<section class="sec" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="sec-h">
+      <p class="script" lang="en">Why Toyopet</p>
+      <h2 id="why-title" class="kb">トヨタの正規ディーラーで、<br>中古車を選ぶということ</h2>
+      <p class="kb only-pc">福岡トヨペットは、<wbr>トヨタの<wbr>正規ディーラー。<wbr>トヨタ認定中古車を<wbr>取り扱い、<wbr>買ったあとの<wbr>車検・点検も<wbr>お任せいただけます。</p>
+      <p class="kb only-sp">トヨタ認定中古車を<wbr>取り扱い、<wbr>買ったあとの<wbr>車検・点検も<wbr>お任せいただけます。</p>
+    </div>
+    <!-- 自動再生：公式YouTubeの動画から3つの場面を約15秒ずつ（音なし・画面に入っている間だけ） -->
+    <div class="digest" id="digest">
+      <div class="dg-player" id="dg-player"><button type="button" class="dg-poster" id="dg-poster" aria-label="動画「トヨタ認定中古車の裏側に密着」を再生する（音なし）"><img src="https://i.ytimg.com/vi/qbvMJk5kQp4/hq720.jpg" alt="" loading="lazy" width="1280" height="720"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+      <div class="dg-side">
+        <h3 class="kb">トヨタ認定中古車が<wbr>できるまで</h3>
+        <ul class="dg-steps" id="dg-steps"></ul>
+        <p class="dg-now" id="dg-now" aria-hidden="true"></p>
+      </div>
+    </div>
+    <div class="why-top">
+      <div class="stage3d" id="stage3d">
+        <div class="fallback" id="stage-fallback" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 9 11v11c0 10 6.5 17.5 15 21 8.5-3.5 15-11 15-21V11z"/><path d="m17 24 5 5 9-10"/></svg></div>
+        <div class="tags3d" id="tags3d" aria-hidden="true"></div>
+        <div class="stage-cap" id="stage-cap" aria-hidden="true"></div>
+        <div class="stage-ctrl">
+          <button type="button" id="stage-play" aria-label="自動の切り替えを止める"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+          <div class="prog" id="stage-prog">
+            <button type="button" data-a="0" aria-label="1 まるごとクリーニングを見る"><i><b></b></i></button>
+            <button type="button" data-a="1" aria-label="2 車両検査証明書を見る"><i><b></b></i></button>
+            <button type="button" data-a="2" aria-label="3 ロングラン保証を見る"><i><b></b></i></button>
+          </div>
+          <span class="stage-hint" aria-hidden="true">ドラッグで回せます</span>
+        </div>
+      </div>
+      <div>
+        <p class="anshin-h"><i>トヨタ認定中古車</i>3つの安心</p>
+        <div class="atabs" role="tablist" aria-label="3つの安心" id="atabs">
+          <button role="tab" type="button" aria-selected="true" data-a="0"><span class="num">1</span><b>まるごと<wbr>クリーニング</b><small>シートを外して洗浄</small></button>
+          <button role="tab" type="button" aria-selected="false" data-a="1"><span class="num">2</span><b>車両検査<wbr>証明書</b><small>プロの検査員がチェック</small></button>
+          <button role="tab" type="button" aria-selected="false" data-a="2"><span class="num">3</span><b>ロングラン<wbr>保証</b><small>1年・走行距離無制限</small></button>
+        </div>
+        <div class="apanel" id="apanel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="why-cards" id="why-cards"></div>
+    <div class="why-more">
+      <article class="wcard">
+        <div class="ph"><img src="img/shop-hakataminami-2.jpg" alt="トヨタ認定中古車 博多南店のスタッフ" loading="lazy" width="900" height="600"></div>
+        <div class="bd"><h3 class="kb">中古車の<wbr>プロ集団</h3><p class="kb only-pc">車選びから、<wbr>購入後の<wbr>車検・点検、<wbr>下取り・買取りまで。<wbr>営業スタッフと<wbr>整備スタッフが、<wbr>まとめて<wbr>お手伝いします。</p><p class="kb only-sp">営業と整備の<wbr>スタッフが、<wbr>車選びから<wbr>車検・点検まで<wbr>お手伝いします。</p><p class="cap only-pc">写真：トヨタ認定中古車 博多南店のスタッフ</p></div>
+      </article>
+      <article class="wcard">
+        <div class="ph"><img src="img/shop-fukuokainta-fac1.jpg" alt="車を持ち上げて足まわりを点検する、トヨタ認定中古車 福岡インター店の整備スタッフ" loading="lazy" width="1200" height="800"></div>
+        <div class="bd"><h3 class="kb">約60項目の<wbr>点検整備</h3><p class="kb only-pc">法定12ヶ月点検相当の<wbr>整備に<wbr>加え、<wbr>ナビや<wbr>オーディオなど<wbr>故障しやすい<wbr>部位も<wbr>点検。<wbr>オイルや<wbr>ワイパーゴムなどの<wbr>消耗部品も<wbr>事前に<wbr>交換します。</p><p class="kb only-sp">法定12ヶ月点検相当の<wbr>整備に加え、<wbr>故障しやすい部位も<wbr>点検します。</p><p class="cap">トヨタ認定中古車の場合<span class="only-pc">。一部交換していない車もございます。<br>写真：トヨタ認定中古車 福岡インター店のサービス工場</span></p></div>
+      </article>
+      <article class="wcard">
+        <div class="ph"><img src="img/shop-iiduka-kids1.jpg" alt="トヨタ認定中古車 飯塚店のキッズコーナー。すべり台のあるカラフルなスペース" loading="lazy" width="1200" height="800"></div>
+        <div class="bd"><h3 class="kb">ご家族で<wbr>来やすい<wbr>お店</h3><p class="kb only-pc">7店舗すべてに<wbr>キッズコーナー。<wbr>ベビーシート<wbr>（おむつ交換用シート）や<wbr>授乳室の<wbr>ある<wbr>店舗も<wbr>あります。</p><p class="kb only-sp">7店舗すべてに<wbr>キッズコーナー。<wbr>授乳室のある<wbr>店舗もあります。</p><p class="cap only-pc">写真：トヨタ認定中古車 飯塚店のキッズコーナー</p></div>
+      </article>
+    </div>
+    <p class="cap-sp only-sp">写真は上から、トヨタ認定中古車 博多南店のスタッフ、福岡インター店のサービス工場、飯塚店のキッズコーナー</p>
+    <details class="insp" id="inspect">
+      <summary><span class="only-sp">点検整備の全項目を見る</span><span class="only-pc"><span class="ib">約60項目の点検整備</span>　<span class="ib">すべての項目を見る</span><small><span class="ib">法定12ヶ月点検 24項目</span> <span class="ib">＋ トヨタ認定中古車の追加点検 39項目</span></small></span></summary>
+      <div class="insp-in">
+        <p class="insp-lg" style="margin-top:0"><span>法定12ヶ月点検</span><span class="add">トヨタ認定中古車での追加点検</span></p>
+        <div class="insp-grid"><section><h4 class="kb">ハンドル</h4><ul><li class="add">操作具合</li></ul></section><section><h4 class="kb">パワー・ステアリング装置</h4><ul><li>ベルトの緩み及び損傷</li><li class="add">油漏れ及び油量</li></ul></section><section><h4 class="kb">ブレーキ・ペダル</h4><ul><li>遊び及び踏み込んだときの床板とのすき間</li><li>ブレーキのきき具合</li></ul></section><section><h4 class="kb">駐車ブレーキ機構</h4><ul><li>引きしろ</li><li>ブレーキのきき具合</li></ul></section><section><h4 class="kb">ホース及びパイプ</h4><ul><li>漏れ、損傷及び取付状態</li></ul></section><section><h4 class="kb">ブレーキオイル(ブレーキフルード)</h4><ul><li class="add">油漏れ及び油量</li></ul></section><section><h4 class="kb">マスタ・シリンダ、<wbr>ホイール・シリンダ及びディスクキャリパ</h4><ul><li>液漏れ</li></ul></section><section><h4 class="kb">ブレーキ・<wbr>ディスク及びパッド</h4><ul><li>ディスクとパッドとのすき間</li><li>パッドの摩耗</li></ul></section><section><h4 class="kb">ホイール</h4><ul><li>タイヤの状態（空気圧・亀裂・溝の深さなど）</li><li>ホイール・ナット及びホイール・ボルトの緩み</li><li class="add">タイヤの空気圧</li><li class="add">タイヤの亀裂、損傷</li></ul></section><section><h4 class="kb">クラッチ</h4><ul><li>遊び及び切れたときの床板とのすき間</li><li class="add">クラッチの液量、汚れ</li></ul></section><section><h4 class="kb">トランスミッション及びトランスファ</h4><ul><li>油漏れ及び油量</li></ul></section><section><h4 class="kb">プロペラ・シャフト及びドライブシャフト</h4><ul><li>連結部の緩み</li></ul></section><section><h4 class="kb">点火装置</h4><ul><li>点火プラグの状態</li><li>点火時期</li><li>ディストリビュータのキャップの状態</li></ul></section><section><h4 class="kb">バッテリー</h4><ul><li>ターミナル部の接続状態</li><li class="add">バッテリーの液量及び状態</li></ul></section><section><h4 class="kb">原動機本体</h4><ul><li>排気の状態</li><li>エアークリーナエレメントの状態</li><li class="add">原動機のかかり具合、異音</li><li class="add">低速及び加速の状態</li></ul></section><section><h4 class="kb">潤滑装置</h4><ul><li>油漏れ</li><li class="add">エンジンオイルの状態</li></ul></section><section><h4 class="kb">冷却装置</h4><ul><li>ファン・ベルトの緩み及び損傷</li><li>水漏れ</li><li class="add">冷却水(LLC)の状態</li></ul></section><section><h4 class="kb">エグゾースト・パイプ及びマフラ</h4><ul><li>取付けの緩み及び損傷</li></ul></section><section><h4 class="kb">ヘッドライト</h4><ul><li class="add">灯火装置の作動(ライト類の点灯・点滅具合・汚れ損傷）</li></ul></section><section><h4 class="kb">計器</h4><ul><li class="add">計器(メーター、ウォーニングランプ、インジケーター)の作動</li></ul></section><section><h4 class="kb">室内灯</h4><ul><li class="add">ルームライト・ドアライトの作動</li></ul></section><section><h4 class="kb">AV</h4><ul><li class="add">オーディオの機能</li><li class="add">カーナビの機能</li></ul></section><section><h4 class="kb">方向指示器</h4><ul><li class="add">方向指示器の作動（ライト類の点灯・点滅具合・汚れ損傷）</li></ul></section><section><h4 class="kb">警音器</h4><ul><li class="add">警音器の作動</li></ul></section><section><h4 class="kb">ワイパー・ウォッシャー</h4><ul><li class="add">ワイパーの払拭状態</li><li class="add">洗浄液噴射装置の作動</li><li class="add">ウォッシャー液レベル</li></ul></section><section><h4 class="kb">空調<wbr>（エアコン）</h4><ul><li class="add">空調の作動</li></ul></section><section><h4 class="kb">ドアロック</h4><ul><li class="add">施錠装置の作動</li><li class="add">ワイヤレスドアロックの作動</li></ul></section><section><h4 class="kb">パワーウィンドウ</h4><ul><li class="add">パワーウィンドウの機能</li></ul></section><section><h4 class="kb">ミラー</h4><ul><li class="add">電動ミラーの機能</li></ul></section><section><h4 class="kb">サンルーフ</h4><ul><li class="add">サンルーフの作動</li></ul></section><section><h4 class="kb">ライター</h4><ul><li class="add">シガーライターの機能</li></ul></section><section><h4 class="kb">シートベルト</h4><ul><li class="add">ロック、巻き取り状態</li></ul></section><section><h4 class="kb">シート</h4><ul><li class="add">各席シート調整機能</li></ul></section><section><h4 class="kb">スペアキー</h4><ul><li class="add">本数の確認</li></ul></section><section><h4 class="kb">工具</h4><ul><li class="add">工具点検（救急箱・非常停止表示板・工具積載)</li></ul></section><section><h4 class="kb">内装</h4><ul><li class="add">内装の損傷</li></ul></section><section><h4 class="kb">外装</h4><ul><li class="add">外装・ガラス面の点検</li></ul></section><section><h4 class="kb">警告灯</h4><ul><li class="add">警告灯の点灯</li></ul></section><section><h4 class="kb">ハイブリッド機能(ハイブリッドカーのみ）</h4><ul><li class="add">ハイブリッドコントロールコンピュータ</li><li class="add">ハイブリッドバッテリーコンピュータ</li><li class="add">ハイブリッドバッテリー</li><li class="add">インバーター</li></ul></section></div>
+        <p><b>消耗部品も交換</b>　点検整備後、オイルやワイパーゴムなどの消耗部品は事前に交換しています。※一部交換していない車もございます。詳しくは販売店スタッフまでおたずねください。</p>
+        <p><b>修復歴車なし</b>　修復歴車（車体部（主に内側）の骨格部分の損傷により、部位交換あるいは修正・補修したもの）はありません。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ===== 在庫を探す（下地：ミント。選ぶところは画面の上に付いてくる） ===== -->
+<section class="sec finder" id="find" aria-labelledby="find-title">
+  <div class="wrap">
+    <div class="sec-h">
+      <p class="script" lang="en">Find your car</p>
+      <h2 id="find-title">在庫を探す</h2>
+    </div>
+  </div>
+  <div class="find-bar" id="find-bar">
+    <div class="wrap">
+      <div class="seg" role="tablist" aria-label="探し方" id="find-seg">
+        <button role="tab" type="button" aria-selected="true" data-mode="pick">おすすめ</button>
+        <button role="tab" type="button" aria-selected="false" data-mode="genre">ジャンル</button>
+        <button role="tab" type="button" aria-selected="false" data-mode="price">予算</button>
+        <button role="tab" type="button" aria-selected="false" data-mode="use">使い方</button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="条件をえらぶ"></div>
+    </div>
+  </div>
+  <div class="wrap" id="find-panel" role="tabpanel" aria-labelledby="find-title">
+    <div class="use" id="use" hidden>
+      <ul class="conds" id="conds"></ul>
+      <div class="cluster" aria-live="polite">
+        <ul class="lamps" id="lamps" aria-hidden="true"></ul>
+        <p class="cluster-msg" id="cluster-msg">当てはまる使い方をタップ</p>
+        <p class="cluster-sub" id="cluster-sub">ランプが点いて、合いそうなジャンルが分かります。</p>
+        <button class="btn btn-white" type="button" id="cluster-go" disabled>ジャンルを決めて在庫を見る</button>
+      </div>
+    </div>
+    <p class="finder-sub" id="finder-sub"></p>
+    <div class="cards" id="cards"></div>
+    <p class="cards-more"><button type="button" class="btn btn-tel" id="cards-more" hidden></button></p>
+    <div class="models" id="models" hidden></div>
+    <div class="finder-foot">
+      <p>価格はすべて支払総額（消費税込み・展示店で登録する場合）。掲載車は売約済みの場合があります。</p>
+      <a class="btn btn-dark clicktag" id="find-more" href="#" target="_blank" rel="noopener" data-clicktagaction="gazooURL">GAZOOで在庫をすべて見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 店舗（下地：グレー。在庫台数・店長・ブログは自動更新） ===== -->
+<section class="sec" id="shops" aria-labelledby="shops-title">
+  <div class="wrap">
+    <div class="sec-h">
+      <p class="script" lang="en">Our shops</p>
+      <h2 id="shops-title" class="kb">トヨタ認定中古車のお店<br>福岡県内に7店舗</h2>
+      <p class="kb only-pc">地図の<wbr>ピンか<wbr>店舗名を<wbr>押すと、<wbr>在庫の<wbr>台数・写真・店長の<wbr>コメントが<wbr>見られます。</p>
+      <p class="kb only-sp">地図か<wbr>店舗名を<wbr>押すと、<wbr>くわしく<wbr>見られます。</p>
+    </div>
+  </div>
+  <div class="shop-bar" id="shop-bar"><div class="wrap"><div class="shop-tabs" id="shop-tabs" role="group" aria-label="店舗をえらぶ"></div></div></div>
+  <div class="wrap">
+    <div class="mapstage" id="mapstage">
+      <div class="map3" id="map3" role="img" aria-label="福岡県の店舗マップ。福岡・北九州・筑豊・筑後の4エリアに7店舗があります。">
+        <div class="fallback" id="map-fallback"></div>
+        <div class="pins" id="pins"></div>
+        <p class="map-hint" id="map-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5A5.5 5.5 0 0 1 12.5 20h-1a5 5 0 0 1-4.1-2.2L4.6 13.6a1.5 1.5 0 0 1 2.4-1.8L9 14"/></svg><span>ピンを押すと<span class="l">お店の</span>情報が出ます</span></p>
+      </div>
+      <button type="button" class="near-btn" id="near-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span><span class="l">現在地から</span>近いお店</span></button>
+      <aside class="mpanel" id="mpanel" aria-label="選んだ店舗の情報"></aside>
+    </div>
+    <p class="near-msg" id="near-msg" aria-live="polite"></p>
+    <div class="shop-detail" id="shop-detail"></div>
+    <p class="shops-common">営業時間は各店とも 10:00〜18:00。休業日は<a href="https://fukuoka-toyopet.jp/calendar">営業日カレンダー</a>でご確認ください。電話では「ホームページを見た」とお伝えください。</p>
+  </div>
+</section>
+
+<!-- ===== 買取（下地：緑のグラデーション） ===== -->
+<section class="sell-sec" aria-labelledby="sell-title">
+  <div class="wrap sell">
+    <div>
+      <h2 id="sell-title" class="kb">今のクルマの買取りも、<wbr>トヨタのお店で</h2>
+      <p class="kb">乗り換えでも、<wbr>売るだけでも。<wbr>まずは<wbr>無料の<wbr>お試し査定で<wbr>目安が<wbr>わかります。</p>
+    </div>
+    <div class="acts">
+      <a class="btn btn-white" href="https://fukuoka-toyopet.jp/sell-car/satei-form">無料でお試し査定する</a>
+      <a class="btn btn-line" href="https://fukuoka-toyopet.jp/sell-car/yoyaku-form">来店を予約する</a>
+    </div>
+  </div>
+</section>
+
+<section class="notes" aria-label="表示についての注意">
+  <div class="wrap">
+  <details class="ndet" id="ndet" open><summary>価格・掲載情報についての注意</summary>
+  <ul class="ft-notes">
+    <li>価格は支払総額（車両価格＋諸費用）です。支払総額には、保険料、税金（法定費用含む）、登録等に伴う費用、リサイクル預託金相当額など、購入時に最低限必要な費用が含まれます。消費税10%込み、展示店で登録する場合の価格です。</li>
+    <li>月々のお支払い例やローン条件は、各車の詳細ページ（GAZOO）でご確認ください。</li>
+    <li>車の写真は、見やすいように明るさを調整して表示しています。色や状態は、GAZOOの写真か店舗の実車でご確認ください。</li>
+    <li>掲載している車は、1台ずつGAZOOの詳しいページと照合し、価格・年式・走行距離・車検・修復歴・保証・認定の区分がすべて一致した車だけを表示しています。</li>
+    <li>車のラベルは、赤が「トヨタ認定中古車」、緑が「トヨタ認定中古車ライト」です。トヨタ認定中古車ライトは、まるごとクリーニングをせず、お求めやすくした商品です。灰色のラベルは、どちらでもない車です。</li>
+    <li>掲載車は売約済みの場合や、ほかの店舗へ移動している場合があります。最新の状況は各店舗にお問い合わせください。</li>
+    <li>3つの安心・約60項目の点検整備は、トヨタ認定中古車が対象です。ロングラン保証は一部対象外の車両があります。動画は、トヨタ自動車と福岡トヨペットの公式YouTubeチャンネルのものです。</li>
+    <li>在庫データはGAZOO（トヨタの中古車情報サイト）、フェア・店舗ブログ・店長の情報は福岡トヨペット公式サイトの掲載内容をもとに、自動で更新しています。<span data-updated-note></span></li>
+    <li>地図は国土数値情報（行政区域データ・国土交通省）をもとに作成しています。エリア分けは福岡県の4地域（福岡・北九州・筑豊・筑後）です。</li>
+    <li>「現在地から近いお店」で使う位置情報は、この画面の中で距離を計算するためだけに使い、どこにも送信しません。</li>
+  </ul>
+  </details>
+  </div>
+</section>
+</main>
+
+<footer class="site-ft">
+  <div class="wrap">
+    <nav aria-label="サイトのメニュー">
+      <a href="https://fukuoka-toyopet.jp/">トップページ</a>
+      <a href="https://fukuoka-toyopet.jp/lineup">新車</a>
+      <a href="https://fukuoka-toyopet.jp/u-car/nintei">トヨタ認定中古車</a>
+      <a href="https://fukuoka-toyopet.jp/u-car/longrun">ロングラン保証</a>
+      <a href="https://fukuoka-toyopet.jp/mainte">車検・点検・整備</a>
+      <a href="https://fukuoka-toyopet.jp/sell-car">クルマ買取り</a>
+      <a href="https://fukuoka-toyopet.jp/contact">お問い合わせ</a>
+      <a href="https://fukuoka-toyopet.jp/ownership/privacy">プライバシーポリシー</a>
+    </nav>
+    <p>福岡トヨペット株式会社</p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="ページ内のメニュー">
+  <a href="#new" data-spy="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-3.500l2-5A2.300 2.300 0 0 1 8.200 6h7.600A2.300 2.300 0 0 1 18 7.500l2 5V16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4.500 12h15M6 17v2M18 17v2"/><path d="M7.500 14.500h1M15.500 14.500h1"/></svg>新着</a>
+  <a href="#why" data-spy="why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.500 5.800v5.700c0 4.700 3.200 8.200 7.500 9.500 4.300-1.300 7.500-4.800 7.500-9.500V5.800z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg>選ぶ理由</a>
+  <a href="#find" data-spy="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg>在庫</a>
+  <a href="#shops" data-spy="shops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.200-7-11.500A7 7 0 0 1 19 9.500C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>店舗</a>
+  <button type="button" class="tel" data-open-tel><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 15.400c-1.200 0-2.400-.2-3.500-.6-.4-.1-.7 0-1 .2l-1.600 2c-2.800-1.400-5.500-3.900-6.900-6.800l2-1.700c.3-.3.3-.7.2-1-.4-1.100-.6-2.300-.6-3.500 0-.5-.4-1-1-1H4.200C3.600 3 3 3.200 3 4c0 9.300 7.700 17 17 17 .7 0 1-.6 1-1.200v-3.400c0-.6-.4-1-1-1z"/></svg>電話</button>
+</nav>
+
+<dialog class="tel-sheet" id="tel-sheet" aria-labelledby="tel-title">
+  <header>
+    <h2 id="tel-title">どの店舗に電話しますか</h2>
+    <button type="button" data-close-tel aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </header>
+  <ul id="tel-list"></ul>
+  <p>営業時間 10:00〜18:00。「ホームページを見た」とお伝えください。</p>
+</dialog>
+
+<dialog class="vmodal" id="vmodal" aria-labelledby="vm-title">
+  <header><h2 id="vm-title"></h2><button type="button" data-close-video aria-label="動画を閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="vbox" id="vbox"></div>
+</dialog>
+
+<script type="application/json" id="ucar-latest-snapshot">{{@latest}}</script>
+<script type="application/json" id="ucar-shops">{{shops.json}}</script>
+<script type="application/json" id="ucar-news">{{@news}}</script>
+<script type="application/json" id="ucar-geo">{{geo.json}}</script>
+<script>{{three-scenes.js}}</script>
+<script>{{app.js}}</script>
+</body>
+</html>
