@@ -2,9 +2,9 @@
  "version": 2,
  "dealer": "18101",
  "source": "GAZOO DealerU-Car",
- "updatedAt": "2026-12-25T06:11:40.750Z",
+ "updatedAt": "2026-12-25T06:42:05.598Z",
  "stats": {
-  "total": 480,
+  "total": 479,
   "cert": 279,
   "certLight": 43,
   "hybrid": 243,
@@ -13,15 +13,15 @@
   "newCertLight": 6,
   "genres": {
    "suv": 176,
-   "small": 44,
-   "business": 26,
+   "small": 43,
+   "business": 25,
    "minivan": 115,
    "sedan": 47,
    "compact": 76,
    "wagon": 7,
    "sports": 5
   },
-  "under100": 61,
+  "under100": 60,
   "premium": 63,
   "shops": {
    "博多南店": 59,
@@ -30,7 +30,7 @@
    "久留米インター店": 54,
    "福岡インター店": 50,
    "福岡西店": 81,
-   "八幡店": 64,
+   "八幡店": 63,
    "U-Car総合センター": 40
   },
   "newByShop": {
@@ -47,7 +47,7 @@
    "200-300": 136,
    "100-200": 157,
    "300~": 126,
-   "50-100": 41,
+   "50-100": 40,
    "~50": 20
   },
   "models": [
@@ -263,10 +263,10 @@
    "9062236",
    "9062155",
    "9062228",
-   "9062163",
    "9062317",
    "8390663",
-   "8389860"
+   "8389860",
+   "9062031"
   ],
   "sedan": [
    "8406225",
@@ -320,9 +320,9 @@
    "9062121",
    "9062228",
    "9061973",
-   "9062163",
    "9062015",
-   "9062091"
+   "9062091",
+   "9062040"
   ],
   "band-b3": [
    "8390698",
@@ -2645,6 +2645,40 @@
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062031&Sdlr=18101",
    "checkedAt": "2026-12-25T05:58:55.627Z"
   },
+  "9062040": {
+   "id": "9062040",
+   "model": "ルーミー",
+   "modelRaw": "ルーミー",
+   "name": "ルーミー カスタムGS",
+   "comment": "人気のコンパクト・ルーミー　スライドドアと背の高い広々空間が魅力です",
+   "shop": "小倉東店",
+   "tel": "093-472-1234",
+   "image": "https://gazoo.com/U-Car/carImg/18101/9062040/90620402026121611313301_L.jpg",
+   "priceTotal": 90.3,
+   "priceVehicle": 78.5,
+   "fee": 11.8,
+   "year": 2018,
+   "shaken": "車検整備付",
+   "km": "73,000km",
+   "score": null,
+   "color": "黒",
+   "warranty": [
+    "ロングラン保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": false,
+   "cert": "",
+   "hybrid": false,
+   "genres": [
+    "compact"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-16T11:31:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062040&Sdlr=18101",
+   "checkedAt": "2026-12-25T06:42:05.598Z"
+  },
   "9062066": {
    "id": "9062066",
    "model": "SAI",
@@ -2780,41 +2814,6 @@
    "listedAt": "2026-12-17T17:29:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062155&Sdlr=18101",
    "checkedAt": "2026-12-24T16:52:14.671Z"
-  },
-  "9062163": {
-   "id": "9062163",
-   "model": "ミニキャブバン",
-   "modelRaw": "ミニキャブバン",
-   "name": "ミニキャブV G",
-   "comment": "三菱の軽商用バン　広い荷室と積載性能で仕事からアウトドアまで大活躍!",
-   "shop": "八幡店",
-   "tel": "093-621-5352",
-   "image": "https://gazoo.com/U-Car/carImg/18101/9062163/90621632026121616573901_L.jpg",
-   "priceTotal": 56.9,
-   "priceVehicle": 49.8,
-   "fee": 7.1,
-   "year": 2015,
-   "shaken": "2028年4月",
-   "km": "62,000km",
-   "score": null,
-   "color": "シルバー",
-   "warranty": [
-    "ロングラン保証付"
-   ],
-   "supportCar": false,
-   "view360": true,
-   "isNew": false,
-   "cert": "",
-   "hybrid": false,
-   "genres": [
-    "small",
-    "business"
-   ],
-   "maintenance": true,
-   "repair": "なし",
-   "listedAt": "2026-12-16T16:57:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062163&Sdlr=18101",
-   "checkedAt": "2026-12-25T02:03:50.564Z"
   },
   "9062180": {
    "id": "9062180",
@@ -3090,7 +3089,7 @@
    "comment": "コンパクトSUVの人気モデル　駐車時便利な全周囲モニター付き",
    "shop": "博多南店",
    "tel": "092-581-3131",
-   "image": "https://gazoo.com/U-Car/carImg/18101/9062431/90624312026122514505701_L.jpg",
+   "image": "https://gazoo.com/U-Car/carImg/18101/9062431/90624312026122515143601_L.jpg",
    "priceTotal": 256,
    "priceVehicle": 247.2,
    "fee": 8.8,
@@ -3112,9 +3111,9 @@
    ],
    "maintenance": true,
    "repair": "あり",
-   "listedAt": "2026-12-25T14:50:00+09:00",
+   "listedAt": "2026-12-25T15:14:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062431&Sdlr=18101",
-   "checkedAt": "2026-12-25T05:58:55.627Z"
+   "checkedAt": "2026-12-25T06:42:05.598Z"
   },
   "9062465": {
    "id": "9062465",
@@ -3347,10 +3346,10 @@
    "checkedAt": "2026-12-25T05:58:55.627Z"
   }
  },
- "validUntil": "2026-12-25T12:11:40.750Z",
+ "validUntil": "2026-12-25T12:42:05.598Z",
  "check": {
-  "at": "2026-12-25T06:11:40.750Z",
-  "pages": 0,
+  "at": "2026-12-25T06:42:05.598Z",
+  "pages": 2,
   "shown": 86,
   "pending": 0,
   "excluded": [],
