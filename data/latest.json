@@ -2,12 +2,12 @@
  "version": 2,
  "dealer": "18101",
  "source": "GAZOO DealerU-Car",
- "updatedAt": "2026-12-26T07:56:20.801Z",
+ "updatedAt": "2026-12-26T08:20:05.084Z",
  "stats": {
-  "total": 493,
-  "cert": 283,
+  "total": 492,
+  "cert": 282,
   "certLight": 47,
-  "hybrid": 253,
+  "hybrid": 252,
   "newArrivals": 97,
   "newCert": 59,
   "newCertLight": 8,
@@ -15,17 +15,17 @@
    "compact": 81,
    "suv": 180,
    "sedan": 50,
-   "minivan": 118,
+   "minivan": 117,
    "small": 44,
    "business": 24,
    "wagon": 7,
    "sports": 5
   },
   "under100": 66,
-  "premium": 62,
+  "premium": 61,
   "shops": {
    "U-Car総合センター": 42,
-   "八幡店": 66,
+   "八幡店": 65,
    "福岡西店": 83,
    "久留米インター店": 53,
    "飯塚店": 64,
@@ -46,7 +46,7 @@
   "priceBands": {
    "~50": 22,
    "100-200": 163,
-   "300~": 130,
+   "300~": 129,
    "50-100": 44,
    "200-300": 134
   },
@@ -144,7 +144,7 @@
    [
     "ヴェルファイア",
     "ヴェルファイア",
-    6
+    5
    ],
    [
     "プリウスα",
@@ -3282,10 +3282,10 @@
    "checkedAt": "2026-12-26T07:56:20.801Z"
   }
  },
- "validUntil": "2026-12-26T13:56:20.801Z",
+ "validUntil": "2026-12-27T00:30:00.000Z",
  "check": {
-  "at": "2026-12-26T07:56:20.801Z",
-  "pages": 2,
+  "at": "2026-12-26T08:20:05.084Z",
+  "pages": 0,
   "shown": 84,
   "pending": 0,
   "excluded": [],
