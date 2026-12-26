@@ -1,9 +1,17 @@
 {
  "version": 1,
  "source": "https://fukuoka-toyopet.jp",
- "updatedAt": "2026-12-25T21:56:26.790Z",
+ "updatedAt": "2026-12-26T01:23:06.546Z",
  "fair": [],
  "blogs": [
+  {
+   "shop": "fukuokainta",
+   "name": "福岡インター店",
+   "date": "2026.12.26",
+   "title": "年末年始休業のお知らせ",
+   "url": "https://fukuoka-toyopet.jp/blog/store/detail/524286?shop_id=7676",
+   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7327807/image.png"
+  },
   {
    "shop": "iiduka",
    "name": "飯塚店",
@@ -83,14 +91,6 @@
    "title": "クリスマススクラッチ",
    "url": "https://fukuoka-toyopet.jp/blog/store/detail/523555?shop_id=7653",
    "img": "https://fukuoka-toyopet.jp/file/cms/18101/7319203/image.png"
-  },
-  {
-   "shop": "fukuokainta",
-   "name": "福岡インター店",
-   "date": "2026.12.05",
-   "title": "クリスマスフェア開催中",
-   "url": "https://fukuoka-toyopet.jp/blog/store/detail/523477?shop_id=7676",
-   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7317132/image.jpg"
   },
   {
    "shop": "kokurahigasi",
