@@ -2,53 +2,53 @@
  "version": 2,
  "dealer": "18101",
  "source": "GAZOO DealerU-Car",
- "updatedAt": "2026-12-26T07:25:57.128Z",
+ "updatedAt": "2026-12-26T07:56:20.801Z",
  "stats": {
-  "total": 491,
+  "total": 493,
   "cert": 283,
   "certLight": 47,
-  "hybrid": 251,
-  "newArrivals": 95,
+  "hybrid": 253,
+  "newArrivals": 97,
   "newCert": 59,
   "newCertLight": 8,
   "genres": {
+   "compact": 81,
    "suv": 180,
    "sedan": 50,
-   "compact": 79,
    "minivan": 118,
    "small": 44,
    "business": 24,
    "wagon": 7,
    "sports": 5
   },
-  "under100": 64,
+  "under100": 66,
   "premium": 62,
   "shops": {
+   "U-Car総合センター": 42,
    "八幡店": 66,
    "福岡西店": 83,
    "久留米インター店": 53,
    "飯塚店": 64,
-   "U-Car総合センター": 40,
    "福岡インター店": 53,
    "小倉東店": 73,
    "博多南店": 59
   },
   "newByShop": {
+   "U-Car総合センター": 7,
    "八幡店": 15,
    "福岡西店": 16,
    "久留米インター店": 9,
    "飯塚店": 12,
-   "U-Car総合センター": 5,
    "福岡インター店": 13,
    "小倉東店": 10,
    "博多南店": 15
   },
   "priceBands": {
+   "~50": 22,
    "100-200": 163,
    "300~": 130,
    "50-100": 44,
-   "200-300": 134,
-   "~50": 20
+   "200-300": 134
   },
   "models": [
    [
@@ -67,14 +67,14 @@
     35
    ],
    [
-    "アルファード",
-    "アルファード",
+    "アクア",
+    "アクア",
     34
    ],
    [
-    "アクア",
-    "アクア",
-    32
+    "アルファード",
+    "アルファード",
+    34
    ],
    [
     "ヴォクシー",
@@ -185,6 +185,8 @@
    "8392861"
   ],
   "new": [
+   "9062490",
+   "9062783",
    "8404974",
    "8405806",
    "8406179",
@@ -194,9 +196,7 @@
    "8406365",
    "9062520",
    "8406438",
-   "8404681",
-   "8405539",
-   "9062571"
+   "8404681"
   ],
   "newCert": [
    "8405610",
@@ -241,6 +241,8 @@
    "9062619"
   ],
   "compact": [
+   "9062490",
+   "9062783",
    "8405610",
    "9062511",
    "8404869",
@@ -250,9 +252,7 @@
    "8404729",
    "8405253",
    "8405661",
-   "8405458",
-   "8402084",
-   "8405393"
+   "8405458"
   ],
   "small": [
    "8406365",
@@ -283,6 +283,8 @@
    "8403251"
   ],
   "hybrid": [
+   "9062490",
+   "9062783",
    "8404974",
    "8405806",
    "8406179",
@@ -292,11 +294,11 @@
    "8404681",
    "8405539",
    "8405130",
-   "9062431",
-   "8406357",
-   "8403790"
+   "9062431"
   ],
   "band-b1": [
+   "9062490",
+   "9062783",
    "9062643",
    "9062180",
    "9062317",
@@ -306,9 +308,7 @@
    "9062261",
    "9061850",
    "9061876",
-   "9061884",
-   "9061698",
-   "9061680"
+   "9061884"
   ],
   "band-b2": [
    "8406365",
@@ -720,41 +720,6 @@
    "repair": "なし",
    "listedAt": "2026-11-29T14:49:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018400405&Sdlr=18101",
-   "checkedAt": "2026-12-25T23:21:10.248Z"
-  },
-  "8402084": {
-   "id": "8402084",
-   "model": "アクア",
-   "modelRaw": "アクア",
-   "name": "アクア Sスタイルブラック",
-   "comment": "ピアノブラックの上質なインテリア　キビキビ走れて、うれしい燃費",
-   "shop": "福岡インター店",
-   "tel": "092-938-1422",
-   "image": "https://gazoo.com/U-Car/carImg/18101/8402084/84020842026122215072501_L.jpg",
-   "priceTotal": 122,
-   "priceVehicle": 113.8,
-   "fee": 8.2,
-   "year": 2019,
-   "shaken": "2028年6月",
-   "km": "24,000km",
-   "score": "4",
-   "color": "青",
-   "warranty": [
-    "ロングラン保証付",
-    "ハイブリッド保証付"
-   ],
-   "supportCar": true,
-   "view360": true,
-   "isNew": true,
-   "cert": "standard",
-   "hybrid": true,
-   "genres": [
-    "compact"
-   ],
-   "maintenance": true,
-   "repair": "なし",
-   "listedAt": "2026-12-22T15:07:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018402084&Sdlr=18101",
    "checkedAt": "2026-12-25T23:21:10.248Z"
   },
   "8402661": {
@@ -1551,40 +1516,6 @@
    "repair": "なし",
    "listedAt": "2026-12-23T14:41:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405253&Sdlr=18101",
-   "checkedAt": "2026-12-25T23:21:10.248Z"
-  },
-  "8405393": {
-   "id": "8405393",
-   "model": "ルーミー",
-   "modelRaw": "ルーミー",
-   "name": "ルーミー カスタムG",
-   "comment": "人気のコンパクト　オシャレなカスタムグレード、背の高い広々空間が魅力",
-   "shop": "八幡店",
-   "tel": "093-621-5352",
-   "image": "https://gazoo.com/U-Car/carImg/18101/8405393/84053932026122215011001_L.jpg",
-   "priceTotal": 165.7,
-   "priceVehicle": 153.8,
-   "fee": 11.9,
-   "year": 2022,
-   "shaken": "車検整備付",
-   "km": "18,000km",
-   "score": "4",
-   "color": "パール",
-   "warranty": [
-    "ロングラン保証付"
-   ],
-   "supportCar": true,
-   "view360": true,
-   "isNew": true,
-   "cert": "standard",
-   "hybrid": false,
-   "genres": [
-    "compact"
-   ],
-   "maintenance": true,
-   "repair": "なし",
-   "listedAt": "2026-12-22T15:01:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405393&Sdlr=18101",
    "checkedAt": "2026-12-25T23:21:10.248Z"
   },
   "8405458": {
@@ -2418,70 +2349,6 @@
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019061388&Sdlr=18101",
    "checkedAt": "2026-12-25T23:21:10.248Z"
   },
-  "9061680": {
-   "id": "9061680",
-   "model": "シエンタ",
-   "modelRaw": "シエンタ",
-   "name": "シエンタHEV G",
-   "comment": "",
-   "shop": "U-Car総合センター",
-   "tel": "092-938-1411",
-   "image": "https://gazoo.com/U-Car/carImg/18101/9061680/90616802026120416350401_L.jpg",
-   "priceTotal": 46.5,
-   "priceVehicle": 38.9,
-   "fee": 7.6,
-   "year": 2016,
-   "shaken": "2027年5月",
-   "km": "152,000km",
-   "score": null,
-   "color": "茶",
-   "warranty": [],
-   "supportCar": true,
-   "view360": false,
-   "isNew": false,
-   "cert": "",
-   "hybrid": true,
-   "genres": [
-    "minivan"
-   ],
-   "maintenance": false,
-   "repair": "あり",
-   "listedAt": "2026-12-04T16:35:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181019061680&Sdlr=18101",
-   "checkedAt": "2026-12-26T02:20:34.103Z"
-  },
-  "9061698": {
-   "id": "9061698",
-   "model": "SAI",
-   "modelRaw": "ＳＡＩ",
-   "name": "SAI G",
-   "comment": "",
-   "shop": "U-Car総合センター",
-   "tel": "092-938-1411",
-   "image": "https://gazoo.com/U-Car/carImg/18101/9061698/90616982026120416373001_L.jpg",
-   "priceTotal": 40.9,
-   "priceVehicle": 32.8,
-   "fee": 8.1,
-   "year": 2010,
-   "shaken": "2027年3月",
-   "km": "89,000km",
-   "score": null,
-   "color": "パール",
-   "warranty": [],
-   "supportCar": false,
-   "view360": false,
-   "isNew": false,
-   "cert": "",
-   "hybrid": true,
-   "genres": [
-    "sedan"
-   ],
-   "maintenance": false,
-   "repair": "あり",
-   "listedAt": "2026-12-04T16:37:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181019061698&Sdlr=18101",
-   "checkedAt": "2026-12-26T02:20:34.103Z"
-  },
   "9061850": {
    "id": "9061850",
    "model": "ラクティス",
@@ -3052,6 +2919,38 @@
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062481&Sdlr=18101",
    "checkedAt": "2026-12-25T23:21:10.248Z"
   },
+  "9062490": {
+   "id": "9062490",
+   "model": "アクア",
+   "modelRaw": "アクア",
+   "name": "アクア G",
+   "comment": "",
+   "shop": "U-Car総合センター",
+   "tel": "092-938-1411",
+   "image": "https://gazoo.com/U-Car/carImg/18101/9062490/90624902026122616441301_L.jpg",
+   "priceTotal": 33.4,
+   "priceVehicle": 25.8,
+   "fee": 7.6,
+   "year": 2014,
+   "shaken": "2027年6月",
+   "km": "94,000km",
+   "score": null,
+   "color": "グレー",
+   "warranty": [],
+   "supportCar": false,
+   "view360": false,
+   "isNew": true,
+   "cert": "",
+   "hybrid": true,
+   "genres": [
+    "compact"
+   ],
+   "maintenance": false,
+   "repair": "あり",
+   "listedAt": "2026-12-26T16:44:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062490&Sdlr=18101",
+   "checkedAt": "2026-12-26T07:56:20.801Z"
+  },
   "9062503": {
    "id": "9062503",
    "model": "ルーミー",
@@ -3349,13 +3248,45 @@
    "listedAt": "2026-12-24T16:29:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062643&Sdlr=18101",
    "checkedAt": "2026-12-26T02:20:34.103Z"
+  },
+  "9062783": {
+   "id": "9062783",
+   "model": "アクア",
+   "modelRaw": "アクア",
+   "name": "アクア S",
+   "comment": "",
+   "shop": "U-Car総合センター",
+   "tel": "092-938-1411",
+   "image": "https://gazoo.com/U-Car/carImg/18101/9062783/90627832026122616430101_L.jpg",
+   "priceTotal": 32.2,
+   "priceVehicle": 24.8,
+   "fee": 7.4,
+   "year": 2012,
+   "shaken": "2027年2月",
+   "km": "117,000km",
+   "score": null,
+   "color": "黒",
+   "warranty": [],
+   "supportCar": false,
+   "view360": false,
+   "isNew": true,
+   "cert": "",
+   "hybrid": true,
+   "genres": [
+    "compact"
+   ],
+   "maintenance": false,
+   "repair": "なし",
+   "listedAt": "2026-12-26T16:43:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062783&Sdlr=18101",
+   "checkedAt": "2026-12-26T07:56:20.801Z"
   }
  },
- "validUntil": "2026-12-26T13:25:57.128Z",
+ "validUntil": "2026-12-26T13:56:20.801Z",
  "check": {
-  "at": "2026-12-26T07:25:57.128Z",
-  "pages": 0,
-  "shown": 86,
+  "at": "2026-12-26T07:56:20.801Z",
+  "pages": 2,
+  "shown": 84,
   "pending": 0,
   "excluded": [],
   "unknownCert": []
