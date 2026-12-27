@@ -1,9 +1,17 @@
 {
  "version": 1,
  "source": "https://fukuoka-toyopet.jp",
- "updatedAt": "2026-12-27T04:08:16.262Z",
+ "updatedAt": "2026-12-27T07:09:59.136Z",
  "fair": [],
  "blogs": [
+  {
+   "shop": "nisi",
+   "name": "福岡西店",
+   "date": "2026.12.27",
+   "title": "2026年本日が最後の営業日です",
+   "url": "https://fukuoka-toyopet.jp/blog/store/detail/526261?shop_id=7651",
+   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7358127/image.png"
+  },
   {
    "shop": "kokurahigasi",
    "name": "小倉東店",
@@ -75,14 +83,6 @@
    "title": "クリスマスフェア開催中です",
    "url": "https://fukuoka-toyopet.jp/blog/store/detail/524186?shop_id=7684",
    "img": "https://fukuoka-toyopet.jp/file/cms/18101/7326638/image.png"
-  },
-  {
-   "shop": "nisi",
-   "name": "福岡西店",
-   "date": "2026.12.11",
-   "title": "クリスマスフェア開催中です",
-   "url": "https://fukuoka-toyopet.jp/blog/store/detail/524116?shop_id=7651",
-   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7325542/image.png"
   },
   {
    "shop": "yahata",
