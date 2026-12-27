@@ -2,33 +2,33 @@
  "version": 2,
  "dealer": "18101",
  "source": "GAZOO DealerU-Car",
- "updatedAt": "2026-12-27T00:35:37.808Z",
+ "updatedAt": "2026-12-27T01:05:53.638Z",
  "stats": {
-  "total": 494,
-  "cert": 285,
+  "total": 493,
+  "cert": 284,
   "certLight": 47,
   "hybrid": 254,
-  "newArrivals": 92,
-  "newCert": 59,
+  "newArrivals": 91,
+  "newCert": 58,
   "newCertLight": 8,
   "genres": {
    "suv": 182,
    "compact": 85,
    "minivan": 114,
    "small": 44,
-   "sports": 6,
    "sedan": 50,
    "business": 23,
-   "wagon": 7
+   "wagon": 7,
+   "sports": 5
   },
   "under100": 67,
-  "premium": 62,
+  "premium": 61,
   "shops": {
    "久留米インター店": 56,
    "小倉東店": 70,
    "八幡店": 68,
    "U-Car総合センター": 42,
-   "福岡西店": 80,
+   "福岡西店": 79,
    "飯塚店": 65,
    "福岡インター店": 53,
    "博多南店": 60
@@ -38,7 +38,7 @@
    "小倉東店": 10,
    "八幡店": 17,
    "U-Car総合センター": 5,
-   "福岡西店": 14,
+   "福岡西店": 13,
    "飯塚店": 15,
    "福岡インター店": 8,
    "博多南店": 12
@@ -46,7 +46,7 @@
   "priceBands": {
    "100-200": 166,
    "200-300": 132,
-   "300~": 129,
+   "300~": 128,
    "~50": 22,
    "50-100": 45
   },
@@ -207,9 +207,9 @@
    "8406101",
    "8405687",
    "8405636",
-   "8405971",
    "8405989",
-   "8405610"
+   "8405610",
+   "8404532"
   ],
   "minivan": [
    "8407175",
@@ -356,20 +356,20 @@
    "8407256",
    "8406101",
    "8405687",
-   "8405971",
    "8405989",
    "8404532",
    "8406438",
    "8405539",
    "8405130",
    "8403790",
-   "8405474"
+   "8405474",
+   "8406187"
   ],
   "shop-福岡西店": [
    "8406101",
-   "8405971",
    "8405806",
-   "9062511"
+   "9062511",
+   "8406365"
   ],
   "shop-博多南店": [
    "9062571",
@@ -1796,40 +1796,6 @@
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405873&Sdlr=18101",
    "checkedAt": "2026-12-26T23:04:38.360Z"
   },
-  "8405971": {
-   "id": "8405971",
-   "model": "スープラ",
-   "modelRaw": "スープラ",
-   "name": "スープラ SZ-R",
-   "comment": "2.0L直4ターボ8速AT　街乗りや峠での軽快感を味わえる!",
-   "shop": "福岡西店",
-   "tel": "092-894-8639",
-   "image": "https://gazoo.com/U-Car/carImg/18101/8405971/84059712026122613361301_L.jpg",
-   "priceTotal": 658.4,
-   "priceVehicle": 649.8,
-   "fee": 8.6,
-   "year": 2025,
-   "shaken": "2028年4月",
-   "km": "25,000km",
-   "score": "4",
-   "color": "黒",
-   "warranty": [
-    "ロングラン保証付"
-   ],
-   "supportCar": true,
-   "view360": true,
-   "isNew": true,
-   "cert": "standard",
-   "hybrid": false,
-   "genres": [
-    "sports"
-   ],
-   "maintenance": true,
-   "repair": "なし",
-   "listedAt": "2026-12-26T13:36:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018405971&Sdlr=18101",
-   "checkedAt": "2026-12-26T23:04:38.360Z"
-  },
   "8405989": {
    "id": "8405989",
    "model": "ハリアー",
@@ -1969,6 +1935,41 @@
    "listedAt": "2026-12-25T16:54:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018406179&Sdlr=18101",
    "checkedAt": "2026-12-26T23:04:38.360Z"
+  },
+  "8406187": {
+   "id": "8406187",
+   "model": "ハリアー",
+   "modelRaw": "ハリアー",
+   "name": "ハリアーHEV Zレザーパッケージ",
+   "comment": "グレードの充実装備に加えレザーパッケージならではの質感が人気のモデル",
+   "shop": "福岡西店",
+   "tel": "092-894-8639",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8406187/84061872026122416573301_L.jpg",
+   "priceTotal": 413.1,
+   "priceVehicle": 399.8,
+   "fee": 13.3,
+   "year": 2022,
+   "shaken": "車検整備付",
+   "km": "38,000km",
+   "score": "5",
+   "color": "パール",
+   "warranty": [
+    "ロングラン保証付",
+    "ハイブリッド保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": true,
+   "cert": "standard",
+   "hybrid": true,
+   "genres": [
+    "suv"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-24T16:57:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018406187&Sdlr=18101",
+   "checkedAt": "2026-12-27T01:05:53.638Z"
   },
   "8406195": {
    "id": "8406195",
@@ -3420,10 +3421,10 @@
    "checkedAt": "2026-12-26T07:56:20.801Z"
   }
  },
- "validUntil": "2026-12-27T06:35:37.808Z",
+ "validUntil": "2026-12-27T07:05:53.638Z",
  "check": {
-  "at": "2026-12-27T00:35:37.808Z",
-  "pages": 0,
+  "at": "2026-12-27T01:05:53.638Z",
+  "pages": 1,
   "shown": 88,
   "pending": 0,
   "excluded": [],
