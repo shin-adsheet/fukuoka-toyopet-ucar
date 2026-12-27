@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "https://fukuoka-toyopet.jp",
- "updatedAt": "2026-12-27T07:09:59.136Z",
+ "updatedAt": "2026-12-27T11:43:06.172Z",
  "fair": [],
  "blogs": [
   {
@@ -27,6 +27,14 @@
    "title": "本年もありがとうございました",
    "url": "https://fukuoka-toyopet.jp/blog/store/detail/524095?shop_id=7653",
    "img": "https://fukuoka-toyopet.jp/file/cms/18101/7356747/image.png"
+  },
+  {
+   "shop": "kurumeinta",
+   "name": "久留米インター店",
+   "date": "2026.12.27",
+   "title": "中古車Xmasフェアご来場ありがとうございました！",
+   "url": "https://fukuoka-toyopet.jp/blog/store/detail/524310?shop_id=7655",
+   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7358136/image.png"
   },
   {
    "shop": "fukuokainta",
@@ -107,14 +115,6 @@
    "title": "中古車Xmasフェア～フロアスタッフからのありがとう～",
    "url": "https://fukuoka-toyopet.jp/blog/store/detail/521818?shop_id=7655",
    "img": "https://fukuoka-toyopet.jp/file/cms/18101/7294935/image.png"
-  },
-  {
-   "shop": "kurumeinta",
-   "name": "久留米インター店",
-   "date": "2026.11.20",
-   "title": "11/21（土）・22（日）限定～秋のおもてなし～",
-   "url": "https://fukuoka-toyopet.jp/blog/store/detail/521454?shop_id=7655",
-   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7285960/image.png"
   }
  ],
  "shops": {
