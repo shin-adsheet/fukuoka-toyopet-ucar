@@ -2,7 +2,7 @@
  "version": 2,
  "dealer": "18101",
  "source": "GAZOO DealerU-Car",
- "updatedAt": "2026-12-26T23:34:51.822Z",
+ "updatedAt": "2026-12-27T00:05:24.896Z",
  "stats": {
   "total": 494,
   "cert": 285,
@@ -1274,7 +1274,7 @@
    "repair": "なし",
    "listedAt": "2026-12-26T11:41:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018404974&Sdlr=18101",
-   "checkedAt": "2026-12-26T02:53:08.050Z"
+   "checkedAt": "2026-12-27T00:05:24.896Z"
   },
   "8405130": {
    "id": "8405130",
@@ -2551,7 +2551,7 @@
    "repair": "なし",
    "listedAt": "2026-12-11T16:43:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019061876&Sdlr=18101",
-   "checkedAt": "2026-12-26T02:20:34.103Z"
+   "checkedAt": "2026-12-27T00:05:24.896Z"
   },
   "9061884": {
    "id": "9061884",
@@ -2584,7 +2584,7 @@
    "repair": "なし",
    "listedAt": "2026-12-08T16:44:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019061884&Sdlr=18101",
-   "checkedAt": "2026-12-26T02:20:34.103Z"
+   "checkedAt": "2026-12-27T00:05:24.896Z"
   },
   "9061931": {
    "id": "9061931",
@@ -2953,7 +2953,7 @@
    "repair": "あり",
    "listedAt": "2026-12-25T15:14:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062431&Sdlr=18101",
-   "checkedAt": "2026-12-26T02:53:08.050Z"
+   "checkedAt": "2026-12-27T00:05:24.896Z"
   },
   "9062465": {
    "id": "9062465",
@@ -3119,7 +3119,7 @@
    "repair": "なし",
    "listedAt": "2026-12-25T16:29:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062520&Sdlr=18101",
-   "checkedAt": "2026-12-26T03:53:49.634Z"
+   "checkedAt": "2026-12-27T00:05:24.896Z"
   },
   "9062538": {
    "id": "9062538",
@@ -3319,7 +3319,7 @@
    "repair": "なし",
    "listedAt": "2026-12-24T16:31:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062619&Sdlr=18101",
-   "checkedAt": "2026-12-26T02:20:34.103Z"
+   "checkedAt": "2026-12-27T00:05:24.896Z"
   },
   "9062635": {
    "id": "9062635",
@@ -3420,10 +3420,10 @@
    "checkedAt": "2026-12-26T07:56:20.801Z"
   }
  },
- "validUntil": "2026-12-27T05:34:51.822Z",
+ "validUntil": "2026-12-27T06:05:24.896Z",
  "check": {
-  "at": "2026-12-26T23:34:51.822Z",
-  "pages": 40,
+  "at": "2026-12-27T00:05:24.896Z",
+  "pages": 6,
   "shown": 88,
   "pending": 0,
   "excluded": [],
