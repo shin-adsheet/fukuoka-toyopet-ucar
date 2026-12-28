@@ -1,9 +1,46 @@
 {
  "version": 1,
  "source": "https://fukuoka-toyopet.jp",
- "updatedAt": "2026-12-27T21:31:40.358Z",
- "fair": [],
+ "updatedAt": "2026-12-28T01:21:28.015Z",
+ "fair": [
+  {
+   "title": "新春初売り大抽選会",
+   "when": "",
+   "closed": "",
+   "from": "",
+   "until": "",
+   "url": "https://fukuoka-toyopet.jp/event/event202701",
+   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7353055/image.jpg",
+   "wide": "https://fukuoka-toyopet.jp/file/cms/18101/7353055/image.jpg"
+  },
+  {
+   "title": "新春初売り大抽選会",
+   "when": "",
+   "closed": "",
+   "from": "",
+   "until": "",
+   "url": "https://fukuoka-toyopet.jp/event/event202701_u-car",
+   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7353084/image.jpg",
+   "wide": "https://fukuoka-toyopet.jp/file/cms/18101/7353084/image.jpg"
+  }
+ ],
  "blogs": [
+  {
+   "shop": "hakataminami",
+   "name": "博多南店",
+   "date": "2026.12.28",
+   "title": "今年もありがとうございました！＆新春初売りのご案内",
+   "url": "https://fukuoka-toyopet.jp/blog/store/detail/524906?shop_id=7684",
+   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7353832/image.png"
+  },
+  {
+   "shop": "iiduka",
+   "name": "飯塚店",
+   "date": "2026.12.28",
+   "title": "年末年始のご案内です",
+   "url": "https://fukuoka-toyopet.jp/blog/store/detail/523748?shop_id=7654",
+   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7322043/image.jpg"
+  },
   {
    "shop": "nisi",
    "name": "福岡西店",
@@ -61,14 +98,6 @@
    "img": "https://fukuoka-toyopet.jp/file/cms/18101/7340063/image.png"
   },
   {
-   "shop": "iiduka",
-   "name": "飯塚店",
-   "date": "2026.12.18",
-   "title": "車両代完全キャッシュレス化のお願い",
-   "url": "https://fukuoka-toyopet.jp/blog/store/detail/523853?shop_id=7654",
-   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7322278/image.jpg"
-  },
-  {
    "shop": "hakataminami",
    "name": "博多南店",
    "date": "2026.12.17",
@@ -83,14 +112,6 @@
    "title": "中古車のCHRISTMAS FAIR開催中",
    "url": "https://fukuoka-toyopet.jp/blog/store/detail/524800?shop_id=7652",
    "img": "https://fukuoka-toyopet.jp/file/cms/18101/7334711/image.png"
-  },
-  {
-   "shop": "hakataminami",
-   "name": "博多南店",
-   "date": "2026.12.12",
-   "title": "クリスマスフェア開催中です",
-   "url": "https://fukuoka-toyopet.jp/blog/store/detail/524186?shop_id=7684",
-   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7326638/image.png"
   },
   {
    "shop": "yahata",

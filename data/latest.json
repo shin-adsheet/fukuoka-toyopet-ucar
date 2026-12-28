@@ -2,7 +2,7 @@
  "version": 2,
  "dealer": "18101",
  "source": "GAZOO DealerU-Car",
- "updatedAt": "2026-12-27T23:50:05.086Z",
+ "updatedAt": "2026-12-28T01:20:01.662Z",
  "stats": {
   "total": 496,
   "cert": 298,
@@ -175,12 +175,14 @@
  },
  "lists": {
   "staff": [
-   "9061388",
-   "8395851",
-   "8389843",
-   "8396050",
-   "8395606",
-   "8392861"
+   "8402271",
+   "8385261",
+   "8397749",
+   "9061132",
+   "8388987",
+   "8393361",
+   "8395291",
+   "8401304"
   ],
   "new": [
    "8405873",
@@ -408,23 +410,23 @@
   ]
  },
  "cars": {
-  "8389843": {
-   "id": "8389843",
-   "model": "アルファード",
-   "modelRaw": "アルファード",
-   "name": "アルファードHEVSRCパッケージ",
-   "comment": "人気の高級ミニバンをHEVにて　静かさ・力強さと高級感をまといました",
-   "shop": "博多南店",
-   "tel": "092-581-3131",
-   "image": "https://gazoo.com/U-Car/carImg/18101/8389843/83898432026111315263301_L.jpg",
-   "priceTotal": 389.1,
-   "priceVehicle": 374.7,
-   "fee": 14.4,
-   "year": 2019,
+  "8385261": {
+   "id": "8385261",
+   "model": "ヴェルファイア",
+   "modelRaw": "ヴェルファイア",
+   "name": "ヴェルファイアHEVエグゼクティフ",
+   "comment": "新春お年玉特選車1/9(土)AM10:00販売開始!17日まで",
+   "shop": "福岡西店",
+   "tel": "092-894-8639",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8385261/83852612026101015302701_L.jpg",
+   "priceTotal": 747.7,
+   "priceVehicle": 733,
+   "fee": 14.7,
+   "year": 2024,
    "shaken": "車検整備付",
-   "km": "57,000km",
-   "score": "3.5",
-   "color": "黒",
+   "km": "16,000km",
+   "score": "4.5",
+   "color": "パール",
    "warranty": [
     "ロングラン保証付",
     "ハイブリッド保証付"
@@ -439,9 +441,44 @@
    ],
    "maintenance": true,
    "repair": "なし",
-   "listedAt": "2026-11-13T15:26:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018389843&Sdlr=18101",
-   "checkedAt": "2026-12-27T23:19:02.682Z"
+   "listedAt": "2026-10-10T15:30:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018385261&Sdlr=18101",
+   "checkedAt": "2026-12-28T01:20:01.662Z"
+  },
+  "8388987": {
+   "id": "8388987",
+   "model": "カローラクロス",
+   "modelRaw": "カローラクロス",
+   "name": "カローラクロスHEV Z",
+   "comment": "新春お年玉特選車1/9(土)AM10:00販売開始!17日まで",
+   "shop": "福岡西店",
+   "tel": "092-894-8639",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8388987/83889872026121212230901_L.jpg",
+   "priceTotal": 254.7,
+   "priceVehicle": 242.5,
+   "fee": 12.2,
+   "year": 2022,
+   "shaken": "車検整備付",
+   "km": "39,000km",
+   "score": "4.5",
+   "color": "パール",
+   "warranty": [
+    "ロングラン保証付",
+    "ハイブリッド保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": false,
+   "cert": "standard",
+   "hybrid": true,
+   "genres": [
+    "suv"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-12T12:23:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018388987&Sdlr=18101",
+   "checkedAt": "2026-12-28T01:20:01.662Z"
   },
   "8389860": {
    "id": "8389860",
@@ -546,93 +583,57 @@
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018390698&Sdlr=18101",
    "checkedAt": "2026-12-27T23:19:02.682Z"
   },
-  "8392861": {
-   "id": "8392861",
-   "model": "カローラクロス",
-   "modelRaw": "カローラクロス",
-   "name": "カローラクロスHEV Z",
-   "comment": "安心の充実装備で日常使いからロングドライブまで快適な都市型SUV",
-   "shop": "小倉東店",
-   "tel": "093-472-1234",
-   "image": "https://gazoo.com/U-Car/carImg/18101/8392861/83928612026102917282201_L.jpg",
-   "priceTotal": 323.8,
-   "priceVehicle": 315.5,
-   "fee": 8.3,
+  "8393361": {
+   "id": "8393361",
+   "model": "アルファード",
+   "modelRaw": "アルファード",
+   "name": "アルファード Z",
+   "comment": "新春お年玉特選車1/9(土)AM10:00販売開始!17日まで",
+   "shop": "博多南店",
+   "tel": "092-581-3131",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8393361/83933612026111811411001_L.jpg",
+   "priceTotal": 534.8,
+   "priceVehicle": 525.5,
+   "fee": 9.3,
    "year": 2025,
-   "shaken": "2028年2月",
-   "km": "19,000km",
-   "score": "4",
-   "color": "黒",
+   "shaken": "2028年7月",
+   "km": "10,000km",
+   "score": null,
+   "color": "パール",
    "warranty": [
-    "ロングラン保証付",
-    "ハイブリッド保証付"
+    "ロングラン保証付"
    ],
    "supportCar": true,
    "view360": true,
    "isNew": false,
-   "cert": "standard",
-   "hybrid": true,
+   "cert": "",
+   "hybrid": false,
    "genres": [
-    "suv"
+    "minivan"
    ],
    "maintenance": true,
    "repair": "なし",
-   "listedAt": "2026-10-29T17:28:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018392861&Sdlr=18101",
-   "checkedAt": "2026-12-27T23:19:02.682Z"
+   "listedAt": "2026-11-18T11:41:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018393361&Sdlr=18101",
+   "checkedAt": "2026-12-28T01:20:01.662Z"
   },
-  "8395606": {
-   "id": "8395606",
-   "model": "カローラクロス",
-   "modelRaw": "カローラクロス",
-   "name": "カローラクロスHEV Z",
-   "comment": "大人気カローラシリーズのSUV　充実装備のZ!安心の全周囲モニター付き",
-   "shop": "福岡インター店",
-   "tel": "092-938-1422",
-   "image": "https://gazoo.com/U-Car/carImg/18101/8395606/83956062026111211505701_L.jpg",
-   "priceTotal": 267,
-   "priceVehicle": 255,
+  "8395291": {
+   "id": "8395291",
+   "model": "アクア",
+   "modelRaw": "アクア",
+   "name": "アクア Z",
+   "comment": "新春お年玉特選車1/9(土)AM10:00販売開始!17日まで",
+   "shop": "博多南店",
+   "tel": "092-581-3131",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8395291/83952912026110718283601_L.jpg",
+   "priceTotal": 144.5,
+   "priceVehicle": 132.5,
    "fee": 12,
-   "year": 2021,
+   "year": 2022,
    "shaken": "車検整備付",
-   "km": "27,000km",
-   "score": "4",
-   "color": "赤",
-   "warranty": [
-    "ロングラン保証付",
-    "ハイブリッド保証付"
-   ],
-   "supportCar": true,
-   "view360": true,
-   "isNew": false,
-   "cert": "standard",
-   "hybrid": true,
-   "genres": [
-    "suv"
-   ],
-   "maintenance": true,
-   "repair": "なし",
-   "listedAt": "2026-11-12T11:50:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018395606&Sdlr=18101",
-   "checkedAt": "2026-12-27T23:19:02.682Z"
-  },
-  "8395851": {
-   "id": "8395851",
-   "model": "クラウンスポーツ",
-   "modelRaw": "クラウンスポーツ",
-   "name": "クラウンHEV スポーツZ",
-   "comment": "美しく流麗なSUV・クラウンスポーツ　鮮やかな赤色ボディがさらにお洒落",
-   "shop": "八幡店",
-   "tel": "093-621-5352",
-   "image": "https://gazoo.com/U-Car/carImg/18101/8395851/83958512026111116051501_L.jpg",
-   "priceTotal": 454.5,
-   "priceVehicle": 441,
-   "fee": 13.5,
-   "year": 2024,
-   "shaken": "車検整備付",
-   "km": "21,000km",
+   "km": "77,000km",
    "score": "4.5",
-   "color": "赤",
+   "color": "パール",
    "warranty": [
     "ロングラン保証付",
     "ハイブリッド保証付"
@@ -643,29 +644,29 @@
    "cert": "standard",
    "hybrid": true,
    "genres": [
-    "suv"
+    "compact"
    ],
    "maintenance": true,
    "repair": "なし",
-   "listedAt": "2026-11-11T16:05:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018395851&Sdlr=18101",
-   "checkedAt": "2026-12-27T23:19:02.682Z"
+   "listedAt": "2026-11-07T18:28:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018395291&Sdlr=18101",
+   "checkedAt": "2026-12-28T01:20:01.662Z"
   },
-  "8396050": {
-   "id": "8396050",
-   "model": "ハリアー",
-   "modelRaw": "ハリアー",
-   "name": "ハリアー Zレザーパッケージ",
-   "comment": "トヨタ人気のSUV・ハリアー　都会のノイズを消し去る、孤高のシルエット",
-   "shop": "久留米インター店",
-   "tel": "0942-44-6144",
-   "image": "https://gazoo.com/U-Car/carImg/18101/8396050/83960502026111516151801_L.jpg",
-   "priceTotal": 414.3,
-   "priceVehicle": 405.8,
-   "fee": 8.5,
+  "8397749": {
+   "id": "8397749",
+   "model": "アルファード",
+   "modelRaw": "アルファード",
+   "name": "アルファード Z",
+   "comment": "新春お年玉特選車1/9(土)AM10:00販売開始!17日まで",
+   "shop": "福岡西店",
+   "tel": "092-894-8639",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8397749/83977492026112511334601_L.jpg",
+   "priceTotal": 524.3,
+   "priceVehicle": 514.8,
+   "fee": 9.5,
    "year": 2025,
-   "shaken": "2028年3月",
-   "km": "23,000km",
+   "shaken": "2028年10月",
+   "km": "15,000km",
    "score": "4.5",
    "color": "パール",
    "warranty": [
@@ -677,13 +678,82 @@
    "cert": "standard",
    "hybrid": false,
    "genres": [
-    "suv"
+    "minivan"
    ],
    "maintenance": true,
    "repair": "なし",
-   "listedAt": "2026-11-15T16:15:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018396050&Sdlr=18101",
-   "checkedAt": "2026-12-27T23:19:02.682Z"
+   "listedAt": "2026-11-25T11:33:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018397749&Sdlr=18101",
+   "checkedAt": "2026-12-28T01:20:01.662Z"
+  },
+  "8401304": {
+   "id": "8401304",
+   "model": "シエンタ",
+   "modelRaw": "シエンタ",
+   "name": "シエンタHEVファンベースGセーフティ",
+   "comment": "新春お年玉特選車1/9(土)AM10:00販売開始!17日まで",
+   "shop": "博多南店",
+   "tel": "092-581-3131",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8401304/84013042026120816432801_L.jpg",
+   "priceTotal": 126.9,
+   "priceVehicle": 115,
+   "fee": 11.9,
+   "year": 2020,
+   "shaken": "車検整備付",
+   "km": "95,000km",
+   "score": "4.5",
+   "color": "パール",
+   "warranty": [
+    "ロングラン保証付",
+    "ハイブリッド保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": false,
+   "cert": "standard",
+   "hybrid": true,
+   "genres": [
+    "minivan"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-08T16:43:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018401304&Sdlr=18101",
+   "checkedAt": "2026-12-28T01:20:01.662Z"
+  },
+  "8402271": {
+   "id": "8402271",
+   "model": "マークX",
+   "modelRaw": "マークＸ",
+   "name": "マークX250Sファイナルエディション",
+   "comment": "新春お年玉特選車1/9(土)AM10:00販売開始!17日まで",
+   "shop": "福岡西店",
+   "tel": "092-894-8639",
+   "image": "https://gazoo.com/U-Car/carImg/18101/8402271/84022712026121116182501_L.jpg",
+   "priceTotal": 201.6,
+   "priceVehicle": 192.8,
+   "fee": 8.8,
+   "year": 2019,
+   "shaken": "2028年11月",
+   "km": "13,000km",
+   "score": "4",
+   "color": "黒",
+   "warranty": [
+    "ロングラン保証付"
+   ],
+   "supportCar": true,
+   "view360": true,
+   "isNew": false,
+   "cert": "standard",
+   "hybrid": false,
+   "genres": [
+    "sedan"
+   ],
+   "maintenance": true,
+   "repair": "なし",
+   "listedAt": "2026-12-11T16:18:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181018402271&Sdlr=18101",
+   "checkedAt": "2026-12-28T01:20:01.662Z"
   },
   "8402661": {
    "id": "8402661",
@@ -2520,39 +2590,39 @@
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019059693&Sdlr=18101",
    "checkedAt": "2026-12-27T23:19:02.682Z"
   },
-  "9061388": {
-   "id": "9061388",
-   "model": "シエンタ",
-   "modelRaw": "シエンタ",
-   "name": "シエンタ G",
-   "comment": "7人乗りコンパクトミニバン　いざという時の3列目シートが大活躍",
+  "9061132": {
+   "id": "9061132",
+   "model": "ハリアー",
+   "modelRaw": "ハリアー",
+   "name": "ハリアー プレミアムスタイルノアール",
+   "comment": "新春お年玉特選車1/9(土)AM10:00販売開始!17日まで",
    "shop": "福岡西店",
    "tel": "092-894-8639",
-   "image": "https://gazoo.com/U-Car/carImg/18101/9061388/90613882026112417001601_L.jpg",
-   "priceTotal": 110.8,
-   "priceVehicle": 98.8,
-   "fee": 12,
-   "year": 2016,
+   "image": "https://gazoo.com/U-Car/carImg/18101/9061132/90611322026112814131201_L.jpg",
+   "priceTotal": 202.9,
+   "priceVehicle": 189.8,
+   "fee": 13.1,
+   "year": 2020,
    "shaken": "車検整備付",
-   "km": "74,000km",
+   "km": "95,000km",
    "score": null,
    "color": "パール",
    "warranty": [
     "ロングラン保証付"
    ],
-   "supportCar": false,
+   "supportCar": true,
    "view360": true,
    "isNew": false,
    "cert": "",
    "hybrid": false,
    "genres": [
-    "minivan"
+    "suv"
    ],
    "maintenance": true,
    "repair": "なし",
-   "listedAt": "2026-11-24T17:00:00+09:00",
-   "url": "https://gazoo.com/DealerU-Car/detail?Id=181019061388&Sdlr=18101",
-   "checkedAt": "2026-12-27T23:19:02.682Z"
+   "listedAt": "2026-11-28T14:13:00+09:00",
+   "url": "https://gazoo.com/DealerU-Car/detail?Id=181019061132&Sdlr=18101",
+   "checkedAt": "2026-12-28T01:20:01.662Z"
   },
   "9061850": {
    "id": "9061850",
@@ -3018,7 +3088,7 @@
    "repair": "あり",
    "listedAt": "2026-12-26T16:44:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062490&Sdlr=18101",
-   "checkedAt": "2026-12-27T04:07:24.635Z"
+   "checkedAt": "2026-12-28T01:20:01.662Z"
   },
   "9062503": {
    "id": "9062503",
@@ -3416,14 +3486,14 @@
    "repair": "なし",
    "listedAt": "2026-12-26T16:43:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062783&Sdlr=18101",
-   "checkedAt": "2026-12-27T04:07:24.635Z"
+   "checkedAt": "2026-12-28T01:20:01.662Z"
   }
  },
- "validUntil": "2026-12-28T05:50:05.086Z",
+ "validUntil": "2026-12-28T07:20:01.662Z",
  "check": {
-  "at": "2026-12-27T23:50:05.086Z",
-  "pages": 4,
-  "shown": 88,
+  "at": "2026-12-28T01:20:01.662Z",
+  "pages": 10,
+  "shown": 90,
   "pending": 0,
   "excluded": [],
   "unknownCert": []
