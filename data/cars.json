@@ -104,7 +104,7 @@
     }
   ],
   "version": 2,
-  "updatedAt": "2026-12-28T00:35:03.687Z",
+  "updatedAt": "2026-12-28T21:04:51.661Z",
   "pages": [
     {
       "id": "main",
@@ -375,7 +375,7 @@
     {
       "name": "アルファード Sタイプゴールド2",
       "autoImageUpdate": true,
-      "lastGazooCheck": "2026-12-28T00:31:08.329Z",
+      "lastGazooCheck": "2026-12-28T21:01:09.722Z",
       "gazooStatus": "soldout",
       "badges": [
         "修無",
@@ -1750,7 +1750,7 @@
       "name": "アルファード Sタイプゴールド2",
       "stock": "110",
       "image": "images/gazoo-8332906.jpg",
-      "lastGazooCheck": "2026-12-28T00:31:11.735Z",
+      "lastGazooCheck": "2026-12-28T21:01:13.138Z",
       "id": "8332906",
       "gazooImageUrl": "https://gazoo.com/U-Car/carImg/18101/8332906/83329062026101317390001_L.jpg",
       "priceVehicle": 327,
@@ -2799,7 +2799,7 @@
       "stock": "877",
       "id": "8373963",
       "gazooImageUrl": "https://gazoo.com/U-Car/carImg/18101/8373963/83739632026080116541701_L.jpg",
-      "lastGazooCheck": "2026-12-28T00:31:15.141Z",
+      "lastGazooCheck": "2026-12-28T21:01:16.572Z",
       "badges": [
         "修無",
         "整付",
@@ -3026,7 +3026,7 @@
       "cert": "light",
       "stock": "325",
       "gazooStatus": "ok",
-      "lastGazooCheck": "2026-12-28T00:31:18.492Z",
+      "lastGazooCheck": "2026-12-28T21:01:19.923Z",
       "soldout": false,
       "specs": {
         "color": "ファイアークォーツレッドメタリック",
@@ -3057,7 +3057,7 @@
       "image": "images/gazoo-8382164.jpg",
       "soldout": false,
       "autoUpdate": true,
-      "lastGazooCheck": "2026-12-28T00:31:22.159Z",
+      "lastGazooCheck": "2026-12-28T21:01:23.308Z",
       "gazooUrl": "https://gazoo.com/DealerU-Car/detail?Id=181018382164&Sdlr=18101",
       "autoImageUpdate": true,
       "badges": [
@@ -3103,7 +3103,7 @@
         "ハイブリッド保証",
         "あんしん診断"
       ],
-      "lastGazooCheck": "2026-12-28T00:31:25.575Z",
+      "lastGazooCheck": "2026-12-28T21:01:26.772Z",
       "soldout": false,
       "stock": "721",
       "name": "ヤリス HEV G",
@@ -3162,7 +3162,7 @@
         "ロングラン保証",
         "あんしん診断"
       ],
-      "lastGazooCheck": "2026-12-28T00:31:29.188Z"
+      "lastGazooCheck": "2026-12-28T21:01:30.350Z"
     },
     {
       "priceTotal": 157.7,
@@ -3277,7 +3277,7 @@
       "priceTotal": 175.2,
       "comment": "経済性とスポーティなスタイリング、軽快な走りが魅力のコンパクトカー♪",
       "uid": "car-mvfxo25k-l3bm",
-      "lastGazooCheck": "2026-12-28T00:31:32.603Z",
+      "lastGazooCheck": "2026-12-28T21:01:33.776Z",
       "store": "福岡西店"
     },
     {
@@ -3510,7 +3510,7 @@
       "image": "images/gazoo-8387859.jpg",
       "gazooImageUrl": "https://gazoo.com/U-Car/carImg/18101/8387859/83878592026101316522901_L.jpg",
       "priceTotal": 215.6,
-      "lastGazooCheck": "2026-12-28T00:31:36.016Z",
+      "lastGazooCheck": "2026-12-28T21:01:37.194Z",
       "id": "8387859",
       "specs": {
         "color": "ダークグレー",
@@ -3599,7 +3599,7 @@
       "autoImageUpdate": true,
       "autoUpdate": true,
       "stock": "213",
-      "lastGazooCheck": "2026-12-28T00:31:39.440Z",
+      "lastGazooCheck": "2026-12-28T21:01:40.625Z",
       "gazooStatus": "soldout",
       "cert": "standard",
       "image": "images/gazoo-8387743.jpg",
@@ -3615,7 +3615,7 @@
       "priceVehicle": 143,
       "priceTotal": 154.9,
       "image": "images/gazoo-9058654.jpg",
-      "lastGazooCheck": "2026-12-28T00:31:42.886Z",
+      "lastGazooCheck": "2026-12-28T21:01:44.137Z",
       "soldout": true,
       "listedAt": "2026-10-30T09:28:31.734Z",
       "badges": [
@@ -3785,7 +3785,7 @@
       "gazooUrl": "https://gazoo.com/DealerU-Car/detail?Id=181018389801&Sdlr=18101",
       "listedAt": "2026-11-11T03:20:26.288Z",
       "priceVehicle": 405,
-      "lastGazooCheck": "2026-12-28T00:31:46.284Z"
+      "lastGazooCheck": "2026-12-28T21:01:47.674Z"
     },
     {
       "autoImageUpdate": true,
@@ -3840,7 +3840,7 @@
         "車検整備付",
         "ロングラン保証"
       ],
-      "lastGazooCheck": "2026-12-28T00:31:53.248Z",
+      "lastGazooCheck": "2026-12-28T21:01:51.206Z",
       "id": "8391635",
       "specs": {
         "color": "パールマイカ",
@@ -3867,7 +3867,7 @@
       "priceVehicle": 299.8,
       "image": "images/gazoo-8390931.jpg",
       "cert": "standard",
-      "lastGazooCheck": "2026-12-28T00:31:56.652Z",
+      "lastGazooCheck": "2026-12-28T21:01:54.624Z",
       "gazooUrl": "https://gazoo.com/DealerU-Car/detail?Id=181018390931&Sdlr=18101",
       "soldout": true,
       "autoUpdate": true,
@@ -3914,7 +3914,7 @@
         "year": "2023年式"
       },
       "uid": "car-mwbjx0vk-5et9",
-      "lastGazooCheck": "2026-12-28T00:32:00.023Z",
+      "lastGazooCheck": "2026-12-28T21:01:57.989Z",
       "badges": [
         "修無",
         "整付",
@@ -4018,7 +4018,7 @@
       "id": "8389801",
       "name": "CX-80XD-HVエクスクルスポー",
       "stock": "914",
-      "lastGazooCheck": "2026-12-28T00:32:03.554Z",
+      "lastGazooCheck": "2026-12-28T21:02:01.295Z",
       "listedAt": "2026-11-17T01:28:30.567Z",
       "autoImageUpdate": true,
       "priceTotal": 414,
@@ -4075,7 +4075,7 @@
       "priceVehicle": 311.3,
       "uid": "car-mwk0k6zs-rie",
       "autoImageUpdate": true,
-      "lastGazooCheck": "2026-12-28T00:32:10.466Z",
+      "lastGazooCheck": "2026-12-28T21:02:04.900Z",
       "gazooImageUrl": "https://gazoo.com/U-Car/carImg/18101/8391635/83916352026102714421001_L.jpg",
       "soldoutAt": "2026-12-27T21:19:07.874Z",
       "image": "images/gazoo-8391635.jpg",
@@ -4137,14 +4137,14 @@
       "listedAt": "2026-11-17T01:28:30.568Z",
       "priceTotal": 308.6,
       "gazooImageUrl": "https://gazoo.com/U-Car/carImg/18101/8390931/83909312026102316294301_L.jpg",
-      "lastGazooCheck": "2026-12-28T00:32:13.874Z",
+      "lastGazooCheck": "2026-12-28T21:02:08.324Z",
       "id": "8390931",
       "soldoutAt": "2026-12-18T14:38:09.157Z"
     },
     {
       "priceVehicle": 433.2,
       "uid": "car-mwk0k6zs-hcch",
-      "lastGazooCheck": "2026-12-28T00:32:17.408Z",
+      "lastGazooCheck": "2026-12-28T21:02:11.699Z",
       "gazooStatus": "ok",
       "store": "飯塚店",
       "specs": {
@@ -4257,7 +4257,7 @@
       "priceVehicle": 357.6,
       "autoUpdate": true,
       "stock": "931",
-      "lastGazooCheck": "2026-12-28T00:32:20.957Z",
+      "lastGazooCheck": "2026-12-28T21:02:15.192Z",
       "listedAt": "2026-11-17T01:28:30.568Z",
       "store": "福岡インター店",
       "priceTotal": 371,
@@ -4316,7 +4316,7 @@
       "gazooStatus": "ok",
       "stock": "180",
       "id": "8388987",
-      "lastGazooCheck": "2026-12-28T00:32:24.781Z",
+      "lastGazooCheck": "2026-12-28T21:02:18.534Z",
       "store": "福岡西店",
       "gazooImageUrl": "https://gazoo.com/U-Car/carImg/18101/8388987/83889872026121212230901_L.jpg",
       "cert": "standard"
@@ -4352,7 +4352,7 @@
       "name": "GR86 SZ",
       "image": "images/gazoo-8392801.jpg",
       "stock": "411",
-      "lastGazooCheck": "2026-12-28T00:32:28.097Z",
+      "lastGazooCheck": "2026-12-28T21:02:21.952Z",
       "listedAt": "2026-11-18T05:52:52.682Z",
       "store": "博多南店"
     },
@@ -4391,7 +4391,7 @@
       },
       "gazooUrl": "https://gazoo.com/DealerU-Car/detail?Id=181018403081&Sdlr=18101",
       "id": "8403081",
-      "lastGazooCheck": "2026-12-28T00:32:31.598Z",
+      "lastGazooCheck": "2026-12-28T21:02:25.473Z",
       "priceVehicle": 274.8,
       "image": "images/gazoo-8403081.jpg",
       "gazooImageUrl": "https://gazoo.com/U-Car/carImg/18101/8403081/84030812026121217284701_L.jpg",
@@ -4416,7 +4416,7 @@
         "あんしん診断"
       ],
       "gazooImageUrl": "https://gazoo.com/U-Car/carImg/18101/8400405/84004052026112914491701_L.jpg",
-      "lastGazooCheck": "2026-12-28T00:32:35.028Z",
+      "lastGazooCheck": "2026-12-28T21:02:28.894Z",
       "listedAt": "2026-11-27T05:51:27.170Z",
       "gazooStatus": "soldout",
       "image": "images/gazoo-8400405.jpg",
@@ -4441,7 +4441,7 @@
       "autoImageUpdate": true
     },
     {
-      "lastGazooCheck": "2026-12-28T00:32:38.419Z",
+      "lastGazooCheck": "2026-12-28T21:02:32.278Z",
       "image": "images/gazoo-8389843.jpg",
       "cert": "standard",
       "soldout": false,
@@ -4520,7 +4520,7 @@
       "gazooUrl": "https://gazoo.com/DealerU-Car/detail?Id=181018395606&Sdlr=18101",
       "priceVehicle": 255,
       "store": "福岡インター店",
-      "lastGazooCheck": "2026-12-28T00:32:41.769Z"
+      "lastGazooCheck": "2026-12-28T21:02:35.684Z"
     },
     {
       "priceVehicle": 315.5,
@@ -4533,7 +4533,7 @@
       "store": "小倉東店",
       "listedAt": "2026-11-27T05:51:27.170Z",
       "gazooImageUrl": "https://gazoo.com/U-Car/carImg/18101/8392861/83928612026102917282201_L.jpg",
-      "lastGazooCheck": "2026-12-28T00:32:45.127Z",
+      "lastGazooCheck": "2026-12-28T21:02:39.098Z",
       "soldout": false,
       "autoUpdate": true,
       "specs": {
@@ -4601,12 +4601,12 @@
         "fuel": "ハイブリッド",
         "shaken": "車検整備付"
       },
-      "lastGazooCheck": "2026-12-28T00:32:48.464Z",
+      "lastGazooCheck": "2026-12-28T21:02:42.481Z",
       "listedAt": "2026-11-27T05:51:27.170Z"
     },
     {
       "stock": "611",
-      "lastGazooCheck": "2026-12-28T00:32:52.013Z",
+      "lastGazooCheck": "2026-12-28T21:02:45.805Z",
       "priceTotal": 110.8,
       "name": "シエンタ G",
       "gazooUrl": "https://gazoo.com/DealerU-Car/detail?Id=181019061388&Sdlr=18101",
@@ -4675,7 +4675,7 @@
       "soldout": false,
       "autoImageUpdate": true,
       "name": "ハリアー Zレザーパッケージ",
-      "lastGazooCheck": "2026-12-28T00:32:55.419Z",
+      "lastGazooCheck": "2026-12-28T21:02:49.086Z",
       "gazooUrl": "https://gazoo.com/DealerU-Car/detail?Id=181018396050&Sdlr=18101",
       "autoUpdate": true,
       "gazooImageUrl": "https://gazoo.com/U-Car/carImg/18101/8396050/83960502026111516151801_L.jpg",
@@ -4684,13 +4684,13 @@
     },
     {
       "cert": "standard",
-      "priceTotal": 201.6,
+      "priceTotal": 201.5,
       "name": "マークX250Sファイナルエディション",
       "id": "8402271",
       "soldout": false,
       "uid": "car-my6jgec3-cwih",
       "gazooImageUrl": "https://gazoo.com/U-Car/carImg/18101/8402271/84022712026121116182501_L.jpg",
-      "lastGazooCheck": "2026-12-28T00:32:58.880Z",
+      "lastGazooCheck": "2026-12-28T21:02:52.459Z",
       "gazooStatus": "ok",
       "listedAt": "2026-12-28T00:28:04.371Z",
       "store": "福岡西店",
@@ -4720,7 +4720,7 @@
       "autoUpdate": true
     },
     {
-      "lastGazooCheck": "2026-12-28T00:33:02.522Z",
+      "lastGazooCheck": "2026-12-28T21:02:55.809Z",
       "cert": "standard",
       "gazooStatus": "ok",
       "syncPending": true,
@@ -4788,7 +4788,7 @@
       "priceVehicle": 514.8,
       "autoUpdate": true,
       "autoImageUpdate": true,
-      "lastGazooCheck": "2026-12-28T00:33:06.117Z",
+      "lastGazooCheck": "2026-12-28T21:02:59.150Z",
       "stock": "363",
       "priceTotal": 524.3,
       "syncPending": true,
@@ -4827,7 +4827,7 @@
         "mission": "CVT",
         "km": "9.5万km"
       },
-      "lastGazooCheck": "2026-12-28T00:33:09.632Z"
+      "lastGazooCheck": "2026-12-28T21:03:02.463Z"
     },
     {
       "badges": [
@@ -4842,7 +4842,7 @@
       "gazooUrl": "https://gazoo.com/DealerU-Car/detail?Id=181018388987&Sdlr=18101",
       "stock": "180",
       "gazooImageUrl": "https://gazoo.com/U-Car/carImg/18101/8388987/83889872026121212230901_L.jpg",
-      "lastGazooCheck": "2026-12-28T00:33:13.186Z",
+      "lastGazooCheck": "2026-12-28T21:03:05.809Z",
       "autoUpdate": true,
       "image": "images/gazoo-8388987.jpg",
       "autoImageUpdate": true,
@@ -4869,7 +4869,7 @@
     },
     {
       "listedAt": "2026-12-28T00:28:04.371Z",
-      "lastGazooCheck": "2026-12-28T00:33:17.131Z",
+      "lastGazooCheck": "2026-12-28T21:03:09.226Z",
       "autoImageUpdate": true,
       "gazooStatus": "ok",
       "gazooImageUrl": "https://gazoo.com/U-Car/carImg/18101/8393361/83933612026111811411001_L.jpg",
@@ -4904,7 +4904,7 @@
     },
     {
       "autoImageUpdate": true,
-      "lastGazooCheck": "2026-12-28T00:33:20.891Z",
+      "lastGazooCheck": "2026-12-28T21:03:12.618Z",
       "syncPendingAt": "2026-12-28T00:28:04.371Z",
       "badges": [
         "修無",
@@ -4968,7 +4968,7 @@
       },
       "priceVehicle": 115,
       "soldout": false,
-      "lastGazooCheck": "2026-12-28T00:33:24.482Z",
+      "lastGazooCheck": "2026-12-28T21:03:16.050Z",
       "uid": "car-my6jgec3-4dr2",
       "syncPending": true,
       "gazooUrl": "https://gazoo.com/DealerU-Car/detail?Id=181018401304&Sdlr=18101",
@@ -4992,7 +4992,7 @@
         "year": "2022年式",
         "fuel": "ハイブリッド"
       },
-      "lastGazooCheck": "2026-12-28T00:33:28.204Z",
+      "lastGazooCheck": "2026-12-28T21:03:19.418Z",
       "listedAt": "2026-12-28T00:28:04.371Z",
       "gazooImageUrl": "https://gazoo.com/U-Car/carImg/18101/8402459/84024592026121115062401_L.jpg",
       "syncPendingAt": "2026-12-28T00:28:04.371Z",
@@ -5039,7 +5039,7 @@
       ],
       "cert": "standard",
       "gazooStatus": "ok",
-      "lastGazooCheck": "2026-12-28T00:33:31.837Z",
+      "lastGazooCheck": "2026-12-28T21:03:22.782Z",
       "listedAt": "2026-12-28T00:28:04.371Z",
       "autoImageUpdate": true,
       "soldout": false,
@@ -5088,7 +5088,7 @@
         "ハイブリッド保証",
         "あんしん診断"
       ],
-      "lastGazooCheck": "2026-12-28T00:33:35.466Z",
+      "lastGazooCheck": "2026-12-28T21:03:26.101Z",
       "id": "7011430",
       "autoUpdate": true
     },
@@ -5124,7 +5124,7 @@
       "image": "images/gazoo-8382164.jpg",
       "priceVehicle": 162,
       "store": "福岡インター店",
-      "lastGazooCheck": "2026-12-28T00:33:38.936Z",
+      "lastGazooCheck": "2026-12-28T21:03:29.528Z",
       "soldout": false,
       "autoImageUpdate": true,
       "name": "ヤリスクロスHEV G",
@@ -5160,7 +5160,7 @@
       "listedAt": "2026-12-28T00:28:04.371Z",
       "image": "images/gazoo-8392704.jpg",
       "priceTotal": 386.8,
-      "lastGazooCheck": "2026-12-28T00:33:42.354Z",
+      "lastGazooCheck": "2026-12-28T21:03:33.094Z",
       "store": "福岡インター店",
       "gazooUrl": "https://gazoo.com/DealerU-Car/detail?Id=181018392704&Sdlr=18101",
       "priceVehicle": 378.5,
@@ -5168,7 +5168,7 @@
       "syncPending": true
     },
     {
-      "lastGazooCheck": "2026-12-28T00:33:45.814Z",
+      "lastGazooCheck": "2026-12-28T21:03:36.956Z",
       "syncPending": true,
       "name": "アルファードHEV Z",
       "uid": "car-my6jgec3-85pk",
@@ -5215,7 +5215,7 @@
         "fuel": "ハイブリッド",
         "mission": "CVT"
       },
-      "lastGazooCheck": "2026-12-28T00:33:49.414Z",
+      "lastGazooCheck": "2026-12-28T21:03:40.706Z",
       "priceTotal": 401.8,
       "gazooUrl": "https://gazoo.com/DealerU-Car/detail?Id=181018393247&Sdlr=18101",
       "syncPendingAt": "2026-12-28T00:28:04.371Z",
@@ -5274,7 +5274,7 @@
       },
       "autoImageUpdate": true,
       "syncPending": true,
-      "lastGazooCheck": "2026-12-28T00:33:52.775Z",
+      "lastGazooCheck": "2026-12-28T21:03:44.039Z",
       "name": "プリウスアルファ S",
       "priceVehicle": 98
     },
@@ -5310,7 +5310,7 @@
         "あんしん診断"
       ],
       "soldout": false,
-      "lastGazooCheck": "2026-12-28T00:33:56.488Z",
+      "lastGazooCheck": "2026-12-28T21:03:47.433Z",
       "autoUpdate": true,
       "id": "8403099",
       "priceVehicle": 308,
@@ -5331,7 +5331,7 @@
       "gazooStatus": "ok",
       "cert": "standard",
       "syncPending": true,
-      "lastGazooCheck": "2026-12-28T00:34:00.352Z",
+      "lastGazooCheck": "2026-12-28T21:03:50.875Z",
       "soldout": false,
       "uid": "car-my6jgec3-am02",
       "gazooUrl": "https://gazoo.com/DealerU-Car/detail?Id=181018399598&Sdlr=18101",
@@ -5377,7 +5377,7 @@
       "name": "ヤリスクロスHEV Z",
       "store": "小倉東店",
       "gazooImageUrl": "https://gazoo.com/U-Car/carImg/18101/8400171/84001712026120516430001_L.jpg",
-      "lastGazooCheck": "2026-12-28T00:34:03.955Z",
+      "lastGazooCheck": "2026-12-28T21:03:54.256Z",
       "soldout": false,
       "badges": [
         "修無",
@@ -5406,11 +5406,11 @@
         "ロングラン保証",
         "あんしん診断"
       ],
-      "lastGazooCheck": "2026-12-28T00:34:07.478Z",
+      "lastGazooCheck": "2026-12-28T21:03:57.563Z",
       "uid": "car-my6jgec3-29l3",
       "gazooStatus": "ok",
       "gazooImageUrl": "https://gazoo.com/U-Car/carImg/18101/8389266/83892662026101416074901_L.jpg",
-      "priceTotal": 296.4,
+      "priceTotal": 296.3,
       "id": "8389266",
       "priceVehicle": 288,
       "syncPendingAt": "2026-12-28T00:28:04.371Z",
@@ -5430,7 +5430,7 @@
       "syncPending": true
     },
     {
-      "lastGazooCheck": "2026-12-28T00:34:11.054Z",
+      "lastGazooCheck": "2026-12-28T21:04:00.973Z",
       "soldout": false,
       "gazooStatus": "ok",
       "syncPendingAt": "2026-12-28T00:28:04.371Z",
@@ -5503,7 +5503,7 @@
       ],
       "store": "八幡店",
       "uid": "car-my6jgec3-b7x2",
-      "lastGazooCheck": "2026-12-28T00:34:14.722Z"
+      "lastGazooCheck": "2026-12-28T21:04:04.430Z"
     },
     {
       "syncPendingAt": "2026-12-28T00:28:04.371Z",
@@ -5538,13 +5538,13 @@
       "gazooStatus": "ok",
       "gazooImageUrl": "https://gazoo.com/U-Car/carImg/18101/8393638/83936382026111117155901_L.jpg",
       "name": "ヤリスHEV Z",
-      "lastGazooCheck": "2026-12-28T00:34:18.338Z",
+      "lastGazooCheck": "2026-12-28T21:04:07.911Z",
       "priceVehicle": 165,
       "id": "8393638",
       "store": "八幡店"
     },
     {
-      "lastGazooCheck": "2026-12-28T00:34:21.748Z",
+      "lastGazooCheck": "2026-12-28T21:04:11.414Z",
       "stock": "637",
       "autoImageUpdate": true,
       "syncPending": true,
@@ -5584,7 +5584,7 @@
     {
       "syncPending": true,
       "listedAt": "2026-12-28T00:28:04.371Z",
-      "lastGazooCheck": "2026-12-28T00:34:25.298Z",
+      "lastGazooCheck": "2026-12-28T21:04:14.763Z",
       "badges": [
         "修無",
         "整付",
@@ -5645,7 +5645,7 @@
       "id": "8394111",
       "name": "アルファード S Cパッケージ",
       "autoUpdate": true,
-      "lastGazooCheck": "2026-12-28T00:34:28.837Z",
+      "lastGazooCheck": "2026-12-28T21:04:18.082Z",
       "soldout": false,
       "image": "images/gazoo-8394111.jpg",
       "syncPendingAt": "2026-12-28T00:28:04.371Z",
@@ -5664,7 +5664,7 @@
         "ハイブリッド保証",
         "あんしん診断"
       ],
-      "lastGazooCheck": "2026-12-28T00:34:32.456Z",
+      "lastGazooCheck": "2026-12-28T21:04:21.411Z",
       "image": "images/gazoo-8398583.jpg",
       "name": "ライズHEV G",
       "specs": {
@@ -5702,7 +5702,7 @@
       },
       "name": "ヤリスクロスHEV Z",
       "priceVehicle": 195,
-      "lastGazooCheck": "2026-12-28T00:34:36.098Z",
+      "lastGazooCheck": "2026-12-28T21:04:24.824Z",
       "soldout": false,
       "gazooUrl": "https://gazoo.com/DealerU-Car/detail?Id=181018398508&Sdlr=18101",
       "syncPending": true,
@@ -5761,7 +5761,7 @@
       "id": "8402882",
       "autoImageUpdate": true,
       "image": "images/gazoo-8402882.jpg",
-      "lastGazooCheck": "2026-12-28T00:34:39.475Z",
+      "lastGazooCheck": "2026-12-28T21:04:28.246Z",
       "cert": "light",
       "priceVehicle": 303.5,
       "priceTotal": 312.1
@@ -5781,7 +5781,7 @@
         "ハイブリッド保証",
         "あんしん診断"
       ],
-      "lastGazooCheck": "2026-12-28T00:34:42.831Z",
+      "lastGazooCheck": "2026-12-28T21:04:31.670Z",
       "image": "images/gazoo-8402050.jpg",
       "autoImageUpdate": true,
       "uid": "car-my6jgec3-5sri",
@@ -5838,7 +5838,7 @@
       "autoUpdate": true,
       "gazooStatus": "ok",
       "soldout": false,
-      "lastGazooCheck": "2026-12-28T00:34:46.486Z",
+      "lastGazooCheck": "2026-12-28T21:04:35.097Z",
       "name": "ヤリスクロスHEV Z",
       "store": "久留米インター店"
     },
@@ -5864,7 +5864,7 @@
         "あんしん診断"
       ],
       "cert": "standard",
-      "lastGazooCheck": "2026-12-28T00:34:49.986Z",
+      "lastGazooCheck": "2026-12-28T21:04:38.543Z",
       "syncPendingAt": "2026-12-28T00:28:04.371Z",
       "store": "久留米インター店",
       "uid": "car-my6jgec3-8n8d",
@@ -5882,7 +5882,7 @@
     },
     {
       "soldout": false,
-      "lastGazooCheck": "2026-12-28T00:34:53.449Z",
+      "lastGazooCheck": "2026-12-28T21:04:41.988Z",
       "gazooUrl": "https://gazoo.com/DealerU-Car/detail?Id=181018401266&Sdlr=18101",
       "syncPendingAt": "2026-12-28T00:28:04.371Z",
       "stock": "369",
@@ -5951,7 +5951,7 @@
       "syncPending": true,
       "store": "久留米インター店",
       "id": "8397102",
-      "lastGazooCheck": "2026-12-28T00:34:56.962Z",
+      "lastGazooCheck": "2026-12-28T21:04:45.345Z",
       "listedAt": "2026-12-28T00:28:04.371Z",
       "priceVehicle": 210
     },
@@ -5968,7 +5968,7 @@
       "gazooUrl": "https://gazoo.com/DealerU-Car/detail?Id=181019059227&Sdlr=18101",
       "store": "久留米インター店",
       "id": "9059227",
-      "lastGazooCheck": "2026-12-28T00:35:00.433Z",
+      "lastGazooCheck": "2026-12-28T21:04:48.657Z",
       "priceVehicle": 260,
       "syncPendingAt": "2026-12-28T00:28:04.371Z",
       "syncPending": true,
