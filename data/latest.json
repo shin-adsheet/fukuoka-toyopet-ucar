@@ -2,7 +2,7 @@
  "version": 2,
  "dealer": "18101",
  "source": "GAZOO DealerU-Car",
- "updatedAt": "2026-12-29T01:47:29.960Z",
+ "updatedAt": "2026-12-29T02:17:57.617Z",
  "stats": {
   "total": 496,
   "cert": 298,
@@ -2521,7 +2521,7 @@
    "repair": "なし",
    "listedAt": "2026-12-26T17:18:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018407370&Sdlr=18101",
-   "checkedAt": "2026-12-28T05:52:36.749Z"
+   "checkedAt": "2026-12-29T02:17:57.617Z"
   },
   "8407451": {
    "id": "8407451",
@@ -3489,9 +3489,9 @@
    "checkedAt": "2026-12-29T00:03:30.659Z"
   }
  },
- "validUntil": "2026-12-29T07:47:29.960Z",
+ "validUntil": "2026-12-29T08:17:57.617Z",
  "check": {
-  "at": "2026-12-29T01:47:29.960Z",
+  "at": "2026-12-29T02:17:57.617Z",
   "pages": 1,
   "shown": 90,
   "pending": 0,
