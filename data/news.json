@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "https://fukuoka-toyopet.jp",
- "updatedAt": "2026-12-29T11:45:03.818Z",
+ "updatedAt": "2026-12-29T23:33:51.619Z",
  "fair": [
   {
    "title": "新春初売り大抽選会",
@@ -25,6 +25,14 @@
   }
  ],
  "blogs": [
+  {
+   "shop": "hakataminami",
+   "name": "博多南店",
+   "date": "2026.12.30",
+   "title": "新春初売り！お年玉特選車のご紹介①",
+   "url": "https://fukuoka-toyopet.jp/blog/store/detail/525563?shop_id=7684",
+   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7352751/image.png"
+  },
   {
    "shop": "hakataminami",
    "name": "博多南店",
@@ -96,14 +104,6 @@
    "title": "年末年始休業日のお知らせ",
    "url": "https://fukuoka-toyopet.jp/blog/store/detail/525178?shop_id=7651",
    "img": "https://fukuoka-toyopet.jp/file/cms/18101/7340063/image.png"
-  },
-  {
-   "shop": "hakataminami",
-   "name": "博多南店",
-   "date": "2026.12.17",
-   "title": "おすすめ車シエンタHEV Z",
-   "url": "https://fukuoka-toyopet.jp/blog/store/detail/524603?shop_id=7684",
-   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7335479/image.jpg"
   },
   {
    "shop": "kokurahigasi",
