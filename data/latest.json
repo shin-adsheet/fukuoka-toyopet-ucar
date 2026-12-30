@@ -2,7 +2,7 @@
  "version": 2,
  "dealer": "18101",
  "source": "GAZOO DealerU-Car",
- "updatedAt": "2026-12-29T23:59:52.982Z",
+ "updatedAt": "2026-12-30T00:30:05.211Z",
  "stats": {
   "total": 496,
   "cert": 298,
@@ -478,7 +478,7 @@
    "repair": "なし",
    "listedAt": "2026-12-12T12:23:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018388987&Sdlr=18101",
-   "checkedAt": "2026-12-29T00:03:30.659Z"
+   "checkedAt": "2026-12-30T00:30:05.211Z"
   },
   "8389860": {
    "id": "8389860",
@@ -615,7 +615,7 @@
    "repair": "なし",
    "listedAt": "2026-11-18T11:41:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018393361&Sdlr=18101",
-   "checkedAt": "2026-12-29T00:03:30.659Z"
+   "checkedAt": "2026-12-30T00:30:05.211Z"
   },
   "8395291": {
    "id": "8395291",
@@ -650,7 +650,7 @@
    "repair": "なし",
    "listedAt": "2026-11-07T18:28:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018395291&Sdlr=18101",
-   "checkedAt": "2026-12-29T00:03:30.659Z"
+   "checkedAt": "2026-12-30T00:30:05.211Z"
   },
   "8397749": {
    "id": "8397749",
@@ -684,7 +684,7 @@
    "repair": "なし",
    "listedAt": "2026-11-25T11:33:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018397749&Sdlr=18101",
-   "checkedAt": "2026-12-29T00:03:30.659Z"
+   "checkedAt": "2026-12-30T00:30:05.211Z"
   },
   "8401304": {
    "id": "8401304",
@@ -719,7 +719,7 @@
    "repair": "なし",
    "listedAt": "2026-12-08T16:43:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018401304&Sdlr=18101",
-   "checkedAt": "2026-12-29T00:03:30.659Z"
+   "checkedAt": "2026-12-30T00:30:05.211Z"
   },
   "8402271": {
    "id": "8402271",
@@ -995,7 +995,7 @@
    "repair": "なし",
    "listedAt": "2026-12-23T17:26:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018403943&Sdlr=18101",
-   "checkedAt": "2026-12-29T01:47:29.960Z"
+   "checkedAt": "2026-12-30T00:30:05.211Z"
   },
   "8403978": {
    "id": "8403978",
@@ -2521,7 +2521,7 @@
    "repair": "なし",
    "listedAt": "2026-12-26T17:18:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181018407370&Sdlr=18101",
-   "checkedAt": "2026-12-29T02:17:57.617Z"
+   "checkedAt": "2026-12-30T00:30:05.211Z"
   },
   "8407451": {
    "id": "8407451",
@@ -2622,7 +2622,7 @@
    "repair": "なし",
    "listedAt": "2026-11-28T14:13:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019061132&Sdlr=18101",
-   "checkedAt": "2026-12-29T00:03:30.659Z"
+   "checkedAt": "2026-12-30T00:30:05.211Z"
   },
   "9061850": {
    "id": "9061850",
@@ -3088,7 +3088,7 @@
    "repair": "あり",
    "listedAt": "2026-12-26T16:44:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062490&Sdlr=18101",
-   "checkedAt": "2026-12-29T00:03:30.659Z"
+   "checkedAt": "2026-12-30T00:30:05.211Z"
   },
   "9062503": {
    "id": "9062503",
@@ -3486,13 +3486,13 @@
    "repair": "なし",
    "listedAt": "2026-12-26T16:43:00+09:00",
    "url": "https://gazoo.com/DealerU-Car/detail?Id=181019062783&Sdlr=18101",
-   "checkedAt": "2026-12-29T00:03:30.659Z"
+   "checkedAt": "2026-12-30T00:30:05.211Z"
   }
  },
- "validUntil": "2026-12-30T05:59:52.982Z",
+ "validUntil": "2026-12-30T06:30:05.211Z",
  "check": {
-  "at": "2026-12-29T23:59:52.982Z",
-  "pages": 40,
+  "at": "2026-12-30T00:30:05.211Z",
+  "pages": 10,
   "shown": 90,
   "pending": 0,
   "excluded": [],
