@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "https://fukuoka-toyopet.jp",
- "updatedAt": "2026-12-31T11:50:13.111Z",
+ "updatedAt": "2026-12-31T23:29:31.785Z",
  "fair": [
   {
    "title": "新春初売り大抽選会",
@@ -26,20 +26,28 @@
  ],
  "blogs": [
   {
+   "shop": "nisi",
+   "name": "福岡西店",
+   "date": "2027.01.01",
+   "title": "明けましておめでとうございます",
+   "url": "https://fukuoka-toyopet.jp/blog/store/detail/526264?shop_id=7651",
+   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7358235/image.png"
+  },
+  {
+   "shop": "hakataminami",
+   "name": "博多南店",
+   "date": "2027.01.01",
+   "title": "新年あけましておめでとうございます 新春初売りのご案内！",
+   "url": "https://fukuoka-toyopet.jp/blog/store/detail/525555?shop_id=7684",
+   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7354137/image.png"
+  },
+  {
    "shop": "hakataminami",
    "name": "博多南店",
    "date": "2026.12.30",
    "title": "新春初売り！お年玉特選車のご紹介①",
    "url": "https://fukuoka-toyopet.jp/blog/store/detail/525563?shop_id=7684",
    "img": "https://fukuoka-toyopet.jp/file/cms/18101/7352751/image.png"
-  },
-  {
-   "shop": "hakataminami",
-   "name": "博多南店",
-   "date": "2026.12.28",
-   "title": "今年もありがとうございました！＆新春初売りのご案内",
-   "url": "https://fukuoka-toyopet.jp/blog/store/detail/524906?shop_id=7684",
-   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7353832/image.png"
   },
   {
    "shop": "iiduka",
@@ -96,14 +104,6 @@
    "title": "井上君のクッキングブログ",
    "url": "https://fukuoka-toyopet.jp/blog/store/detail/524055?shop_id=7654",
    "img": "https://fukuoka-toyopet.jp/file/cms/18101/7325062/image.png"
-  },
-  {
-   "shop": "nisi",
-   "name": "福岡西店",
-   "date": "2026.12.19",
-   "title": "年末年始休業日のお知らせ",
-   "url": "https://fukuoka-toyopet.jp/blog/store/detail/525178?shop_id=7651",
-   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7340063/image.png"
   },
   {
    "shop": "kokurahigasi",
