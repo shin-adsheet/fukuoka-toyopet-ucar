@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "https://fukuoka-toyopet.jp",
- "updatedAt": "2026-12-31T23:29:31.785Z",
+ "updatedAt": "2027-01-01T01:07:07.695Z",
  "fair": [
   {
    "title": "新春初売り大抽選会",
@@ -40,6 +40,22 @@
    "title": "新年あけましておめでとうございます 新春初売りのご案内！",
    "url": "https://fukuoka-toyopet.jp/blog/store/detail/525555?shop_id=7684",
    "img": "https://fukuoka-toyopet.jp/file/cms/18101/7354137/image.png"
+  },
+  {
+   "shop": "fukuokainta",
+   "name": "福岡インター店",
+   "date": "2027.01.01",
+   "title": "あけましておめでとうございます",
+   "url": "https://fukuoka-toyopet.jp/blog/store/detail/524291?shop_id=7676",
+   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7327840/image.png"
+  },
+  {
+   "shop": "kokurahigasi",
+   "name": "小倉東店",
+   "date": "2027.01.01",
+   "title": "明けましておめでとうございます！",
+   "url": "https://fukuoka-toyopet.jp/blog/store/detail/525160?shop_id=7652",
+   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7346991/image.png"
   },
   {
    "shop": "hakataminami",
@@ -106,28 +122,12 @@
    "img": "https://fukuoka-toyopet.jp/file/cms/18101/7325062/image.png"
   },
   {
-   "shop": "kokurahigasi",
-   "name": "小倉東店",
-   "date": "2026.12.17",
-   "title": "中古車のCHRISTMAS FAIR開催中",
-   "url": "https://fukuoka-toyopet.jp/blog/store/detail/524800?shop_id=7652",
-   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7334711/image.png"
-  },
-  {
    "shop": "yahata",
    "name": "八幡店",
    "date": "2026.12.11",
    "title": "トヨピーからのクリスマスプレゼント",
    "url": "https://fukuoka-toyopet.jp/blog/store/detail/523517?shop_id=7653",
    "img": "https://fukuoka-toyopet.jp/file/cms/18101/7326526/image.png"
-  },
-  {
-   "shop": "fukuokainta",
-   "name": "福岡インター店",
-   "date": "2026.12.08",
-   "title": "キッズ会員限定 クリスマスププレゼント",
-   "url": "https://fukuoka-toyopet.jp/blog/store/detail/523737?shop_id=7676",
-   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7320726/image.png"
   },
   {
    "shop": "kurumeinta",
