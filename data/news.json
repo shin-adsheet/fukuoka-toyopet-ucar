@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "https://fukuoka-toyopet.jp",
- "updatedAt": "2027-01-01T01:07:07.695Z",
+ "updatedAt": "2027-01-01T04:28:35.748Z",
  "fair": [
   {
    "title": "新春初売り大抽選会",
@@ -58,6 +58,14 @@
    "img": "https://fukuoka-toyopet.jp/file/cms/18101/7346991/image.png"
   },
   {
+   "shop": "iiduka",
+   "name": "飯塚店",
+   "date": "2027.01.01",
+   "title": "あけましておめでとうございます",
+   "url": "https://fukuoka-toyopet.jp/blog/store/detail/524064?shop_id=7654",
+   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7325243/image.jpg"
+  },
+  {
    "shop": "hakataminami",
    "name": "博多南店",
    "date": "2026.12.30",
@@ -112,14 +120,6 @@
    "title": "年末年始休業のお知らせ",
    "url": "https://fukuoka-toyopet.jp/blog/store/detail/524286?shop_id=7676",
    "img": "https://fukuoka-toyopet.jp/file/cms/18101/7327807/image.png"
-  },
-  {
-   "shop": "iiduka",
-   "name": "飯塚店",
-   "date": "2026.12.23",
-   "title": "井上君のクッキングブログ",
-   "url": "https://fukuoka-toyopet.jp/blog/store/detail/524055?shop_id=7654",
-   "img": "https://fukuoka-toyopet.jp/file/cms/18101/7325062/image.png"
   },
   {
    "shop": "yahata",
