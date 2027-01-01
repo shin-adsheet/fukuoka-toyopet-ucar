@@ -1,7 +1,5 @@
 {
-  "lastRunAt": "2027-01-01T04:27:56.352Z",
+  "lastRunAt": "2027-01-01T06:28:37.680Z",
   "total": 496,
-  "newArrivals": 34,
-  "lastErrorAt": "2027-01-01T04:58:26.095Z",
-  "lastError": "GAZOO一覧API HTTP 403"
+  "newArrivals": 34
 }
