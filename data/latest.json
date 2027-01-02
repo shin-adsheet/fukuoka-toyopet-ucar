@@ -2,7 +2,7 @@
  "version": 2,
  "dealer": "18101",
  "source": "GAZOO DealerU-Car",
- "updatedAt": "2027-01-02T07:09:04.913Z",
+ "updatedAt": "2027-01-02T07:39:36.935Z",
  "stats": {
   "total": 496,
   "cert": 298,
@@ -3485,9 +3485,9 @@
    "checkedAt": "2027-01-01T23:35:16.723Z"
   }
  },
- "validUntil": "2027-01-02T13:09:04.913Z",
+ "validUntil": "2027-01-02T13:39:36.935Z",
  "check": {
-  "at": "2027-01-02T07:09:04.913Z",
+  "at": "2027-01-02T07:39:36.935Z",
   "pages": 0,
   "shown": 90,
   "pending": 0,
